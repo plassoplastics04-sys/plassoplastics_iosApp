@@ -1,0 +1,321 @@
+//
+//  HomeViewModel.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 07/02/22.
+//
+
+import Foundation
+
+
+struct HomeData: Codable{
+    let products: [BuyerRequestData]?
+    let banner: [Banner]?
+    let advertisement: [Advertisement]?
+    let buyerRequestData: [BuyerRequestData]?
+    let rating: [Rating]?
+    
+}
+
+struct Advertisement: Codable{
+    
+}
+struct BuyerRequestData: Codable{
+    let id: Int?
+    let scrap_color : String?
+    let application: String?
+    let address : String?
+    let quantity : String?
+    let supply_type : String?
+    let wash_type: Int?
+    let moisture: String?
+    let validity : String?
+    let shortage: String?
+    let expected_price : String?
+    let product_images : [OrderImage]?
+    let order_images : [OrderImage]?
+    let scrap_type : ScrapType?
+    let scrap_form : ScrapForm?
+    let quantity_unit : QuantityUnit?
+}
+
+struct ScrapType : Codable{
+    let scrap_type_name : String?
+}
+struct OrderImage : Codable{
+    let image: String?
+}
+struct ScrapForm : Codable{
+    let scrap_form_name: String?
+}
+struct QuantityUnit : Codable{
+    let unit_name: String?
+}
+
+struct Rating: Codable{
+    let review: String?
+    let rating: String?
+    let user : Seller?
+    let seller: Seller?
+    
+}
+struct Seller: Codable{
+    let name: String?
+    let image: String?
+}
+
+struct Banner: Codable{
+    let file: String?
+    let file_type : Int?
+    
+}
+
+
+struct NotificationData: Codable{
+    let notification:[Notifications]?
+}
+struct Notifications : Codable{
+    let date: String?
+    let list: [List]?
+}
+struct List : Codable{
+    let message: String?
+    let time: String?
+}
+
+struct statusBuyer : Codable{
+    let data : [status]?
+}//asdasdasd
+struct status : Codable{
+    let id, sellerID, scrapTypeID: Int?
+    let scrap_color, condition_of_scrap, supply_type, application: String?
+    let quantity: String?
+    let quantityUnitID: Int?
+    let washType: Int?
+    let moisture, shortage: String?
+    let price: String?
+    let expected_price: String?
+    let remaining_amount: String?
+    let additional_information: String?
+    let status, product_status, payment_status: Int?
+    let latitude, longitude, created_at, updatedAt: String?
+    let scrapFormID: Int?
+    let orderType: String?
+    let order_image: [SellerProductImage]?
+    let seller_product_images: [SellerProductImage]?
+    let scrap_type: Scrap?
+    let quantity_unit: Quantity?
+}
+
+
+// MARK: - QuantityUnit
+struct Quantity: Codable {
+    let id: Int?
+    let unit_name: String?
+//    let status: Int?
+//    let createdAt, updatedAt: String?
+}
+
+
+struct Scrap : Codable{
+    let id: Int?
+    let scrap_type_name: String?
+//    let scrapTypeDescription: String?
+//    let status: Int?
+//    let created_at, updated_at: String?
+}
+struct SellerProductImage : Codable {
+    let id: Int?
+    let image: String?
+    //let created_at, updated_at: String?
+}
+
+struct History: Codable{
+    let data: [HistoryData]?
+}
+struct HistoryData: Codable{
+    let id: Int?
+    let price: String?
+    let quantity : String?
+    let created_at : String
+    let seller_product_images: [SellerProductImage]?
+    let scrap_type: Scrap?
+    let quantity_unit: Quantity?
+}
+struct RequestNow : Codable{
+    
+}
+
+
+
+class HomeViewModel{
+    
+    static let shared = HomeViewModel()
+    private init(){}
+    
+    
+    func notification(completion: @escaping (NetworkResult<NotificationData>) -> Void){
+        
+        NetworkManager.instance.request(endPoint: .NotificationSeller,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<NotificationData>) in
+            
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+        
+    }
+    
+    
+    func home(completion: @escaping (NetworkResult<HomeData>) -> Void){
+        
+        let params = ["latitude" :  Request.shared.latitude ?? 0.0,
+                      "longitude" : Request.shared.longitude ?? 0.0
+        ]
+        as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .HomeFeed, parameters: params, showIndicator: true, completion: { (result:NetworkResult<HomeData>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+        
+    }
+    
+    
+    
+    
+    func Status(type: Int?, page: Int?, completion: @escaping (NetworkResult<[status]>) -> Void){
+        
+        let params = ["request_type" : type,
+                      "page" : page
+        ]
+        as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .StatusSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[status]>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+        
+        
+    }
+    
+    func ItemDetail(orderDetail: Int?, completion: @escaping (NetworkResult<BuyerRequestData>) -> Void)
+    {
+        let params = ["order_id": orderDetail] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .ItemDetailSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<BuyerRequestData>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+        
+        
+    }
+    
+    
+    
+    func history(completion: @escaping (NetworkResult<History>) -> Void){
+        
+        
+        let params = ["product_status_type":"2",
+                      "scrap_type":[],
+                      "from_date":"",
+                      "to_date":""]
+                    as [String : Any]
+        
+        
+        
+        NetworkManager.instance.request(endPoint: .HistorySeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<History>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+    }
+    
+    func Requestnow(orderid:String?, completion: @escaping (NetworkResult<RequestNow>) -> Void){
+        let params = ["seller_id":"1",
+                      "order_id": orderid,
+                      "quantity": Request.shared.quantity,
+                      "price": Request.shared.price,
+                      "latitude": String(Request.shared.latitude ?? 0.0),
+                      "longitude" : String(Request.shared.longitude ?? 0.0),
+                      "address": Request.shared.address ]
+                          as [String : Any]
+        
+        NetworkManager.instance.multipart(endpoint: .RequestNow, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestNow>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+        
+    }
+    
+    func HomeBuyer(completion: @escaping (NetworkResult<HomeData>) -> Void){
+        
+        let params = ["latitude" :  Request.shared.latitude ?? 0.0,
+                      "longitude" : Request.shared.longitude ?? 0.0
+        ]
+        as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .BuyerHome, parameters: params, showIndicator: true, completion: { (result:NetworkResult<HomeData>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+        
+    }
+    func buyerStatus(type: Int?, completion: @escaping (NetworkResult<statusBuyer>) -> Void){
+        
+        let params = ["order_status_type" : type]
+        as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .BuyerStatus, parameters: params, showIndicator: true, completion: { (result:NetworkResult<statusBuyer>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    
+}
+}
+

@@ -1,0 +1,155 @@
+//
+//  AuthenticationViewModel.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 11/01/22.
+//
+
+import Foundation
+import UIKit
+
+
+struct Login: Codable{
+    let access_token : String?
+    let user_type: Int?
+    let name: String?
+}
+struct verify: Codable{
+    
+}
+struct signUp: Codable{
+//    let access_token : String?
+//    let user_type : String?
+//    let name : String?
+}
+
+class AuthenticationViewModel{
+    
+    static let shared = AuthenticationViewModel()
+    private init(){}
+    
+    
+    func login(user_type: String?, mobile_no: Int?, completion: @escaping (NetworkResult<Login>) -> Void){
+        
+        let params = [
+            "user_type": user_type,
+            "mobile_no" : mobile_no
+        ] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .login, parameters: params, showIndicator: false, loadingText: "", completion: { (result:NetworkResult<Login>) in
+            switch result{
+            case .success(let data,let code):
+                
+                if code == 200{
+                    let token = data?.access_token
+                    MyUserDefaults.instance.set(value: token, key: .access_token)
+                    let type = data?.user_type
+                    MyUserDefaults.instance.set(value: type, key: .userType)
+                    let name = data?.name
+                    MyUserDefaults.instance.set(value: name, key: .name)
+                    completion(.success(data, code))
+                }
+                else{
+                    print(code)
+                    completion(.success(data, code))
+                }
+            case .failure(_):
+                break
+            }
+        })
+        
+    }
+    
+    
+    func Verify( mobile_no: Int?, completion: @escaping (NetworkResult<verify>) -> Void){
+        
+        let params = [
+            "user_type": Request.shared.userType,
+            "mobile_no" : mobile_no
+        ] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .mobileVerify, parameters: params, showIndicator: false, loadingText: "", completion: { (result:NetworkResult<verify>) in
+            switch result{
+            case .success(let data,let code):
+                print(code)
+                completion(.success(data, code))
+            case .failure(_):
+                break
+            }
+        })
+    }
+    
+    func Signup(comapanyName :String?, panNo :String?, gstNo :String?, completion: @escaping (NetworkResult<signUp>) -> Void){
+        let params = [
+            "user_type": Request.shared.userType ,
+            "mobile_no" : String(Request.shared.number ?? 0),
+            "email" : Request.shared.email,
+            "name" : Request.shared.name,
+           // "city" : Request.shared.cityName ?? "",
+           // "state" : Request.shared.stateName ?? "",
+            "company_name" : comapanyName,
+            "business_type" : String(Request.shared.BusinessType ?? 0),
+            "pan_no" : panNo,
+            "gst_no" : gstNo,
+            "latitude" : String(Request.shared.latitude ?? 0.0),
+            "longitude" : String(Request.shared.longitude ?? 0.0),
+            "address" : Request.shared.address ?? "",
+            "pincode" : Request.shared.pinCode
+        ] as [String:Any]
+        
+        
+        
+        NetworkManager.instance.multipart(endpoint: .SignUp, parameters: params, showIndicator: true, completion: { (result:NetworkResult<signUp>) in
+            switch result{
+            case .success(let data, let code):
+//                let token = data?.access_token
+//                MyUserDefaults.instance.set(value: token, key: .access_token)
+//                let type = data?.user_type
+//                MyUserDefaults.instance.set(value: type, key: .userType)
+//                let name = data?.name
+//                MyUserDefaults.instance.set(value: name, key: .name)
+                completion(.success(data, code))
+                
+            case .failure(_):
+                break
+            }
+        })
+        
+    }
+    
+}
+
+
+
+
+
+
+
+
+class Request{
+    static var shared = Request()
+    
+    var profilePhoto: UIImage?
+    var name: String?
+    var email: String?
+    var number: Int?
+    var pinCode: String?
+    var userType: String?
+    var address: String?
+    var countryName: String?
+    var stateName: String?
+    var cityName: String?
+    var BusinessType: Int?
+    var postColorId:String?
+    var isColored: String?
+    var longitude: Double?
+    var latitude: Double?
+    var scrapId : Int?
+    var applicationId : Int?
+    var scrapForm : Int?
+    var unitid : Int?
+    var price : String?
+    var quantity: String?
+    
+    
+}

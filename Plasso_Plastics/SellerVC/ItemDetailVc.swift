@@ -1,0 +1,249 @@
+//
+//  ItemDetailVc.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 17/01/22.
+//
+
+import UIKit
+import DBAttachmentPickerController
+import BSImagePicker
+
+class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    
+    
+    @IBOutlet weak var tblView: UITableView!
+    @IBOutlet weak var viewTop: UIView!
+    
+    var request: BuyerRequestData?
+    var index : Int?
+    var Address : String?
+    var details:[UIImage] = []
+    var SelectedAssets = [PHAsset]()
+    var washType : Int?
+    var WashType : String?
+    var Quantity : String?
+    var price: String?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+          initSetup()
+          hitApi()
+        NotificationCenter.default.addObserver(self, selector: #selector(onReceiveData(_ :)),name: Notification.Name("AddImage"), object: nil)
+    }
+    @objc func onReceiveData(_ notification: Notification){
+      addImage()
+    }
+    @IBAction func btnBack(_ sender: Any) {
+   popup()
+    }
+    
+    @IBAction func BtnRequest(_ sender: Any) {
+        ApiHit()
+    }
+}
+
+extension ItemDetailVc{
+    func initSetup(){
+        tblView.delegate = self
+        tblView.dataSource = self
+        tblView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        tblView.register(UINib(nibName: "UploadImageCell", bundle: nil),forCellReuseIdentifier: "UploadImageCell")
+        tblView.register(UINib(nibName: "ScrapImagesCell", bundle: nil),forCellReuseIdentifier: "ScrapImagesCell")
+        tblView.register(UINib(nibName: "QuantityCell", bundle: nil),forCellReuseIdentifier: "QuantityCell")
+        tblView.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
+        
+    }
+}
+
+extension ItemDetailVc : UITableViewDelegate{
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+}
+extension ItemDetailVc : UITableViewDataSource{
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 3
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        if indexPath.row == 0
+        {
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
+                fatalError("wrong")
+            }
+            cell.lblType.text = request?.scrap_type?.scrap_type_name
+            cell.lblColor.text = request?.scrap_color
+            cell.lblApplication.text = request?.application
+            cell.lblScrapForm.text = request?.scrap_form?.scrap_form_name
+            cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
+            
+            cell.lblSupply.text = request?.supply_type
+            cell.lblWash.text = WashType
+           // if WashType == "Washed"
+            cell.lblShortage.text = request?.moisture
+            cell.lblExpectedPrice.text = request?.expected_price
+            cell.StackFinalPrice.isHidden = true
+            cell.StackYourPrice.isHidden = true
+            return cell
+        }
+        else if indexPath.row == 1
+        {
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
+                fatalError("wrong")
+            }
+            cell.details = request?.order_images
+            cell.imageCollectionCell.reloadData()
+         
+            return cell
+        }
+        else if indexPath.row == 2{
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
+                fatalError("wrong")
+            }
+            cell.quantiyLbl.text = request?.quantity_unit?.unit_name
+            cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
+            cell.tfLocation.text = Address
+            return cell
+        }
+        else{
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "UploadImageCell", for: indexPath) as? UploadImageCell else {
+                fatalError("wrong")
+            }
+            cell.imgArray = details
+           
+            return cell
+        }
+    }
+    
+@objc func AddLocation(){
+    let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+    vc.delegate = self
+    self.navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+
+extension ItemDetailVc{
+    func hitApi(){
+        HomeViewModel.shared.ItemDetail(orderDetail: index){ [unowned self]
+            data  in
+            print(data)
+            switch data{
+            case .success(let data , let code):
+               request = data
+                washType = request?.wash_type
+                if washType == 1{
+                    WashType = "Washed"
+                }else {
+                    WashType = "UnWashed"
+                }
+                tblView.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+            
+        }
+    }
+    func ApiHit(){
+        HomeViewModel.shared.Requestnow(orderid: String(index ?? 0)){
+            [unowned self] data in
+            switch data{
+            case .success(let data , let code):
+                createAlert(title: "Plasso", message: "Request SuccessFully Sent")
+                break
+            case .failure(_):
+                break
+            }
+            }
+        }
+}
+
+
+extension ItemDetailVc {
+    func addImage()  {
+        let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
+                var evenAssets = [PHAsset]()
+                let imagePicker = ImagePickerController(selectedAssets: SelectedAssets)
+                imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
+                imagePicker.settings.selection.max = 5
+        imagePicker.settings.theme.selectionStyle = .numbered
+                imagePicker.settings.selection.unselectOnReachingMax = true
+
+                self.presentImagePicker(imagePicker, select: { (asset) in
+                    print("Selected: \(asset)")
+                    evenAssets.append(asset)
+                }, deselect: { (asset) in
+                    //evenAssets.remove(at: asset)
+                    print("Deselected: \(asset)")
+                }, cancel: { (assets) in
+                    print("Canceled with selections: \(assets)")
+                }, finish: { (assets) in
+                    self.SelectedAssets.removeAll()
+                    self.details.removeAll()
+                    print("Finished with selections: \(assets)")
+                    for i in 0..<assets.count
+                    {
+                        self.SelectedAssets.append(assets[i])
+
+                    }
+    
+                    self.convertAssetToImages()
+
+                })
+    }
+}
+extension ItemDetailVc:ImagePickerDelegate{
+    func convertAssetToImages() -> Void {
+
+        if SelectedAssets.count != 0{
+
+
+            for i in 0..<SelectedAssets.count{
+
+                let manager = PHImageManager.default()
+                let option = PHImageRequestOptions()
+                var thumbnail = UIImage()
+                option.isSynchronous = true
+
+
+                manager.requestImage(for: SelectedAssets[i], targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info)->Void in
+                    thumbnail = result!
+
+                })
+
+                let data = thumbnail.jpegData(compressionQuality: 0.7)
+                let newImage = UIImage(data: data!)
+
+                self.details.append(newImage! as UIImage)
+
+            }
+
+        }
+
+        if self.SelectedAssets.count > 0{
+            tblView.reloadData()
+
+        }
+    }
+    func didSelect(image: UIImage?) {
+        if let images = image {
+            details.append(images)
+            tblView.reloadData()
+        }
+    }
+}
+
+
+
+
+
+extension ItemDetailVc: CallBack{
+    func sendData(myData: String) {
+    Address = myData
+        tblView.reloadData()
+    }
+}
+

@@ -1,0 +1,109 @@
+//
+//  CourseDetailVC.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 17/01/22.
+//
+
+import UIKit
+
+class CourseDetailVC: UIViewController {
+
+    var selectedIndex : NSInteger! = -1
+        @IBOutlet weak var tableView: UITableView!
+    
+    
+        var array = ["What scrap metal can be recycled?", "How can I get a fair price for my scrap metal?","Who buys scrap metal in the Midlands?"]
+        var arrayDetailed = ["In publishing and graphic design, Lorem ipsum is a ","In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content. Lorem ipsum may be used as a placeholder before final copy is available.","Scrap metals such as aluminum, copper, steel, brass, and iron can be reused many times to make many new products, such as: Construction – roads and bridges Manufacturing – cars and aircraft Containers New and stronger metals Furniture and fittings "]
+        override func viewDidLoad() {
+            super.viewDidLoad()
+            initalSetup()
+            
+        }
+        
+        func initalSetup(){
+          
+            tableView.delegate = self
+            tableView.dataSource = self
+        }
+        
+        @IBAction func actionBtnBack(_ sender: Any) {
+            popup()
+        }
+        
+     
+
+    }
+
+    extension CourseDetailVC: UITableViewDelegate,UITableViewDataSource{
+        func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+            array.count
+        }
+        
+        
+        func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "CourseTableViewCell") as! CourseTableViewCell
+            cell.viewBack.dropShadow()
+            cell.viewBack.layer.cornerRadius = 12
+            cell.lblQuestion.text = array[indexPath.row]
+            cell.lblAnswer.text = arrayDetailed[indexPath.row]
+            if indexPath.row == selectedIndex{
+                cell.lblAnswer.isHidden = false
+                cell.viewMiddle.isHidden = false
+                cell.imgArrow.image = #imageLiteral(resourceName: "arrow_up")
+              }else{
+                cell.lblAnswer.isHidden = true
+                  cell.viewMiddle.isHidden = true
+
+                cell.imgArrow.image = #imageLiteral(resourceName: "IconDown")
+              }
+            return cell
+        }
+        func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+            let cell:CourseTableViewCell? = tableView.cellForRow(at: indexPath) as? CourseTableViewCell
+            
+            if indexPath.row == selectedIndex{
+                  selectedIndex = -1
+                cell?.lblAnswer.isHidden = true
+                cell?.viewMiddle.isHidden = true
+
+                 
+              }else{
+                cell?.lblAnswer.isHidden = false
+                
+                  selectedIndex = indexPath.row
+              }
+            tableView.reloadData()
+
+        }
+        func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+            return UITableView.automaticDimension
+        }
+        
+        
+    }
+
+
+
+
+
+    class CourseTableViewCell: UITableViewCell{
+        
+        
+   
+        
+        @IBOutlet weak var lblAnswer: UILabel!
+        
+        @IBOutlet weak var imgArrow: UIImageView!
+        @IBOutlet weak var lblQuestion: UILabel!
+        @IBOutlet weak var viewBack: UIView!
+        
+        @IBOutlet weak var viewMiddle: UIView!
+        
+        
+        override class func awakeFromNib() {
+            super.awakeFromNib()
+        }
+        
+    }
+

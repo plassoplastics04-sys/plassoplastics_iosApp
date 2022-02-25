@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Kastelov - Axiforma Bold.otf">
+            <string>Axiforma-Bold</string>
+        </array>
+        <array key="Kastelov - Axiforma SemiBold.otf">
+            <string>Axiforma-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="299" id="KGk-i7-Jjw" customClass="HomeTopcell" customModule="Plasso_Plastics" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="299"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="299"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rzg-sf-onG">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="299"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Best Place to Sell Plastic Scrap!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nVQ-AW-Twf">
+                                <rect key="frame" x="15" y="47" width="310" height="56"/>
+                                <fontDescription key="fontDescription" name="Axiforma-Bold" family="Axiforma" pointSize="24"/>
+                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.89465291609999997" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hi Abhishek," textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QlO-5F-Aft">
+                                <rect key="frame" x="15" y="12" width="310" height="20"/>
+                                <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="17"/>
+                                <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" bounces="NO" pagingEnabled="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="nuY-CF-rpV">
+                                <rect key="frame" x="20" y="123" width="335" height="156"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="156" id="Nog-4f-cy6"/>
+                                </constraints>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Bjh-Mx-fe2">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                            </collectionView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="nVQ-AW-Twf" firstAttribute="leading" secondItem="QlO-5F-Aft" secondAttribute="leading" id="5ca-Fw-8LJ"/>
+                            <constraint firstAttribute="trailing" secondItem="nVQ-AW-Twf" secondAttribute="trailing" constant="50" id="UM0-U9-L9D"/>
+                            <constraint firstAttribute="bottom" secondItem="nuY-CF-rpV" secondAttribute="bottom" constant="20" id="Zr1-0u-i2x"/>
+                            <constraint firstAttribute="trailing" secondItem="nuY-CF-rpV" secondAttribute="trailing" constant="20" id="c2H-Vn-Qvv"/>
+                            <constraint firstItem="nVQ-AW-Twf" firstAttribute="trailing" secondItem="QlO-5F-Aft" secondAttribute="trailing" id="cHW-F8-P5W"/>
+                            <constraint firstItem="QlO-5F-Aft" firstAttribute="leading" secondItem="Rzg-sf-onG" secondAttribute="leading" constant="15" id="h1z-eS-D7U"/>
+                            <constraint firstItem="nuY-CF-rpV" firstAttribute="leading" secondItem="Rzg-sf-onG" secondAttribute="leading" constant="20" id="h6d-72-bVw"/>
+                            <constraint firstItem="nuY-CF-rpV" firstAttribute="top" secondItem="nVQ-AW-Twf" secondAttribute="bottom" constant="20" id="oI9-ts-hFA"/>
+                            <constraint firstItem="QlO-5F-Aft" firstAttribute="top" secondItem="Rzg-sf-onG" secondAttribute="top" constant="12" id="rSN-v5-LQi"/>
+                            <constraint firstItem="nVQ-AW-Twf" firstAttribute="top" secondItem="QlO-5F-Aft" secondAttribute="bottom" constant="15" id="uXc-01-dma"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Rzg-sf-onG" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="9YX-uc-Be0"/>
+                    <constraint firstItem="Rzg-sf-onG" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="QVD-hO-CuK"/>
+                    <constraint firstAttribute="trailing" secondItem="Rzg-sf-onG" secondAttribute="trailing" id="Qtg-EU-zaj"/>
+                    <constraint firstAttribute="bottom" secondItem="Rzg-sf-onG" secondAttribute="bottom" id="YI2-Yn-Cet"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="AdCollectionView" destination="nuY-CF-rpV" id="NjY-vc-Nrj"/>
+                <outlet property="labelNamw" destination="QlO-5F-Aft" id="aQw-VN-ud3"/>
+                <outlet property="lblName" destination="nVQ-AW-Twf" id="Xz1-uV-kGt"/>
+            </connections>
+            <point key="canvasLocation" x="176.08695652173915" y="159.04017857142856"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

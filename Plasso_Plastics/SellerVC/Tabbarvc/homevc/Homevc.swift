@@ -1,0 +1,209 @@
+
+
+import UIKit
+import Cosmos
+
+
+class Homevc: UIViewController {
+    
+    
+    
+    
+    var homefeed : HomeData?
+    var bannerArray = [Banner]()
+    var requestArray = [BuyerRequestData]()
+    var ratingArray = [Rating]()
+    
+    @IBOutlet weak var btnlocation: UIButton!
+    @IBOutlet weak var btn_notification: UIButton!
+    @IBOutlet weak var tbl_home: UITableView!
+    @IBOutlet var viewTop: UIView!
+    @IBOutlet weak var lblAddress: UILabel!
+    @IBOutlet weak var viewDashed: UIView!
+    @IBOutlet var viewDown: UIView!
+    
+    
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        viewDashed.addDashedBorder(remove: false)
+        setui()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        hitApi()
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        requestArray.removeAll()
+        ratingArray.removeAll()
+        super.viewWillDisappear(true)
+    }
+    
+    @IBAction func btnall(_ sender: Any) {
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "RequiredMaterialVc") as! RequiredMaterialVc
+        vc.DataArray = requestArray
+        vc.hidesBottomBarWhenPushed = true
+        navigationController?.pushViewController(vc, animated: false)
+    }
+    
+    
+    
+    @IBAction func btnNotification(_ sender: Any) {
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "NotificationVC") as! NotificationVC
+        vc.hidesBottomBarWhenPushed = true
+        navigationController?.pushViewController(vc, animated: false)
+    }
+    @IBAction func btnLocation(_ sender: Any) {
+    }
+    
+    
+    private func setui()
+    {
+        self.tbl_home.delegate = self
+        self.tbl_home.dataSource = self
+        tbl_home.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        tbl_home.isUserInteractionEnabled = true
+        tbl_home.register(UINib(nibName: "RatingTableCell", bundle: nil),forCellReuseIdentifier: "RatingTableCell")
+        tbl_home.register(UINib(nibName: "HomeTopcell", bundle: nil),forCellReuseIdentifier: "HomeTopcell")
+        viewTop.backgroundColor = .clear
+        viewDown.backgroundColor = .clear
+        
+    }
+}
+
+
+
+extension Homevc: UITableViewDelegate,UITableViewDataSource
+{
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return 3
+    }
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if section == 0
+        {
+            return 1
+        }
+        else if section == 1
+        {
+            return 1
+        }
+        else{
+            return ratingArray.count
+        }
+    }
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if indexPath.section == 0
+        {
+            let cell = self.tbl_home.dequeueReusableCell(withIdentifier: "HomeTopcell") as! HomeTopcell
+            cell.selectionStyle = .none
+            cell.arrayBnaner = self.bannerArray
+            if let name:String = MyUserDefaults.instance.get(key: .name){
+            cell.labelNamw.text = "Hi" + " " + name + ","
+            }
+            cell.AdCollectionView.reloadData()
+            return cell
+          
+            
+        }
+        
+        else if indexPath.section == 1
+        {
+            let cell = self.tbl_home.dequeueReusableCell(withIdentifier: "IteamCell") as! IteamCell
+            cell.requestArry = self.requestArray
+            cell.selectionStyle = .none
+            cell.collection.reloadData()
+            return cell
+            
+        }
+        else
+        {
+            
+            let cell = self.tbl_home.dequeueReusableCell(withIdentifier: "RatingTableCell") as! RatingTableCell
+            cell.heightViewTop.constant = 0.1
+            cell.ViewBack.backgroundColor = .clear
+            cell.ViewTopBack.isHidden = true
+            cell.ViewbottomBack.layer.cornerRadius = 12
+            cell.ViewbottomBack.dropShadow()
+            cell.lblName.text = ratingArray[indexPath.row].seller?.name
+            cell.lblComment.text = ratingArray[indexPath.row].review
+            cell.lblImage.kf.setImage(with: URL(string: "\(ratingArray[indexPath.row].seller?.image ?? "")"), placeholder: nil, options: nil)
+            cell.ViewStar.settings.fillMode = .precise
+            cell.ViewStar.rating = Double(ratingArray[indexPath.row].rating ?? "0") ?? 0.0
+            cell.ViewStar.isUserInteractionEnabled = false
+            cell.selectionStyle = .none
+            return cell
+        }
+        
+    }
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        if section == 1{
+            return viewTop
+        }
+        else if section == 2{
+            return viewDown
+        }
+        else{
+            return nil
+        }
+        
+    }
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        if section == 1
+        {
+            return 20
+        }
+        else if section == 2
+        {
+            return 20
+        }
+        else{
+            return 0.1
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if indexPath.section == 1
+        {
+            return 216 * 2
+        }
+        else {
+            return UITableView.automaticDimension
+        }
+    }
+}
+
+
+extension Homevc{
+    func hitApi(){
+        HomeViewModel.shared.home(){ [unowned self]
+            data  in
+            print(data)
+    
+            switch data{
+            case .success(let data , let code):
+                             self.homefeed = data
+                          print(data?.buyerRequestData)
+                                if let count = data?.banner?.count , count > 0{
+                                   for i in 0...count - 1{
+                                  self.bannerArray.append((data?.banner?[i])!)
+                                   }
+                               }
+                    if let count = data?.buyerRequestData?.count ,count > 0{
+                    for i in 0...count - 1{
+                    self.requestArray.append((data?.buyerRequestData?[i])!)
+                    }
+                }
+                if let count = data?.rating?.count ,count > 0{
+                    for i in 0...count - 1{
+                    self.ratingArray.append((data?.rating?[i])!)
+                    }
+                }
+                tbl_home.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+        }
+    }
+}

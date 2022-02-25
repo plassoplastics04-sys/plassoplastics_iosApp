@@ -1,0 +1,82 @@
+//
+//  ProfileViewModel.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 31/01/22.
+//
+
+import Foundation
+import UIKit
+
+
+struct profiledetail : Codable {
+    
+    let id: Int?
+    let name, email, company_name: String?
+    let mobile_no, businessType: Int?
+    let image: String?
+    let pan_no, gst_no: String?
+    //let password: NSNull
+    let status: Int?
+    let latitude, longitude: String?
+    //   // let chatID: NSNull
+    let state, city, address: String?
+    let pincode, user_Type, creditOption, notificationStatus: Int?
+    //let deviceToken: NSNull
+    let acceptedAt: String?
+    // let rejectedAt, rejectionReason, emailVerifiedAt, rememberToken: NSNull
+    let createdAt, updatedAt: String?
+}
+struct editProfileSeller: Codable{
+}
+
+
+class ProfileViewModel{
+    
+    static let shared = ProfileViewModel()
+    private init(){}
+    
+    
+    func profile(completion: @escaping (NetworkResult<profiledetail>) -> Void ) {
+        
+        NetworkManager.instance.request(endPoint: .profileDetailSeller,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<profiledetail>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
+    
+    func editProfileS(name: String?, email: String?, gstno:String?, panno: String?, companyName: String?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
+        
+        guard let image = Request.shared.profilePhoto, let img = image.jpegData(compressionQuality: 0.5) else {
+            showSnackBar(message: "Something Went Wrong")
+            return
+        }
+        let imageData =  ["image" : img]
+        let params = ["name" : name,
+                      "email" : email,
+                      "company_name" : companyName,
+                      "pan_no" : panno,
+                      "gst_no" : gstno] as [String:Any]
+        
+        
+        NetworkManager.instance.multipart(endpoint: .editProfileSeller, image: imageData, parameters: params, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+            switch result{
+                
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                
+                break
+            }
+        })
+        
+        
+    }
+    
+}

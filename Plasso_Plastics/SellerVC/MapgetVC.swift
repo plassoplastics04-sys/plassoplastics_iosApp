@@ -1,0 +1,125 @@
+//
+//  MapgetVC.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 28/01/22.
+//
+
+import UIKit
+import GoogleMaps
+import GooglePlaces
+
+class MapgetVC: UIViewController{
+
+    @IBOutlet weak var address_txt: UILabel!
+   
+    @IBOutlet weak var mapview: GMSMapView!
+   
+    private let searchRadius: Double = 1000
+    var markers = [GMSMarker]()
+    var city = ""
+    var lat = Double()
+    var long =  Double()
+    var delegate : CallBack?
+    var darkMarkerIndex = 0
+    let locationManager = CLLocationManager()
+    override func viewDidLoad() {
+        
+        
+        super.viewDidLoad()
+        address_txt.text = LocationManager.shared.currentCity
+        LocationManager.shared.startUpdating()
+        lat = LocationManager.shared.latitude
+        long = LocationManager.shared.longitude
+        
+        //getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: long))
+        
+        Request.shared.longitude = LocationManager.shared.longitude
+        Request.shared.latitude = LocationManager.shared.latitude
+        Request.shared.pinCode = LocationManager.shared.pincode 
+        Request.shared.cityName = LocationManager.shared.city
+        
+        Request.shared.stateName = LocationManager.shared.state
+        Request.shared.address = LocationManager.shared.currentCity
+        city = LocationManager.shared.city ?? ""
+    
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
+            print(LocationManager.shared.currentCity)
+            print(LocationManager.shared.latitude)
+            print(LocationManager.shared.longitude)
+            print(LocationManager.shared.pincode)
+            guard let lati:Double? = LocationManager.shared.latitude,let long:Double? = LocationManager.shared.longitude else {return}
+            guard let lat = CLLocationDegrees(exactly: lati ?? 0.0),let lon = CLLocationDegrees(exactly: long ?? 0.0) else {return}
+                   let coordinate = CLLocationCoordinate2D(latitude: lat, longitude:lon)
+                   self.mapview.camera = GMSCameraPosition(target: coordinate, zoom: 15, bearing: 0, viewingAngle: 0)
+        }
+
+    
+        
+        
+        
+        self.setupforlocation()
+        // Do any additional setup after loading the view.
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+   
+    }
+    
+    
+    @IBAction func btnSave(_ sender: Any) {
+        let address = LocationManager.shared.currentCity ?? ""
+        let fullAddress = address.components(separatedBy: ",")
+        
+        let street : String = fullAddress[0]
+        let block : String = fullAddress[1]
+      
+     let Final = street + "" + block + "" + city
+        
+        delegate?.sendData(myData: Final)
+        popup()
+       
+    }
+    
+    
+}
+  
+    
+    
+   
+   
+    
+ 
+extension MapgetVC :GMSMapViewDelegate,CLLocationManagerDelegate{
+    
+    func setupforlocation()
+    {
+        self.mapview.isMyLocationEnabled = true
+        self.mapview.settings.myLocationButton = true
+        self.mapview.settings.zoomGestures = true
+        self.mapview.settings.scrollGestures = true
+        self.mapview.settings.setAllGesturesEnabled(true)
+        self.mapview.padding = UIEdgeInsets(top: 0, left: 0, bottom: 25, right: 25)
+        self.mapview.delegate = self
+        self.locationManager.delegate = self
+        self.locationManager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
+        self.locationManager.requestWhenInUseAuthorization()
+        self.locationManager.startUpdatingLocation()
+        self.locationManager.requestAlwaysAuthorization()
+    }
+    
+   
+}
+
+   
+           
+
+protocol CallBack{
+    func sendData(myData: String)
+}
+    
+    
+    
+    
+ 

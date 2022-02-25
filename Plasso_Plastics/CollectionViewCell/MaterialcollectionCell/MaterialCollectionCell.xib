@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Kastelov - Axiforma Medium.otf">
+            <string>Axiforma-Medium</string>
+        </array>
+        <array key="Kastelov - Axiforma SemiBold.otf">
+            <string>Axiforma-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="MaterialCollectionCell" customModule="Plasso_Plastics" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="239" height="220"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="239" height="220"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HvU-22-AqT">
+                        <rect key="frame" x="0.0" y="0.0" width="239" height="220"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JV7-Qr-dn1">
+                                <rect key="frame" x="20" y="5" width="199" height="205"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="buyerheadingImg" translatesAutoresizingMaskIntoConstraints="NO" id="UZk-uS-i8P">
+                                        <rect key="frame" x="10" y="5" width="179" height="95"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="95" id="Ojw-5W-ghf"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="HDPE Blow" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xIl-6n-0hL">
+                                        <rect key="frame" x="10" y="10" width="57.5" height="20"/>
+                                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.67659976779999997" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="20" id="4pN-bD-KHC"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="11"/>
+                                        <color key="textColor" red="1" green="1" blue="1" alpha="0.89465291609999997" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="pu6-B2-Kfq">
+                                        <rect key="frame" x="10" y="110" width="74" height="82"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="kzn-Fg-LKa">
+                                                <rect key="frame" x="0.0" y="0.0" width="74" height="31"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Color of Scrap" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z6i-oT-jli">
+                                                        <rect key="frame" x="0.0" y="0.0" width="74" height="11"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="11" id="7w5-tr-TDA"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="11"/>
+                                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.73999999999999999" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Black" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FUn-CJ-6UX">
+                                                        <rect key="frame" x="0.0" y="19" width="74" height="12"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="12" id="BCq-M0-uh9"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="11"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Vgt-3a-ga4">
+                                                <rect key="frame" x="0.0" y="49" width="74" height="33"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scrap Quantity" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hWu-lZ-s3t">
+                                                        <rect key="frame" x="0.0" y="0.0" width="74" height="11"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="11" id="Ppq-Sf-eP7"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="11"/>
+                                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.73999999999999999" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="20 Kg." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Agu-z5-jAV">
+                                                        <rect key="frame" x="0.0" y="19" width="74" height="14"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="14" id="4ml-XP-1MB"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="11"/>
+                                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="xIl-6n-0hL" firstAttribute="top" secondItem="JV7-Qr-dn1" secondAttribute="top" constant="10" id="0E9-TC-D4A"/>
+                                    <constraint firstItem="pu6-B2-Kfq" firstAttribute="leading" secondItem="JV7-Qr-dn1" secondAttribute="leading" constant="10" id="8k2-9u-QOp"/>
+                                    <constraint firstAttribute="bottom" secondItem="pu6-B2-Kfq" secondAttribute="bottom" constant="13" id="dvm-Kq-0Af"/>
+                                    <constraint firstItem="xIl-6n-0hL" firstAttribute="leading" secondItem="JV7-Qr-dn1" secondAttribute="leading" constant="10" id="heH-LU-ipH"/>
+                                    <constraint firstItem="pu6-B2-Kfq" firstAttribute="top" secondItem="UZk-uS-i8P" secondAttribute="bottom" constant="10" id="lBp-Gu-oyP"/>
+                                    <constraint firstItem="UZk-uS-i8P" firstAttribute="leading" secondItem="JV7-Qr-dn1" secondAttribute="leading" constant="10" id="oZe-xj-zWY"/>
+                                    <constraint firstItem="UZk-uS-i8P" firstAttribute="top" secondItem="JV7-Qr-dn1" secondAttribute="top" constant="5" id="pFX-rL-PQR"/>
+                                    <constraint firstAttribute="trailing" secondItem="UZk-uS-i8P" secondAttribute="trailing" constant="10" id="ppQ-he-BKt"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="JV7-Qr-dn1" firstAttribute="leading" secondItem="HvU-22-AqT" secondAttribute="leading" constant="20" id="A9c-BZ-ByE"/>
+                            <constraint firstAttribute="trailing" secondItem="JV7-Qr-dn1" secondAttribute="trailing" constant="20" id="boA-DF-cKT"/>
+                            <constraint firstAttribute="bottom" secondItem="JV7-Qr-dn1" secondAttribute="bottom" constant="10" id="hGS-TD-Fp4"/>
+                            <constraint firstItem="JV7-Qr-dn1" firstAttribute="top" secondItem="HvU-22-AqT" secondAttribute="top" constant="5" id="nbS-h7-bHb"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="HvU-22-AqT" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="22M-8p-z6r"/>
+                <constraint firstItem="HvU-22-AqT" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="9z0-HV-OVx"/>
+                <constraint firstAttribute="trailing" secondItem="HvU-22-AqT" secondAttribute="trailing" id="Hrx-oE-BDC"/>
+                <constraint firstAttribute="bottom" secondItem="HvU-22-AqT" secondAttribute="bottom" id="Vq0-rf-IIX"/>
+            </constraints>
+            <size key="customSize" width="239" height="220"/>
+            <point key="canvasLocation" x="274.63768115942031" y="132.58928571428572"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="buyerheadingImg" width="84" height="40"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

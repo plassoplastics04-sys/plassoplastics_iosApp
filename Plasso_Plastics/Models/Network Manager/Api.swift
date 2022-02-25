@@ -1,0 +1,57 @@
+//
+//  Apis.swift
+//  ADChat
+//
+//  Created by Udit on 05/01/22.
+//  Copyright © 2019 Aquib. All rights reserved.
+//
+
+import Foundation
+import SwiftUI
+enum Api {
+    case baseUrl
+    case login
+    case profileDetailSeller
+    case mobileVerify
+    case SignUp
+    case editProfileSeller
+    case NotificationSeller
+    case HomeFeed
+    case StatusSeller
+    case ItemDetailSeller
+    case TypeOfScrap
+    case Application
+    case ScrapForm
+    case QuantityUnit
+    case PostRequest
+    case HistorySeller
+    case RequestNow
+    case BuyerHome
+    case BuyerStatus
+    
+    
+    var value:String{
+        switch self {
+        case .baseUrl: return "http://15.207.35.97/plasso-plastic/"
+        case .login: return "api/login"
+        case .profileDetailSeller: return "api/seller/get-profile"
+        case .mobileVerify: return "api/mobile-no"
+        case .SignUp: return "api/signup"
+        case .editProfileSeller: return "api/seller/edit-profile"
+        case .NotificationSeller: return "api/seller/notification"
+        case .HomeFeed: return "api/seller/home"
+        case .StatusSeller: return "api/seller/request-list"
+        case .ItemDetailSeller: return "api/seller/item-details"
+        case .TypeOfScrap: return "api/scrap-type"
+        case .Application: return "api/application"
+        case .ScrapForm: return "api/scrap-form"
+        case .QuantityUnit: return "api/quantity-unit"
+        case .PostRequest: return "api/seller/add-product"
+        case .HistorySeller: return "api/seller/product/status"
+        case .RequestNow: return "api/seller/request-now"
+        case .BuyerHome: return "api/user/home"
+        case .BuyerStatus: return "api/user/order-status"
+            
+        }
+    }
+}

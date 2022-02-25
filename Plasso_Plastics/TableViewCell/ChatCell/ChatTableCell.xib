@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Metropolis-Medium.otf">
+            <string>Metropolis-Medium</string>
+        </array>
+        <array key="Metropolis-SemiBold.otf">
+            <string>Metropolis-SemiBold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="127" id="KGk-i7-Jjw" customClass="ChatTableCell" customModule="Plasso_Plastics" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="362" height="127"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="362" height="127"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="C7s-gD-mMp">
+                        <rect key="frame" x="0.0" y="0.0" width="362" height="127"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fQ5-wR-t4w">
+                                <rect key="frame" x="20" y="10" width="322" height="112"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CU6-VY-NWw">
+                                        <rect key="frame" x="10" y="10" width="55" height="45"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="45" id="0hM-Nt-Tea"/>
+                                            <constraint firstAttribute="width" constant="55" id="Gcu-Zo-uMR"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Electronic Waste" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yaP-MJ-hEw">
+                                        <rect key="frame" x="75" y="13" width="124.5" height="15"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="15" id="xgs-2C-PBs"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="Metropolis-SemiBold" family="Metropolis" pointSize="15"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Order Id : 2563263" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gEw-oJ-W63">
+                                        <rect key="frame" x="75" y="38" width="118.5" height="13"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="13" id="XHQ-6r-dQ6"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64097342585885764" colorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zbI-cN-RTN">
+                                        <rect key="frame" x="0.0" y="66" width="322" height="1"/>
+                                        <color key="backgroundColor" red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="1" colorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="fBV-el-xLd"/>
+                                        </constraints>
+                                    </view>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hello, How are you?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mOA-i6-YhS">
+                                        <rect key="frame" x="10" y="80" width="239.5" height="15"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="15" id="dZk-MP-69f"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="Metropolis-SemiBold" family="Metropolis" pointSize="13"/>
+                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.83810607101743573" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text="Today" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZPO-i7-lrt">
+                                        <rect key="frame" x="274.5" y="81.5" width="37.5" height="12"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="12" id="Lk7-tJ-7Ih"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="Metropolis-SemiBold" family="Metropolis" pointSize="12"/>
+                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstItem="yaP-MJ-hEw" firstAttribute="leading" secondItem="CU6-VY-NWw" secondAttribute="trailing" constant="10" id="2eG-Px-lXE"/>
+                                    <constraint firstItem="gEw-oJ-W63" firstAttribute="leading" secondItem="yaP-MJ-hEw" secondAttribute="leading" id="BRt-EU-4oc"/>
+                                    <constraint firstItem="zbI-cN-RTN" firstAttribute="top" secondItem="CU6-VY-NWw" secondAttribute="bottom" constant="11" id="J7N-jp-mMG"/>
+                                    <constraint firstItem="CU6-VY-NWw" firstAttribute="top" secondItem="fQ5-wR-t4w" secondAttribute="top" constant="10" id="Nd1-II-3vv"/>
+                                    <constraint firstAttribute="trailing" secondItem="zbI-cN-RTN" secondAttribute="trailing" id="OUZ-Qf-RUa"/>
+                                    <constraint firstItem="ZPO-i7-lrt" firstAttribute="centerY" secondItem="mOA-i6-YhS" secondAttribute="centerY" id="Rcs-05-poX"/>
+                                    <constraint firstItem="yaP-MJ-hEw" firstAttribute="top" secondItem="fQ5-wR-t4w" secondAttribute="top" constant="13" id="UIg-BJ-8gg"/>
+                                    <constraint firstItem="zbI-cN-RTN" firstAttribute="leading" secondItem="fQ5-wR-t4w" secondAttribute="leading" id="XCo-eb-Sb9"/>
+                                    <constraint firstAttribute="bottom" secondItem="mOA-i6-YhS" secondAttribute="bottom" constant="17" id="aIy-rn-YUL"/>
+                                    <constraint firstItem="gEw-oJ-W63" firstAttribute="top" secondItem="yaP-MJ-hEw" secondAttribute="bottom" constant="10" id="bv0-Hp-6ar"/>
+                                    <constraint firstItem="mOA-i6-YhS" firstAttribute="top" secondItem="zbI-cN-RTN" secondAttribute="bottom" constant="13" id="oap-VC-ir4"/>
+                                    <constraint firstItem="CU6-VY-NWw" firstAttribute="leading" secondItem="fQ5-wR-t4w" secondAttribute="leading" constant="10" id="pmW-2H-bFb"/>
+                                    <constraint firstAttribute="trailing" secondItem="ZPO-i7-lrt" secondAttribute="trailing" constant="10" id="ppi-tr-PVE"/>
+                                    <constraint firstItem="mOA-i6-YhS" firstAttribute="leading" secondItem="fQ5-wR-t4w" secondAttribute="leading" constant="10" id="ql1-SM-sWo"/>
+                                    <constraint firstItem="ZPO-i7-lrt" firstAttribute="leading" secondItem="mOA-i6-YhS" secondAttribute="trailing" constant="25" id="wv7-Ho-Jne"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.048739037924255005" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstItem="fQ5-wR-t4w" firstAttribute="top" secondItem="C7s-gD-mMp" secondAttribute="top" constant="10" id="JAz-wW-Rab"/>
+                            <constraint firstItem="fQ5-wR-t4w" firstAttribute="leading" secondItem="C7s-gD-mMp" secondAttribute="leading" constant="20" id="crG-c1-9yQ"/>
+                            <constraint firstAttribute="trailing" secondItem="fQ5-wR-t4w" secondAttribute="trailing" constant="20" id="lR2-EE-fQs"/>
+                            <constraint firstAttribute="bottom" secondItem="fQ5-wR-t4w" secondAttribute="bottom" constant="5" id="psf-l9-hTK"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="C7s-gD-mMp" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="avP-QY-I7f"/>
+                    <constraint firstAttribute="trailing" secondItem="C7s-gD-mMp" secondAttribute="trailing" id="hJO-fg-5ce"/>
+                    <constraint firstAttribute="bottom" secondItem="C7s-gD-mMp" secondAttribute="bottom" id="oqN-87-SG3"/>
+                    <constraint firstItem="C7s-gD-mMp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="rS0-Vz-iAR"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="imgView" destination="CU6-VY-NWw" id="BXD-aI-7Io"/>
+                <outlet property="lblDay" destination="ZPO-i7-lrt" id="Ug2-QV-0ZB"/>
+                <outlet property="lblMsg" destination="mOA-i6-YhS" id="CtC-eY-xT2"/>
+                <outlet property="lblName" destination="yaP-MJ-hEw" id="U0F-zH-YPR"/>
+                <outlet property="lblOrderId" destination="gEw-oJ-W63" id="cMn-Mh-0Xa"/>
+                <outlet property="viewBack" destination="fQ5-wR-t4w" id="01u-o3-vXa"/>
+            </connections>
+            <point key="canvasLocation" x="168.11594202898553" y="120.87053571428571"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

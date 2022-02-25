@@ -1,0 +1,110 @@
+//
+//  MapVC.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 18/02/22.
+//
+
+import UIKit
+import GoogleMaps
+import GooglePlaces
+
+
+class MapVC: UIViewController {
+
+    @IBOutlet weak var ViewMap: GMSMapView!
+    @IBOutlet weak var lbladdress: UILabel!
+    
+    
+    private let searchRadius: Double = 1000
+    var markers = [GMSMarker]()
+    var city = ""
+    var lat = Double()
+    var long =  Double()
+    var delegate : DataSet?
+    var darkMarkerIndex = 0
+    let locationManager = CLLocationManager()
+    
+    
+    
+    
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        lbladdress.text = LocationManager.shared.currentCity
+    
+    Request.shared.longitude = LocationManager.shared.longitude
+    Request.shared.latitude = LocationManager.shared.latitude
+    Request.shared.pinCode = LocationManager.shared.pincode
+    Request.shared.cityName = LocationManager.shared.city
+    Request.shared.stateName = LocationManager.shared.state
+    Request.shared.address = LocationManager.shared.currentCity
+    city = LocationManager.shared.city ?? ""
+
+    
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
+        print(LocationManager.shared.currentCity)
+        print(LocationManager.shared.latitude)
+        print(LocationManager.shared.longitude)
+        print(LocationManager.shared.pincode)
+        guard let lati:Double? = LocationManager.shared.latitude,let long:Double? = LocationManager.shared.longitude else {return}
+        guard let lat = CLLocationDegrees(exactly: lati ?? 0.0),let lon = CLLocationDegrees(exactly: long ?? 0.0) else {return}
+               let coordinate = CLLocationCoordinate2D(latitude: lat, longitude:lon)
+               self.ViewMap.camera = GMSCameraPosition(target: coordinate, zoom: 15, bearing: 0, viewingAngle: 0)
+    }
+
+
+    
+    
+    
+    self.setupforlocation()
+    // Do any additional setup after loading the view.
+}
+
+    
+    @IBAction func btnContinue(_ sender: Any) {
+        let address = LocationManager.shared.currentCity ?? ""
+        let fullAddress = address.components(separatedBy: ",")
+        
+        let street : String = fullAddress[0]
+        let block : String = fullAddress[1]
+      
+     let Final = street + "" + block + "" + city
+        
+        delegate?.sendData(myData: Final)
+        popup()
+    }
+    
+}
+extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
+    
+    func setupforlocation()
+    {
+        self.ViewMap.isMyLocationEnabled = true
+        self.ViewMap.settings.myLocationButton = true
+        self.ViewMap.settings.zoomGestures = true
+        self.ViewMap.settings.scrollGestures = true
+        self.ViewMap.settings.setAllGesturesEnabled(true)
+        self.ViewMap.padding = UIEdgeInsets(top: 0, left: 0, bottom: 25, right: 25)
+        self.ViewMap.delegate = self
+        self.locationManager.delegate = self
+        self.locationManager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
+        self.locationManager.requestWhenInUseAuthorization()
+        self.locationManager.startUpdatingLocation()
+        self.locationManager.requestAlwaysAuthorization()
+    }
+    
+   
+}
+
+   
+           
+
+protocol DataSet{
+    func sendData(myData: String)
+}
+    
+    
+    
+    
+ 

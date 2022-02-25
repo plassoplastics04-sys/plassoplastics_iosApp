@@ -1,0 +1,143 @@
+//
+//  NotificationVC.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 13/01/22.
+//
+
+import UIKit
+
+class NotificationVC: UIViewController {
+
+    
+    var details = ["1", "2", "3", "4", "5", "6", "7"]
+    var Details : NotificationData?
+    var notificatioArray = [Notifications]()
+    
+
+
+  //  var details = ["1", "2", "3", "4", "5", "6"]
+    @IBOutlet weak var tblView: UITableView!
+    @IBOutlet weak var viewBack: UIView!
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        hitApi()
+        initSetup()
+        viewBack.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        
+    }
+    
+    @IBAction func btnBack(_ sender: Any) {
+        popup()
+    }
+    
+
+}
+
+
+extension NotificationVC{
+    func initSetup(){
+        tblView.delegate = self
+        tblView.dataSource = self
+        tblView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        tblView.register(UINib(nibName: "NotificationCell", bundle: nil),forCellReuseIdentifier: "NotificationCell")
+        
+    }
+}
+//MARK: - Extension Table view Delegate
+extension NotificationVC : UITableViewDelegate{
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        return UITableView.automaticDimension
+    }
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return Details?.notification?.count ?? 0
+    }
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return Details?.notification?[section].list?.count ?? 0
+       
+    }
+}
+//MARK: - Extension Table view Data Source
+extension NotificationVC : UITableViewDataSource{
+   
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: "NotificationCell", for: indexPath) as? NotificationCell else {
+            fatalError("wrong")
+        }
+        
+        
+        cell.lblMessage.text = Details?.notification?[indexPath.section].list?[indexPath.row].message
+        
+        if Details?.notification?.count == 1{
+            viewBack.layer.cornerRadius = 12
+        }
+        else{
+        if indexPath.row == 0{
+           
+           
+            cell.viewBack.roundUpperBothCorner(cornerRadius: 12)
+            
+        }
+        else if  Details?.notification?.count ?? 0 - 1 ==  indexPath.row{
+            cell.viewBack.roundLowerBothCorner(cornerRadius: 12)
+        }
+        else{
+            cell.clipsToBounds = true
+            cell.viewBack.layer.cornerRadius = 0
+            
+        }
+        }
+        
+        
+        cell.lblTime.text = notificatioArray[indexPath.section].list?[indexPath.row].time
+        cell.selectionStyle = .none
+        
+        
+        return cell
+    }
+    
+   
+    
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "NotificatioheaderCell")  as? NotificatioheaderCell
+        
+        cell?.lblHeader.text = Details?.notification?[section].date
+        return cell
+    }
+    
+    
+}
+
+extension NotificationVC{
+    func hitApi(){
+        HomeViewModel.shared.notification(){ [unowned self]
+            data  in
+            print(data)
+            switch data{
+            case .success(let data , let code):
+               // print(order?.id)
+                self.Details = data
+                if let count = data?.notification?.count , count > 0{
+                    for i in 0...count - 1{
+                    self.notificatioArray.append((data?.notification?[i])!)
+                    }
+                }
+//                if let counts =  Notifications.list?.count ?? 0 > 0{
+//                    for i in 0...counts - 1{
+//                        self.listArr.append(Notification.list?[i])
+//                    }
+//                }
+                tblView.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+    }
+        
+        
+}
+}

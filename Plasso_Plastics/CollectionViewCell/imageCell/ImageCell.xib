@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Axiforma-Medium.ttf">
+            <string>Axiforma-Medium</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="ImageCell" customModule="Plasso_Plastics" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="155" height="100"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="155" height="100"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VJS-dV-Ena">
+                        <rect key="frame" x="0.0" y="0.0" width="155" height="100"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="37n-nK-mxF">
+                                <rect key="frame" x="10" y="10" width="135" height="82"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Uploadimage" translatesAutoresizingMaskIntoConstraints="NO" id="uxw-cp-eig">
+                                        <rect key="frame" x="52.5" y="18" width="30" height="23"/>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add Photos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-CV-3sT">
+                                        <rect key="frame" x="30.5" y="51" width="74" height="13"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="13" id="af2-fs-Ysw"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="GTe-fz-Hsp">
+                                        <rect key="frame" x="0.0" y="0.0" width="135" height="82"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title=" "/>
+                                        <connections>
+                                            <action selector="btnAddImage:" destination="gTV-IL-0wX" eventType="touchUpInside" id="lnu-mJ-u6z"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="centerX" secondItem="uxw-cp-eig" secondAttribute="centerX" id="1Zw-3P-KgG"/>
+                                    <constraint firstItem="uxw-cp-eig" firstAttribute="top" secondItem="37n-nK-mxF" secondAttribute="top" constant="18" id="2bU-h0-qjU"/>
+                                    <constraint firstItem="GTe-fz-Hsp" firstAttribute="top" secondItem="37n-nK-mxF" secondAttribute="top" id="FHZ-mg-LBx"/>
+                                    <constraint firstAttribute="trailing" secondItem="GTe-fz-Hsp" secondAttribute="trailing" id="HVz-rW-X1Q"/>
+                                    <constraint firstItem="GTe-fz-Hsp" firstAttribute="leading" secondItem="37n-nK-mxF" secondAttribute="leading" id="Jbt-Ab-wRT"/>
+                                    <constraint firstAttribute="height" constant="82" id="Koc-7R-KAL"/>
+                                    <constraint firstAttribute="bottom" secondItem="GTe-fz-Hsp" secondAttribute="bottom" id="PQF-1H-UKR"/>
+                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="top" secondItem="uxw-cp-eig" secondAttribute="bottom" constant="10" id="QGE-Lf-uaL"/>
+                                    <constraint firstItem="uxw-cp-eig" firstAttribute="centerX" secondItem="37n-nK-mxF" secondAttribute="centerX" id="Xli-Pc-e1O"/>
+                                    <constraint firstAttribute="width" constant="135" id="dZq-4u-Whz"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="37n-nK-mxF" secondAttribute="bottom" constant="8" id="Onm-Fq-0io"/>
+                            <constraint firstAttribute="trailing" secondItem="37n-nK-mxF" secondAttribute="trailing" constant="10" id="VlH-GJ-S1M"/>
+                            <constraint firstItem="37n-nK-mxF" firstAttribute="leading" secondItem="VJS-dV-Ena" secondAttribute="leading" constant="10" id="dOS-Ds-3ZO"/>
+                            <constraint firstItem="37n-nK-mxF" firstAttribute="top" secondItem="VJS-dV-Ena" secondAttribute="top" constant="10" id="i4z-n2-bdo"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="VJS-dV-Ena" secondAttribute="trailing" id="LAV-Zt-fnF"/>
+                <constraint firstItem="VJS-dV-Ena" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="Lc2-Rs-gK1"/>
+                <constraint firstItem="VJS-dV-Ena" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="onn-8z-4MY"/>
+                <constraint firstAttribute="bottom" secondItem="VJS-dV-Ena" secondAttribute="bottom" id="uFv-TQ-Jey"/>
+            </constraints>
+            <size key="customSize" width="155" height="100"/>
+            <connections>
+                <outlet property="UiView" destination="37n-nK-mxF" id="3Gk-7X-Iid"/>
+            </connections>
+            <point key="canvasLocation" x="29.710144927536234" y="70.3125"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="Uploadimage" width="30.5" height="23"/>
+    </resources>
+</document>

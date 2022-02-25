@@ -1,0 +1,565 @@
+//
+//  Requestvc.swift
+//  Plasso_Plastics
+//
+//  Created by Pawan Kumar on 13/09/21.
+//
+
+import UIKit
+import IBAnimatable
+import DropDown
+import AVFoundation
+import AVKit
+import DBAttachmentPickerController
+import BSImagePicker
+
+class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigationControllerDelegate{
+    
+    
+    
+    
+    //MARK: - Property's
+    var washStatusArray = ["Washed","Unwashed"]
+    var supplyArray = ["Ongoing","Onetime"]
+    var ScrapTypeArray = [String]()
+    var ScrapId = [Int]()
+    var applicationArray = [String]()
+    var formScrapArray = [String]()
+    var ScrapFormId = [Int]()
+    var Application = [Int]()
+    var unitId = [Int]()
+    var unitArray = [String]()
+    var details:[UIImage] = []
+    var ScrapTypeId = Int()
+    var ScrapformId = Int()
+    var applicationId = Int()
+    var unitTypeID = Int()
+    var SelectedAssets = [PHAsset]()
+    var washStatus = Int()
+    var supplyType = Int()
+    var clear = 0
+    
+    
+    
+    //MARK: - Outlet's
+    @IBOutlet weak var heightTf: NSLayoutConstraint!
+    @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
+    @IBOutlet weak var ViewDashed: UIView!
+    @IBOutlet weak var imgCollectionview: UICollectionView!
+    @IBOutlet weak var btnAddImage: UIButton!
+    @IBOutlet weak var tfLocation: AnimatableTextField!
+    @IBOutlet weak var tvInfo: AnimatableTextView!
+    @IBOutlet weak var tfPrice: AnimatableTextField!
+    @IBOutlet weak var tfSupply: AnimatableTextField!
+    @IBOutlet weak var tfUnit: AnimatableTextField!
+    @IBOutlet weak var tfQuantity: AnimatableTextField!
+    @IBOutlet weak var tfScrapForm: AnimatableTextField!
+    @IBOutlet weak var tfApplication: AnimatableTextField!
+    @IBOutlet weak var tfTypeOfScrap: AnimatableTextField!
+    @IBOutlet weak var tfWashStatus: AnimatableTextField!
+    @IBOutlet weak var TFSelectWash: AnimatableTextField!
+    @IBOutlet weak var viewTopBack: UIView!
+    @IBOutlet weak var txtColorOfScrap: AnimatableTextField!
+    
+    
+    
+    //MARK: - DropDown
+    
+    let dropScrapType = DropDown()
+    let dropDownApplication = DropDown()
+    let dropScrapForm = DropDown()
+    let dropUnit = DropDown()
+    let dropSupply = DropDown()
+    let dropWash = DropDown()
+    // private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
+    
+    
+    //MARK: - View Life Cycle
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        dropDown()
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        typeOfScrap()
+        initSetup()
+        if clear == 0 {
+            heightTf.constant = 0
+            heightviewWashStatus.constant = 58
+            TFSelectWash.isHidden = true
+        }
+    }
+    
+    
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewWillDisappear(false)
+        if clear == 1{
+            clear = 0
+            print("no change")
+        }
+        else {
+            ScrapTypeArray.removeAll()
+            applicationArray.removeAll()
+            formScrapArray.removeAll()
+            unitArray.removeAll()
+            txtColorOfScrap.text = ""
+            tfTypeOfScrap.text = ""
+            tfApplication.text = ""
+            tfScrapForm.text = ""
+            tfUnit.text = ""
+            tfSupply.text = ""
+            tfWashStatus.text = ""
+            tfPrice.text = ""
+            tfQuantity.text = ""
+            tfLocation.text = ""
+            TFSelectWash.text = ""
+            clear = 0
+        }
+        
+    }
+    //MARK: - Action's
+    @IBAction func AddImageBtn(_ sender: Any) {
+        addImage()
+    }
+    @IBAction func btnTypeOfScrap(_ sender: Any) {
+        dropScrapType.dataSource = ScrapTypeArray
+        dropScrapType.show()
+    }
+    @IBAction func btnApplication(_ sender: Any) {
+        dropDownApplication.dataSource = applicationArray
+        dropDownApplication.show()
+    }
+    @IBAction func btnScrapForm(_ sender: Any) {
+        dropScrapForm.dataSource = formScrapArray
+        dropScrapForm.show()
+    }
+    @IBAction func btnWashStatus(_ sender: Any) {
+        dropWash.dataSource = washStatusArray
+        dropWash.show()
+    }
+    @IBAction func btnUnit(_ sender: Any) {
+        dropUnit.dataSource = unitArray
+        dropUnit.show()
+    }
+    @IBAction func btnRequest(_ sender: Any) {
+        if validation(){
+        RequestApi()
+        }
+    }
+    
+    @IBAction func btnSupply(_ sender: Any) {
+        dropSupply.dataSource = supplyArray
+        dropSupply.show()
+    }
+    
+    @IBAction func btnLocation(_ sender: Any) {
+        clear = 1
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+}
+//MARK: - Extension
+extension Requestvc {
+    func initSetup(){
+        imgCollectionview.delegate = self
+        imgCollectionview.dataSource = self
+        ViewDashed.addDashedBorder(remove: false)
+        
+    }
+    func dropDown(){
+        //MARK: - DropDown Scrap Type
+        dropScrapType.anchorView = tfTypeOfScrap
+        dropScrapType.bottomOffset = CGPoint(x: 0, y:(dropScrapType.anchorView?.plainView.bounds.height)!)
+        dropScrapType.topOffset = CGPoint(x: 0, y:-(dropScrapType.anchorView?.plainView.bounds.height)!)
+        dropScrapType.direction = .bottom
+        tfTypeOfScrap.text =  dropScrapType.selectedItem
+        dropScrapType.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfTypeOfScrap.text = ScrapTypeArray[index]
+            ScrapTypeId = ScrapId[index]
+            Request.shared.scrapId = ScrapTypeId
+        }
+        //MARK: - DropDown Application
+        dropDownApplication.anchorView = tfApplication
+        dropDownApplication.bottomOffset = CGPoint(x: 0, y:(dropDownApplication.anchorView?.plainView.bounds.height)!)
+        dropDownApplication.topOffset = CGPoint(x: 0, y:-(dropDownApplication.anchorView?.plainView.bounds.height)!)
+        dropDownApplication.direction = .bottom
+        tfApplication.text =  dropDownApplication.selectedItem
+        dropDownApplication.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfApplication.text = applicationArray[index]
+            applicationId = Application[index]
+            Request.shared.applicationId = applicationId
+        }
+        //MARK: - DropDown Scrap Form
+        dropScrapForm.anchorView = tfScrapForm
+        dropScrapForm.bottomOffset = CGPoint(x: 0, y:(dropScrapForm.anchorView?.plainView.bounds.height)!)
+        dropScrapForm.topOffset = CGPoint(x: 0, y:-(dropScrapForm.anchorView?.plainView.bounds.height)!)
+        dropScrapForm.direction = .bottom
+        tfScrapForm.text =  dropScrapForm.selectedItem
+        dropScrapForm.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfScrapForm.text = formScrapArray[index]
+            ScrapformId = ScrapFormId[index]
+            Request.shared.scrapForm = ScrapformId
+        }
+        //MARK: - DropDown Unit
+        dropUnit.anchorView = tfUnit
+        dropUnit.bottomOffset = CGPoint(x: 0, y:(dropUnit.anchorView?.plainView.bounds.height)!)
+        dropUnit.topOffset = CGPoint(x: 0, y:-(dropUnit.anchorView?.plainView.bounds.height)!)
+        dropUnit.direction = .bottom
+        tfUnit.text =  dropUnit.selectedItem
+        dropUnit.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfUnit.text = unitArray[index]
+            unitTypeID = unitId[index]
+            Request.shared.unitid = unitTypeID
+        }
+        //MARK: - DropDown Wash Status
+        dropWash.anchorView = tfWashStatus
+        dropWash.bottomOffset = CGPoint(x: 0, y:(dropWash.anchorView?.plainView.bounds.height)!)
+        dropWash.topOffset = CGPoint(x: 0, y:-(dropWash.anchorView?.plainView.bounds.height)!)
+        dropWash.direction = .bottom
+        tfWashStatus.text =  dropWash.selectedItem
+        dropWash.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfWashStatus.text = washStatusArray[index]
+            if tfWashStatus.text == "Washed"{
+                heightTf.constant = 50
+                heightviewWashStatus.constant = 110
+                TFSelectWash.isHidden = false
+                washStatus = 0
+                TFSelectWash.placeholder = "Enter moisture percentage"
+            }
+            else if tfWashStatus.text == "Unwashed"
+            {
+                TFSelectWash.isHidden = false
+                heightTf.constant = 50
+                heightviewWashStatus.constant = 110
+                washStatus = 1
+                TFSelectWash.placeholder = "Enter shortage percentage"
+            }
+        }
+        //MARK: - DropDown Supply Type
+        dropSupply.anchorView = tfSupply
+        dropSupply.bottomOffset = CGPoint(x: 0, y:(dropSupply.anchorView?.plainView.bounds.height)!)
+        dropSupply.topOffset = CGPoint(x: 0, y:-(dropSupply.anchorView?.plainView.bounds.height)!)
+        dropSupply.direction = .bottom
+        tfSupply.text =  dropSupply.selectedItem
+        dropSupply.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfSupply.text = supplyArray[index]
+        }
+    }
+}
+
+//MARK: - Extension CollectionViewDelegate
+extension Requestvc: UICollectionViewDelegate{
+}
+//MARK: - Extension CollectionViewDataSource
+extension Requestvc: UICollectionViewDataSource{
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return details.count
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "ImageCollectionCell", for: indexPath as IndexPath) as? ImageCollectionCell else {
+            fatalError("not found")
+        }
+        cell.imgView.image = (details[indexPath.row])
+        //cell.imgView.image =  UIImage(named: "sellertImgUnselected")
+        return cell
+    }
+    
+}
+//MARK: - Extension CollectionViewDelegateFlowLayout
+extension Requestvc: UICollectionViewDelegateFlowLayout{
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        
+        let widths = collectionView.bounds.width
+        let heights = collectionView.bounds.height
+        return CGSize(width: widths, height: heights)
+    }
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return 10
+    }
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        return 0
+    }
+}
+
+
+
+//MARK: - Extension Api
+extension Requestvc{
+    func typeOfScrap(){
+        //MARK: - Api Type of Scrap
+        RequestViewModel.shared.typeOfScrap(){ [unowned self]
+            data  in
+            
+            switch data{
+            case .success(let data , _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.ScrapTypeArray.append((data?[i].scrap_type_name)!)
+                        self.ScrapId.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+        //MARK: - Api Application
+        RequestViewModel.shared.application(){ [unowned self]
+            data  in
+            
+            switch data{
+            case .success(let data , _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.applicationArray.append((data?[i].application_name)!)
+                        self.Application.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+        //MARK: - Api Scrap Form
+        RequestViewModel.shared.ScrapForm(){ [unowned self]
+            data in
+            switch(data){
+                
+            case .success(let data, _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.formScrapArray.append((data?[i].scrap_form_name)!)
+                        self.ScrapFormId.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+        //MARK: - Api Quantity Unit
+        RequestViewModel.shared.quantityUnit(){ [unowned self]
+            data in
+            switch(data){
+            case .success(let data, _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.unitArray.append((data?[i].unit_name)!)
+                        self.unitId.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+    }
+    
+    
+    
+    func RequestApi(){
+        RequestViewModel.shared.postrequest(scrapColor: txtColorOfScrap.text, Quantity: tfQuantity.text, washtype: washStatus, supplyType: tfSupply.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
+        {
+            [unowned self]
+            data in
+            switch(data){
+            case .success(let data, _):
+                let story = UIStoryboard(name: "Main", bundle:nil)
+                let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+                navigationController?.setViewControllers([vc], animated: false)
+                break
+            case .failure(_):
+                break
+            }
+        }
+    }
+}
+
+extension Requestvc: CallBack{
+    func sendData(myData: String) {
+        tfLocation.text = myData
+    }
+}
+
+
+
+
+
+//MARK: - Add Image
+extension Requestvc {
+    func addImage()  {
+        let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
+        var evenAssets = [PHAsset]()
+        let imagePicker = ImagePickerController(selectedAssets: SelectedAssets)
+        imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
+        imagePicker.settings.selection.max = 5
+        imagePicker.settings.theme.selectionStyle = .numbered
+        imagePicker.settings.selection.unselectOnReachingMax = true
+        
+        self.presentImagePicker(imagePicker, select: { (asset) in
+            print("Selected: \(asset)")
+            evenAssets.append(asset)
+        }, deselect: { (asset) in
+            //evenAssets.remove(at: asset)
+            print("Deselected: \(asset)")
+        }, cancel: { (assets) in
+            print("Canceled with selections: \(assets)")
+        }, finish: { (assets) in
+            self.SelectedAssets.removeAll()
+            self.details.removeAll()
+            print("Finished with selections: \(assets)")
+            for i in 0..<assets.count
+            {
+                self.SelectedAssets.append(assets[i])
+                
+            }
+            
+            self.convertAssetToImages()
+            
+        })
+    }
+}
+extension Requestvc:ImagePickerDelegate{
+    func convertAssetToImages() -> Void {
+        
+        if SelectedAssets.count != 0{
+            
+            
+            for i in 0..<SelectedAssets.count{
+                
+                let manager = PHImageManager.default()
+                let option = PHImageRequestOptions()
+                var thumbnail = UIImage()
+                option.isSynchronous = true
+                
+                
+                manager.requestImage(for: SelectedAssets[i], targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info)->Void in
+                    thumbnail = result!
+                    
+                })
+                
+                let data = thumbnail.jpegData(compressionQuality: 0.7)
+                let newImage = UIImage(data: data!)
+                
+                
+                self.details.append(newImage! as UIImage)
+                
+            }
+            
+        }
+        
+        if self.SelectedAssets.count > 0{
+            
+            self.imgCollectionview.reloadData()
+        }
+    }
+    func didSelect(image: UIImage?) {
+        if let images = image {
+            details.append(images)
+            imgCollectionview.reloadData()
+        }
+    }
+}
+//MARK: - Validation
+extension Requestvc: UITextFieldDelegate
+{
+    func validation() -> Bool{
+       
+        guard let scrapType = tfTypeOfScrap.text, !scrapType.isBlank else{
+            createAlert(title: "Plasso", message: "Select Scrap type")
+            
+            return false
+        }
+        guard let color = txtColorOfScrap.text, !color.isBlank else{
+            createAlert(title: "Plasso", message: "Enter color")
+            return false
+        }
+        guard let application = tfApplication.text, !application.isBlank else{
+            createAlert(title: "Plasso", message: "Select Application")
+            
+            return false
+        }
+        guard let scrapForm = tfScrapForm.text, !scrapForm.isBlank else{
+            createAlert(title: "Plasso", message: "Select Scrap form")
+            return false
+        }
+        guard let washS = tfWashStatus.text, !washS.isBlank else{
+            createAlert(title: "Plasso", message: "Select Wash Status")
+            return false
+        }
+        
+        guard let supply = tfSupply.text, !supply.isBlank else{
+            createAlert(title: "Plasso", message: "Select Supply")
+            return false
+        }
+        
+        guard let quantity = tfQuantity.text, !quantity.isBlank else{
+            createAlert(title: "Plasso", message: "Enter quantity")
+            return false
+        }
+        guard let unit = tfUnit.text, !unit.isBlank else{
+            createAlert(title: "Plasso", message: "Select Unit")
+            return false
+        }
+        
+        guard let additional = tvInfo.text, !additional.isBlank else{
+            createAlert(title: "Plasso", message: "Enter Information")
+            return false
+        }
+        
+        guard let price = tfPrice.text, !price.isBlank else{
+            createAlert(title: "Plasso", message: "Enter Price")
+            
+            return false
+        }
+        guard let location = tfLocation.text, !location.isBlank else{
+            createAlert(title: "Plasso", message: "Enter Location")
+            return false
+        }
+        if details.count == 0{
+            createAlert(title: "Plasso", message: "Add image")
+            return false
+        }
+        
+        if (tfWashStatus.text == "Washed"){
+            guard let selectW = TFSelectWash.text, !selectW.isBlank else{
+                createAlert(title: "Plasso", message: "Enter Moisture")
+                return false
+            }
+        }
+        else if(tfWashStatus.text == "Unwashed"){
+            guard let selectW = TFSelectWash.text, !selectW.isBlank else{
+                createAlert(title: "Plasso", message: "Enter Shortage")
+                return false
+            }
+        }
+            return true
+        }
+    }
+    
+    
+    
+    
+    
+    
+    //MARK: - Collection view cell
+    class ImageCollectionCell: UICollectionViewCell{
+        
+        
+        @IBOutlet weak var removeBtn: UIButton!
+        @IBOutlet weak var imgView: UIImageView!
+        
+        override func awakeFromNib() {
+            super.awakeFromNib()
+            imgView.layer.cornerRadius = 12
+            // Initialization code
+        }
+        @IBAction func btnRemove(_ sender: Any) {
+            
+        }
+        
+    }

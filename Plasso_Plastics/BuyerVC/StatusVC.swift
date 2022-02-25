@@ -1,0 +1,119 @@
+//
+//  StatusVC.swift
+//  Plasso_Plastics
+//
+//  Created by Admin on 25/01/22.
+//
+
+import UIKit
+
+class StatusVC: UIViewController {
+
+    @IBOutlet weak var tblView: UITableView!
+    @IBOutlet weak var viewBack: UIView!
+    @IBOutlet weak var segments: CustomSegmentedControl!
+    
+    var selectedSegment = Int()
+    var title_text = String()
+    var requestType = 1
+    var statusarray = [status]()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        setui()
+        hitApi()
+    }
+    
+
+   
+    @IBAction func btnFilter(_ sender: Any) {
+        
+    }
+    @IBAction func BtnSegment(_ sender: Any) {
+        selectedSegment = (sender as AnyObject).selectedSegmentIndex
+        if selectedSegment == 0
+        {
+            requestType = 1
+            hitApi()
+            self.segments.selectedSegmentTintColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
+        }
+        else
+        {
+            requestType = 2
+            hitApi()
+            self.segments.selectedSegmentTintColor = #colorLiteral(red: 0.9647058824, green: 0.9647058824, blue: 0.9843137255, alpha: 1)
+        }
+    }
+    
+}
+extension StatusVC{
+    func setui()
+    {
+        viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        self.tblView.delegate = self
+        self.tblView.dataSource = self
+        tblView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        tblView.isUserInteractionEnabled = true
+        tblView.register(UINib(nibName: "OrderDetailCell", bundle: nil),forCellReuseIdentifier: "OrderDetailCell")
+    }
+}
+
+
+extension StatusVC : UITableViewDelegate,UITableViewDataSource{
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return statusarray.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: "OrderDetailCell", for: indexPath) as? OrderDetailCell else {
+            fatalError("wrong")
+        }
+       cell.selectionStyle = .none
+       cell.viewBack.layer.cornerRadius = 16.0
+        cell.viewBack.dropShadows()
+        cell.contentView.backgroundColor = .clear
+        cell.lblweight.text = statusarray[indexPath.row].quantity ?? ""
+        cell.lblAmount.text = statusarray[indexPath.row].price
+         cell.lblType.text = statusarray[indexPath.row].scrap_type?.scrap_type_name
+        cell.lblDate.text = statusarray[indexPath.row].created_at
+        if (statusarray[indexPath.row].order_image?.count) != 0{
+        cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].order_image?[0].image ?? "")"), placeholder: nil, options: nil)
+        }else{
+            cell.img.image = UIImage(named: "Mask Group 20")
+        }
+        return cell
+    }
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return  UITableView.automaticDimension
+        
+    }
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let vc = ( self.storyboard?.instantiateViewController(withIdentifier: "RequestDetailViewController") as? RequestDetailViewController)!
+        vc.hidesBottomBarWhenPushed = true
+        UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
+    }
+    
+}
+
+
+extension StatusVC{
+    func hitApi(){
+        HomeViewModel.shared.buyerStatus(type: requestType){
+            [unowned self] data in
+            statusarray.removeAll()
+            switch data{
+            case .success(let data , let code):
+                if let count = data?.data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.statusarray.append((data?.data?[i])!)
+                    }
+                }
+                tblView.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+            
+        }
+    }
+}
