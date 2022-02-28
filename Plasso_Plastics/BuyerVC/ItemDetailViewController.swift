@@ -6,24 +6,44 @@
 //
 
 import UIKit
+import DBAttachmentPickerController
+import BSImagePicker
 
 class ItemDetailViewController: UIViewController {
-
+    
+//MARK: - Property's
+    var request: BuyerRequestData?
+    var index : Int?
+    var Address : String?
+    var details:[UIImage] = []
+    var SelectedAssets = [PHAsset]()
+    var washType = 2
+    var WashType : String?
+    var Quantity : String?
+    var price: String?
+    
+//MARK: - Outlet's
     @IBOutlet weak var viewTopBack: UIView!
     @IBOutlet weak var tbleView: UITableView!
+    
+    
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        hitApi()
         // Do any additional setup after loading the view.
     }
     
-
+//MARK: - Action's
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
     
 }
 
+//MARK: - Extension Setup
 extension ItemDetailViewController{
     func initSetup(){
         viewTopBack.dropShadow()
@@ -36,12 +56,13 @@ extension ItemDetailViewController{
         tbleView.register(UINib(nibName: "QuantityCell", bundle: nil),forCellReuseIdentifier: "QuantityCell")
     }
 }
-
+//MARK: - Extension TableViewDelegate
 extension ItemDetailViewController : UITableViewDelegate{
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
     }
 }
+//MARK: - Extension TableViewDataSource
 extension ItemDetailViewController : UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return 3
@@ -56,22 +77,84 @@ extension ItemDetailViewController : UITableViewDataSource{
             }
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
+            cell.lblType.text = request?.scrap_type?.scrap_type_name
+            cell.lblColor.text = request?.scrap_color
+            cell.lblApplication.text = request?.application
+            cell.lblScrapForm.text = request?.scrap_form?.scrap_form_name
+            cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
+            
+            cell.lblSupply.text = request?.supply_type
+            cell.lblWash.text = WashType
+            if washType == 1{
+                cell.lblShort.text = "Moisture"
+                cell.lblShortage.text = request?.moisture
+            }
+            else if washType == 0{
+                
+                cell.lblShortage.text = request?.shortage
+            }
+            else{
+                print("")
+            }
+           
+            cell.lblExpectedPrice.text = request?.expected_price
+            cell.StackFinalPrice.isHidden = true
+            cell.StackYourPrice.isHidden = true
             return cell
         }
         else if indexPath.row == 1
         {
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
                 fatalError("wrong")
+               
             }
+            cell.details = request?.product_images
+            cell.imageCollectionCell.reloadData()
             return cell
         }
         else{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
                 fatalError("wrong")
             }
+            cell.quantiyLbl.text = request?.quantity_unit?.unit_name
+           // cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
+            //cell.tfLocation.text = Address
             return cell
         }
     }
     
+//    @objc func AddLocation(){
+//        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+//        vc.delegate = self
+//        self.navigationController?.pushViewController(vc, animated: true)
+//        }
     
+    
+}
+
+//MARK: - Extension Api
+extension ItemDetailViewController{
+    func hitApi(){
+        HomeViewModel.shared.BuyerItemDetail(orderDetail: index){ [unowned self]
+            data  in
+        print(data)
+        switch data{
+        case .success(let data , let code):
+           request = data
+            washType = request?.wash_type ?? 0
+            if washType == 1{
+                WashType = "Washed"
+            }
+            else
+            {
+                WashType = "UnWashed"
+            }
+            tbleView.reloadData()
+            break
+        case .failure(_):
+            break
+        }
+        
+    }
+    }
 }

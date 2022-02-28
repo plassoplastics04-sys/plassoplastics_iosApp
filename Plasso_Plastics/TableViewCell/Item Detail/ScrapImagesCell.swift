@@ -25,6 +25,7 @@ class ScrapImagesCell: UITableViewCell {
             height()
         }
     }
+    var delegate : ImageShow!
     override func awakeFromNib() {
         super.awakeFromNib()
         initSetup()
@@ -72,6 +73,11 @@ extension ScrapImagesCell: UICollectionViewDataSource {
             guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "ScrapImageCell", for: indexPath as IndexPath) as? ScrapImageCell else {
                 fatalError("not found")
             }
+        let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(imageTapped(tapGestureRecognizer:)))
+        tapGestureRecognizer.numberOfTapsRequired = 1
+        cell.imgView?.isUserInteractionEnabled = true
+        cell.imgView?.addGestureRecognizer(tapGestureRecognizer)
+        cell.imgView.tag = indexPath.row
         cell.imgView.layer.cornerRadius = 12
         cell.imgView.kf.setImage(with: URL(string: "\(details?[indexPath.row].image ?? "")"), placeholder: nil, options: nil)
             return cell
@@ -90,6 +96,17 @@ extension ScrapImagesCell: UICollectionViewDelegateFlowLayout {
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
+    
+    
+    @objc func imageTapped(tapGestureRecognizer: UITapGestureRecognizer)
+    {
+        let tappedImage = tapGestureRecognizer.view as! UIImageView
+        delegate.tapOnImage(index: tappedImage.tag)
+        
+    }
+    
 }
 
-
+protocol ImageShow {
+    func tapOnImage(index:Int?)
+}

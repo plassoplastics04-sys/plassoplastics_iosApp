@@ -112,17 +112,17 @@ struct status : Codable{
 struct Quantity: Codable {
     let id: Int?
     let unit_name: String?
-//    let status: Int?
-//    let createdAt, updatedAt: String?
+    //    let status: Int?
+    //    let createdAt, updatedAt: String?
 }
 
 
 struct Scrap : Codable{
     let id: Int?
     let scrap_type_name: String?
-//    let scrapTypeDescription: String?
-//    let status: Int?
-//    let created_at, updated_at: String?
+    //    let scrapTypeDescription: String?
+    //    let status: Int?
+    //    let created_at, updated_at: String?
 }
 struct SellerProductImage : Codable {
     let id: Int?
@@ -139,6 +139,7 @@ struct HistoryData: Codable{
     let quantity : String?
     let created_at : String
     let seller_product_images: [SellerProductImage]?
+    let order_image: [SellerProductImage]
     let scrap_type: Scrap?
     let quantity_unit: Quantity?
 }
@@ -242,7 +243,7 @@ class HomeViewModel{
                       "scrap_type":[],
                       "from_date":"",
                       "to_date":""]
-                    as [String : Any]
+        as [String : Any]
         
         
         
@@ -266,7 +267,7 @@ class HomeViewModel{
                       "latitude": String(Request.shared.latitude ?? 0.0),
                       "longitude" : String(Request.shared.longitude ?? 0.0),
                       "address": Request.shared.address ]
-                          as [String : Any]
+        as [String : Any]
         
         NetworkManager.instance.multipart(endpoint: .RequestNow, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestNow>) in
             
@@ -315,7 +316,48 @@ class HomeViewModel{
                 break
             }
         })
+        
+    }
     
-}
+    
+    func HistoryBuyer(completion: @escaping (NetworkResult<History>) -> Void){
+        
+        
+        let params = ["scrap_type":[],
+                      "from_date":"",
+                      "to_date":""]
+        as [String : Any]
+        NetworkManager.instance.request(endPoint: .BuyerHistory, parameters: params, showIndicator: true, completion: { (result:NetworkResult<History>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+    }
+    
+    
+    
+    
+    func BuyerItemDetail(orderDetail: Int?, completion: @escaping (NetworkResult<BuyerRequestData>) -> Void)
+    {
+        let params = ["product_id": orderDetail] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .BuyerItemDetail, parameters: params, showIndicator: true, completion: { (result:NetworkResult<BuyerRequestData>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+        
+        
+    }
 }
 

@@ -24,6 +24,7 @@ class OrderDetailCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         mainView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        img.layer.cornerRadius = 8
         // Initialization code
     }
 

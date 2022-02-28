@@ -36,6 +36,7 @@ class Homevc: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         requestArray.removeAll()
         ratingArray.removeAll()
+        bannerArray.removeAll()
         super.viewWillDisappear(true)
     }
     
@@ -165,7 +166,16 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         if indexPath.section == 1
         {
-            return 216 * 2
+            
+            if requestArray.count <= 2{
+            return 216
+            }
+            else if requestArray.count > 2{
+                return 216 * 2
+            }
+            else {
+                return 216 * 2
+            }
         }
         else {
             return UITableView.automaticDimension

@@ -10,15 +10,37 @@ import IBAnimatable
 
 class ProfileVC: UIViewController {
 
+    
+    
+    var Details : profiledetail?
+    var number = 0
+    
+    //MARK: - Outlet's
     @IBOutlet weak var viewAccountBack: UIView!
     @IBOutlet weak var ViewCompanyBack: UIView!
     @IBOutlet weak var btnLogout: AnimatableButton!
+    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblNumber: UILabel!
+    @IBOutlet weak var lblBuyer: AnimatableLabel!
+    @IBOutlet weak var lblCompanyName: UILabel!
+    @IBOutlet weak var lblPanNumber: UILabel!
+    @IBOutlet weak var lblGst: UILabel!
+    
+    @IBOutlet weak var imgView: UIImageView!
+    //MARK: - View cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+  
         // Do any additional setup after loading the view.
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        hitApi()
+    }
     
+    
+    //MARK: - Action's
     @IBAction func btnEditProfile(_ sender: Any) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "EditProfileViewController") as! EditProfileViewController
           self.navigationController?.pushViewController(vc, animated: true)
@@ -56,6 +78,8 @@ class ProfileVC: UIViewController {
         navigationController?.setViewControllers([vc], animated: false)
     }
 }
+
+//MARK: - Extension
 extension ProfileVC{
 func initSetup(){
     ViewCompanyBack.dropShadow()
@@ -70,3 +94,32 @@ func initSetup(){
         
     }
 }
+
+//MARK: - Extension Api
+extension ProfileVC{
+    func hitApi(){
+            ProfileViewModel.shared.BuyerProfile(){ [unowned self]
+                data  in
+                print(data)
+                switch data{
+                case .success(let order , let code):
+                    print(order?.id)
+                    self.Details = order
+                    number = Details?.mobile_no ?? 0
+                    dataSet()
+                    break
+                case .failure(_):
+                    break
+                }
+    }
+    
+}
+    func dataSet(){
+        lblName.text = Details?.name
+        lblNumber.text = "+91" + "  " + String(number)
+        lblPanNumber.text = Details?.pan_no
+        lblGst.text = Details?.gst_no
+        lblCompanyName.text = Details?.company_name
+    }
+}
+

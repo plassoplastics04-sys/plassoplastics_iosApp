@@ -24,6 +24,7 @@ class Profilevc: UIViewController {
     @IBOutlet weak var lblCompanyName: UILabel!
     @IBOutlet weak var lblPan: UILabel!
     @IBOutlet weak var lblGstNumber: UILabel!
+    @IBOutlet weak var imgView: UIImageView!
     
     override func viewDidLoad() {
         super.viewDidLoad()

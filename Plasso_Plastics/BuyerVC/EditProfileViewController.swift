@@ -34,6 +34,7 @@ class EditProfileViewController: UIViewController {
     }
     
     @IBAction func btnBack(_ sender: Any) {
+        popup()
     }
     
 }

@@ -27,7 +27,9 @@ class StatusVC: UIViewController {
 
    
     @IBAction func btnFilter(_ sender: Any) {
-        
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterViewController") as! FilterViewController
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
     }
     @IBAction func BtnSegment(_ sender: Any) {
         selectedSegment = (sender as AnyObject).selectedSegmentIndex

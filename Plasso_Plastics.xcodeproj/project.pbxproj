@@ -193,9 +193,6 @@
 		84CD1C8A27A400D5001B5F0D /* MapgetVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CD1C8927A400D5001B5F0D /* MapgetVC.swift */; };
 		84DC2A82278F14AB0023F450 /* ChatTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DC2A80278F14AB0023F450 /* ChatTableCell.swift */; };
 		84DC2A83278F14AB0023F450 /* ChatTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84DC2A81278F14AB0023F450 /* ChatTableCell.xib */; };
-		D410F89326F0ABCA00DD609C /* CompanyDetailCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D410F89226F0ABCA00DD609C /* CompanyDetailCell.swift */; };
-		D410F89626F0ABE100DD609C /* AccountDetailCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D410F89526F0ABE100DD609C /* AccountDetailCell.swift */; };
-		D410F89A26F0CF7A00DD609C /* cusCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D410F89926F0CF7A00DD609C /* cusCell.swift */; };
 		D43D7D7526F8A7A000204F54 /* IteamCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43D7D7426F8A7A000204F54 /* IteamCell.swift */; };
 		D43D7D8126F8AEAB00204F54 /* IteamcolleCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43D7D8026F8AEAB00204F54 /* IteamcolleCell.swift */; };
 		D451C13B26E885CF00D8C630 /* Buyer.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D451C13A26E885CF00D8C630 /* Buyer.storyboard */; };
@@ -414,9 +411,6 @@
 		84DC2A80278F14AB0023F450 /* ChatTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTableCell.swift; sourceTree = "<group>"; };
 		84DC2A81278F14AB0023F450 /* ChatTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChatTableCell.xib; sourceTree = "<group>"; };
 		94E3CBF04817B82DDC5160F0 /* Pods_Plasso_Plastics.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Plasso_Plastics.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		D410F89226F0ABCA00DD609C /* CompanyDetailCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanyDetailCell.swift; sourceTree = "<group>"; };
-		D410F89526F0ABE100DD609C /* AccountDetailCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDetailCell.swift; sourceTree = "<group>"; };
-		D410F89926F0CF7A00DD609C /* cusCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = cusCell.swift; sourceTree = "<group>"; };
 		D43D7D7426F8A7A000204F54 /* IteamCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IteamCell.swift; sourceTree = "<group>"; };
 		D43D7D8026F8AEAB00204F54 /* IteamcolleCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IteamcolleCell.swift; sourceTree = "<group>"; };
 		D451C13A26E885CF00D8C630 /* Buyer.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Buyer.storyboard; sourceTree = "<group>"; };
@@ -826,7 +820,6 @@
 			children = (
 				D4E5E2B726EF563200CDF5E4 /* Profilevc.swift */,
 				D4F1D2F12717FE4B0035A66E /* EditProfileVc.swift */,
-				D43D7D7026F8A74000204F54 /* Profilecell */,
 				D4F1D2F8271805C40035A66E /* EditCell.swift */,
 			);
 			path = profilevc;
@@ -848,16 +841,6 @@
 				D43D7D7426F8A7A000204F54 /* IteamCell.swift */,
 			);
 			path = cell;
-			sourceTree = "<group>";
-		};
-		D43D7D7026F8A74000204F54 /* Profilecell */ = {
-			isa = PBXGroup;
-			children = (
-				D410F89226F0ABCA00DD609C /* CompanyDetailCell.swift */,
-				D410F89526F0ABE100DD609C /* AccountDetailCell.swift */,
-				D410F89926F0CF7A00DD609C /* cusCell.swift */,
-			);
-			path = Profilecell;
 			sourceTree = "<group>";
 		};
 		D43D7D7D26F8A7ED00204F54 /* collection cell */ = {
@@ -1350,7 +1333,6 @@
 				846C325C2795354500922046 /* ContactUsVC.swift in Sources */,
 				842E1B2A27A03128005D6166 /* StatusVC.swift in Sources */,
 				842E1B2627A02CD8005D6166 /* ProfileVC.swift in Sources */,
-				D410F89326F0ABCA00DD609C /* CompanyDetailCell.swift in Sources */,
 				846C32602795452000922046 /* ItemDetailVc.swift in Sources */,
 				D451C1DD26E8D5C900D8C630 /* SelectUserVc.swift in Sources */,
 				846B73AD27996871002F7D7B /* HomeView.swift in Sources */,
@@ -1358,7 +1340,6 @@
 				D457FC5126E9F6AE00EB6E05 /* Getstartedvc.swift in Sources */,
 				D4E5E2B826EF563200CDF5E4 /* Profilevc.swift in Sources */,
 				840C758727A267CC0088F69C /* StartedVC.swift in Sources */,
-				D410F89A26F0CF7A00DD609C /* cusCell.swift in Sources */,
 				84B18D692796A58600008F20 /* RequestCell.swift in Sources */,
 				84CD1C8A27A400D5001B5F0D /* MapgetVC.swift in Sources */,
 				840C759F27A272050088F69C /* RequestDetailViewController.swift in Sources */,
@@ -1389,7 +1370,6 @@
 				D4F2497426ED285B00C9C2A8 /* SignUpVc.swift in Sources */,
 				840C759127A26D2A0088F69C /* EditProfileViewController.swift in Sources */,
 				842E1B2127A0065E005D6166 /* OTPVc.swift in Sources */,
-				D410F89626F0ABE100DD609C /* AccountDetailCell.swift in Sources */,
 				846CDD81279008A400C7D581 /* ReceiverCell.swift in Sources */,
 				D4F4EAA4270F0B0200AF9F83 /* CustomSegmentedControl.swift in Sources */,
 				D4891FD226E79E61005B1CE6 /* SceneDelegate.swift in Sources */,
@@ -1562,6 +1542,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = WTNK5W86KT;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
@@ -1583,6 +1564,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = WTNK5W86KT;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;

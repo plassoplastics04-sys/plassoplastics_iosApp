@@ -12,13 +12,24 @@ class Historyvc: UIViewController {
     var historyArray = [HistoryData]()
     @IBOutlet weak var tvlHistory: UITableView!
     @IBOutlet weak var viewBack: UIView!
+    @IBOutlet weak var imgHistory: UIImageView!
+    @IBOutlet weak var lblHistory: UILabel!
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
         hitApi()
+       
     }
+    
+    @IBAction func btnFilter(_ sender: Any) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterVc") as! FilterVc
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    
     
     func setui()
     {
@@ -80,10 +91,22 @@ extension Historyvc {
                       }
                   }
                 tvlHistory.reloadData()
+                check()
             break
         case .failure(_):
             break
         }
+        }
+    }
+    
+    func check(){
+        if historyArray.count == 0{
+            tvlHistory.isHidden = true
+        }
+        else{
+            imgHistory.isHidden = true
+            lblHistory.isHidden = true
+            setui()
         }
     }
 }

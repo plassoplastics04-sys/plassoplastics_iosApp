@@ -146,8 +146,15 @@ extension HomeViewController: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         if indexPath.section == 1
         {
-            
-            return 250 * 2
+            if requestArray.count <= 2{
+            return 250
+            }
+            else if requestArray.count > 2{
+                return 250 * 2
+            }
+            else {
+                return 250 * 2
+            }
         }
         else {
             return UITableView.automaticDimension

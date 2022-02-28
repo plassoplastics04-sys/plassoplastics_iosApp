@@ -16,5 +16,9 @@ class CallViewController: UIViewController {
     }
     
 
-
+    @IBAction func btnCall(_ sender: Any) {
+    }
+    
+    @IBAction func btnMSg(_ sender: Any) {
+    }
 }

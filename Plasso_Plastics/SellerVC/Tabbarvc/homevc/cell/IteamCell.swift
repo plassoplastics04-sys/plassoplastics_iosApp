@@ -82,7 +82,7 @@ extension IteamCell: UICollectionViewDelegate,UICollectionViewDataSource,UIColle
            let story = UIStoryboard(name: "Buyer", bundle:nil)
             let vc = story.instantiateViewController(withIdentifier: "ItemDetailViewController") as! ItemDetailViewController
             vc.hidesBottomBarWhenPushed = true
-
+            vc.index = requestArry?[indexPath.row].id
             UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
         }
     }

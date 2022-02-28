@@ -28,7 +28,9 @@ enum Api {
     case RequestNow
     case BuyerHome
     case BuyerStatus
-    
+    case BuyerProfile
+    case BuyerHistory
+    case BuyerItemDetail
     
     var value:String{
         switch self {
@@ -51,7 +53,9 @@ enum Api {
         case .RequestNow: return "api/seller/request-now"
         case .BuyerHome: return "api/user/home"
         case .BuyerStatus: return "api/user/order-status"
-            
+        case . BuyerProfile: return "api/user/get-profile"
+        case .BuyerHistory: return "api/user/order-history"
+        case .BuyerItemDetail: return "api/user/product-details"
         }
     }
 }

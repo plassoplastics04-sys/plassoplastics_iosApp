@@ -323,7 +323,8 @@
                 <outlet property="lblFinalPrice" destination="n2E-Kv-ch8" id="s6P-W0-7RE"/>
                 <outlet property="lblQuantity" destination="vaF-qG-wVc" id="7W3-Tr-05l"/>
                 <outlet property="lblScrapForm" destination="4sY-5H-iZW" id="1sL-Du-C6c"/>
-                <outlet property="lblShortage" destination="jvw-gm-unY" id="2Kl-ox-nmT"/>
+                <outlet property="lblShort" destination="5w1-UC-mfa" id="R7v-QA-j12"/>
+                <outlet property="lblShortage" destination="jvw-gm-unY" id="e82-bF-LHT"/>
                 <outlet property="lblSupply" destination="rSN-Mf-Nfe" id="xAq-rn-smQ"/>
                 <outlet property="lblType" destination="9LP-dt-QPD" id="UKU-Mu-jPK"/>
                 <outlet property="lblWash" destination="mh5-p3-yxk" id="Ayx-Ml-vow"/>

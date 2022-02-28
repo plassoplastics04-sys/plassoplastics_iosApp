@@ -25,6 +25,8 @@ target 'Plasso_Plastics' do
   pod 'IBAnimatable'
   pod 'NVActivityIndicatorView/Extended'
   pod 'DBAttachmentPickerController'
+  pod 'SKPhotoBrowser'
+  
 
 
  end

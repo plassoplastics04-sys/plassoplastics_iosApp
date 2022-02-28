@@ -24,6 +24,7 @@ class itemdetailCell: UITableViewCell {
     @IBOutlet weak var lblExpectedPrice: UILabel!
     @IBOutlet weak var lblYourPrice: UILabel!
     @IBOutlet weak var lblFinalPrice: UILabel!
+    @IBOutlet weak var lblShort: UILabel!
     
     override func awakeFromNib() {
         super.awakeFromNib()

@@ -8,6 +8,7 @@
 import UIKit
 import DBAttachmentPickerController
 import BSImagePicker
+import SKPhotoBrowser
 
 class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
@@ -24,13 +25,15 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     var WashType : String?
     var Quantity : String?
     var price: String?
+    var showImage = [SKPhoto]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
           initSetup()
           hitApi()
-        NotificationCenter.default.addObserver(self, selector: #selector(onReceiveData(_ :)),name: Notification.Name("AddImage"), object: nil)
+ 
     }
+    
     @objc func onReceiveData(_ notification: Notification){
       addImage()
     }
@@ -81,7 +84,17 @@ extension ItemDetailVc : UITableViewDataSource{
             
             cell.lblSupply.text = request?.supply_type
             cell.lblWash.text = WashType
-           // if WashType == "Washed"
+            if washType == 1{
+                cell.lblShort.text = "Moisture"
+                cell.lblShortage.text = request?.moisture
+            }
+            else if washType == 0{
+                
+                cell.lblShortage.text = request?.shortage
+            }
+            else{
+                print("")
+            }
             cell.lblShortage.text = request?.moisture
             cell.lblExpectedPrice.text = request?.expected_price
             cell.StackFinalPrice.isHidden = true
@@ -93,6 +106,7 @@ extension ItemDetailVc : UITableViewDataSource{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
                 fatalError("wrong")
             }
+            cell.delegate = self
             cell.details = request?.order_images
             cell.imageCollectionCell.reloadData()
          
@@ -247,3 +261,19 @@ extension ItemDetailVc: CallBack{
     }
 }
 
+
+extension ItemDetailVc : ImageShow{
+    func tapOnImage(index:Int?){
+        showImage.removeAll()
+        if let counts = request?.order_images?.count{
+                for i in 0...counts - 1{
+                    let photo = SKPhoto.photoWithImageURL(request?.order_images?[index ?? 0].image ?? "")
+                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+                    showImage.append(photo)
+                }
+            }
+            let browser = SKPhotoBrowser(photos: showImage)
+            browser.initializePageIndex(index ?? 0)
+            present(browser, animated: true, completion: {})
+    }
+}

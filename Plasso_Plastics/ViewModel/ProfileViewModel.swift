@@ -78,5 +78,18 @@ class ProfileViewModel{
         
         
     }
+    func BuyerProfile(completion: @escaping (NetworkResult<profiledetail>) -> Void ) {
+        
+        NetworkManager.instance.request(endPoint: .BuyerProfile,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<profiledetail>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
     
 }

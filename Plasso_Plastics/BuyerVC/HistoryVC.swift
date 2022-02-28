@@ -11,13 +11,24 @@ class HistoryVC: UIViewController {
 
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewTop: UIView!
+    @IBOutlet weak var imgHistory: UIImageView!
+    @IBOutlet weak var lblHistory: UILabel!
+    
+    var history : History?
+    var historyArray = [HistoryData]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
+    hitApi()
+       
+        
         // Do any additional setup after loading the view.
     }
     @IBAction func btnFilter(_ sender: Any) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterViewController") as! FilterViewController
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
     }
     
 }
@@ -39,18 +50,22 @@ extension HistoryVC {
 extension HistoryVC: UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 10
+        return historyArray.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "OrderDetailCell", for: indexPath) as? OrderDetailCell else {
             fatalError("wrong")
         }
-        
-        cell.selectionStyle = .none
-      cell.viewBack.layer.cornerRadius = 16.0
+       cell.selectionStyle = .none
+       cell.viewBack.layer.cornerRadius = 16.0
        cell.viewBack.dropShadows()
-         cell.contentView.backgroundColor = .clear
+       cell.contentView.backgroundColor = .clear
+        cell.lblType.text = historyArray[indexPath.row].scrap_type?.scrap_type_name
+        cell.lblDate.text =  historyArray[indexPath.row].created_at
+        cell.lblweight.text = historyArray[indexPath.row].quantity
+        cell.lblAmount.text = historyArray[indexPath.row].price
+        cell.img.kf.setImage(with: URL(string: "\(historyArray[indexPath.row].order_image[0].image ?? "")"), placeholder: nil, options: nil)
         return cell
     }
     
@@ -64,5 +79,40 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
         vc.hidesBottomBarWhenPushed = true
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 
+    }
+}
+
+
+extension HistoryVC {
+    func hitApi(){
+        HomeViewModel.shared.HistoryBuyer(){
+            [unowned self] data in
+            switch(data){
+        case .success(let data, _):
+                self.history = data
+                   if let count = data?.data?.count , count > 0{
+                      for i in 0...count - 1{
+                     self.historyArray.append((data?.data?[i])!)
+                      }
+                  }
+                tblView.reloadData()
+                check()
+            break
+        case .failure(_):
+            break
+        }
+        }
+    }
+    
+    
+    func check(){
+        if historyArray.count == 0{
+            tblView.isHidden = true
+        }
+        else{
+            imgHistory.isHidden = true
+            lblHistory.isHidden = true
+            setui()
+        }
     }
 }
