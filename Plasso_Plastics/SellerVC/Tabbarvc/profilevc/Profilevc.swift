@@ -125,5 +125,6 @@ extension Profilevc{
         lblPan.text = Details?.pan_no
         lblGstNumber.text = Details?.gst_no
         lblCompanyName.text = Details?.company_name
+        imgView.kf.setImage(with: URL(string: "\(Details?.image ?? "")"), placeholder: nil, options: nil)
     }
 }

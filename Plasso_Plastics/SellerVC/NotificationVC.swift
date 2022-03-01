@@ -71,28 +71,27 @@ extension NotificationVC : UITableViewDataSource{
         
         
         cell.lblMessage.text = Details?.notification?[indexPath.section].list?[indexPath.row].message
-        
-        if Details?.notification?.count == 1{
-            viewBack.layer.cornerRadius = 12
+        //cell.viewBack.layer.cornerRadius = 12
+        let value = Details?.notification?[indexPath.section].list?.count ?? 0
+        if Details?.notification?[indexPath.section].list?.count == 1{
+            cell.viewBack.layer.cornerRadius = 12
         }
-        else{
-        if indexPath.row == 0{
-           
-           
+        else {
+           if indexPath.row == 0{
             cell.viewBack.roundUpperBothCorner(cornerRadius: 12)
-            
-        }
-        else if  Details?.notification?.count ?? 0 - 1 ==  indexPath.row{
+           }
+            else if value - 1 ==  indexPath.row
+            {
             cell.viewBack.roundLowerBothCorner(cornerRadius: 12)
-        }
+          }
         else{
             cell.clipsToBounds = true
             cell.viewBack.layer.cornerRadius = 0
-            
+
         }
         }
         
-        
+
         cell.lblTime.text = notificatioArray[indexPath.section].list?[indexPath.row].time
         cell.selectionStyle = .none
         
@@ -117,6 +116,7 @@ extension NotificationVC{
         HomeViewModel.shared.notification(){ [unowned self]
             data  in
             print(data)
+            
             switch data{
             case .success(let data , let code):
                // print(order?.id)

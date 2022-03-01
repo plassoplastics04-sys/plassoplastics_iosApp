@@ -2,7 +2,8 @@
 
 import UIKit
 import Cosmos
-
+import SKPhotoBrowser
+import AVKit
 
 class Homevc: UIViewController {
     
@@ -13,6 +14,7 @@ class Homevc: UIViewController {
     var bannerArray = [Banner]()
     var requestArray = [BuyerRequestData]()
     var ratingArray = [Rating]()
+    var showImage = [SKPhoto]()
     
     @IBOutlet weak var btnlocation: UIButton!
     @IBOutlet weak var btn_notification: UIButton!
@@ -97,14 +99,16 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         if indexPath.section == 0
         {
             let cell = self.tbl_home.dequeueReusableCell(withIdentifier: "HomeTopcell") as! HomeTopcell
+            
+            cell.delegate = self
             cell.selectionStyle = .none
             cell.arrayBnaner = self.bannerArray
             if let name:String = MyUserDefaults.instance.get(key: .name){
-            cell.labelNamw.text = "Hi" + " " + name + ","
+                cell.labelNamw.text = "Hi" + " " + name + ","
             }
             cell.AdCollectionView.reloadData()
             return cell
-          
+            
             
         }
         
@@ -168,7 +172,7 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         {
             
             if requestArray.count <= 2{
-            return 216
+                return 216
             }
             else if requestArray.count > 2{
                 return 216 * 2
@@ -189,24 +193,24 @@ extension Homevc{
         HomeViewModel.shared.home(){ [unowned self]
             data  in
             print(data)
-    
+            
             switch data{
             case .success(let data , let code):
-                             self.homefeed = data
-                          print(data?.buyerRequestData)
-                                if let count = data?.banner?.count , count > 0{
-                                   for i in 0...count - 1{
-                                  self.bannerArray.append((data?.banner?[i])!)
-                                   }
-                               }
-                    if let count = data?.buyerRequestData?.count ,count > 0{
+                self.homefeed = data
+                print(data?.buyerRequestData)
+                if let count = data?.banner?.count , count > 0{
                     for i in 0...count - 1{
-                    self.requestArray.append((data?.buyerRequestData?[i])!)
+                        self.bannerArray.append((data?.banner?[i])!)
+                    }
+                }
+                if let count = data?.buyerRequestData?.count ,count > 0{
+                    for i in 0...count - 1{
+                        self.requestArray.append((data?.buyerRequestData?[i])!)
                     }
                 }
                 if let count = data?.rating?.count ,count > 0{
                     for i in 0...count - 1{
-                    self.ratingArray.append((data?.rating?[i])!)
+                        self.ratingArray.append((data?.rating?[i])!)
                     }
                 }
                 tbl_home.reloadData()
@@ -216,4 +220,34 @@ extension Homevc{
             }
         }
     }
+}
+
+
+extension Homevc : images{
+    func tapOnImage(index: Int?) {
+        showImage.removeAll()
+        if bannerArray[index ?? 0].file_type == 1{
+         let counts = bannerArray.count
+                for i in 0...counts - 1{
+                    let photo = SKPhoto.photoWithImageURL(bannerArray[index ?? 0].file ?? "")
+                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+                    showImage.append(photo)
+                }
+            
+            let browser = SKPhotoBrowser(photos: showImage)
+            browser.initializePageIndex(index ?? 0)
+            present(browser, animated: true, completion: {})
+
+        }
+        else if bannerArray[index ?? 0].file_type == 2{
+            guard let url = URL(string: bannerArray[index ?? 0].file ?? "")else {return}
+            let player = AVPlayer(url: url)
+            let playerController = AVPlayerViewController()
+            playerController.player = player
+            // playerController.allowsPictureInPicturePlayback = true
+            playerController.player?.play()
+            self.present(playerController, animated: true, completion: nil)
+        }
+        }
+    
 }

@@ -11,7 +11,7 @@ import Kingfisher
 
 class HomeTopcell: UITableViewCell {
 
-    
+    var delegate : images?
     var arrayBnaner = [Banner](){
     didSet{
         AdCollectionView.reloadData()
@@ -19,8 +19,7 @@ class HomeTopcell: UITableViewCell {
     }
     @IBOutlet weak var AdCollectionView: UICollectionView!
     @IBOutlet weak var labelNamw: UILabel!
-    @IBOutlet weak var lblName: UILabel!
-    var expandCollapseLabelAction : (()->())?
+    @IBOutlet weak var lblName: UILabel! 
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -44,10 +43,11 @@ extension HomeTopcell{
         AdCollectionView.register(UINib(nibName: "AdCell", bundle: nil), forCellWithReuseIdentifier: "AdCell")
     }
 }
-
+//MARK: - extension CollectionViewDelegate
 extension HomeTopcell: UICollectionViewDelegate{
 
 }
+//MARK: - extension CollectionViewDataSource
 extension HomeTopcell: UICollectionViewDataSource{
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return arrayBnaner.count
@@ -57,7 +57,11 @@ extension HomeTopcell: UICollectionViewDataSource{
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "AdCell", for: indexPath as IndexPath) as? AdCell else {
             fatalError("not found")
         }
-       
+        let tapGestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(ImagesTapped(tapGestureRecognizer:)))
+        tapGestureRecognizer.numberOfTapsRequired = 1
+        cell.imgView?.isUserInteractionEnabled = true
+        cell.imgView?.addGestureRecognizer(tapGestureRecognizer)
+        cell.imgView.tag = indexPath.row
       
         if arrayBnaner[indexPath.row].file_type == 2{
             let new = arrayBnaner[indexPath.row].file?.replacingOccurrences(of: " ", with: "%20")
@@ -88,9 +92,19 @@ func getThumbnailImage(forUrl url: URL) -> UIImage? {
 
         return nil
     }
-
+    @objc func ImagesTapped(tapGestureRecognizer: UITapGestureRecognizer)
+    {
+        let tappedImage = tapGestureRecognizer.view as! UIImageView
+        delegate?.tapOnImage(index: tappedImage.tag)
+        
+    }
+    
 }
-
+//MARK: - Protocol Delegate
+protocol images {
+    func tapOnImage(index:Int?)
+}
+//MARK: - extension CollectionViewDelegateFlowLayout
 extension HomeTopcell: UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
        
@@ -105,4 +119,6 @@ extension HomeTopcell: UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
+    
+    
 }

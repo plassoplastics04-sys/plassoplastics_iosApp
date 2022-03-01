@@ -175,6 +175,7 @@ extension ItemDetailVc{
         }
 }
 
+//MARK: - Extension Image Picker
 
 extension ItemDetailVc {
     func addImage()  {
@@ -253,15 +254,13 @@ extension ItemDetailVc:ImagePickerDelegate{
 
 
 
-
+//MARK: - Extension protocol 's
 extension ItemDetailVc: CallBack{
     func sendData(myData: String) {
     Address = myData
         tblView.reloadData()
     }
 }
-
-
 extension ItemDetailVc : ImageShow{
     func tapOnImage(index:Int?){
         showImage.removeAll()

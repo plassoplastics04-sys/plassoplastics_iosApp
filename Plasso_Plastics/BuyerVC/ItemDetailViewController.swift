@@ -8,6 +8,7 @@
 import UIKit
 import DBAttachmentPickerController
 import BSImagePicker
+import SKPhotoBrowser
 
 class ItemDetailViewController: UIViewController {
     
@@ -21,6 +22,7 @@ class ItemDetailViewController: UIViewController {
     var WashType : String?
     var Quantity : String?
     var price: String?
+    var showImage = [SKPhoto]()
     
 //MARK: - Outlet's
     @IBOutlet weak var viewTopBack: UIView!
@@ -109,6 +111,7 @@ extension ItemDetailViewController : UITableViewDataSource{
                
             }
             cell.details = request?.product_images
+            cell.delegate = self
             cell.imageCollectionCell.reloadData()
             return cell
         }
@@ -156,5 +159,22 @@ extension ItemDetailViewController{
         }
         
     }
+    }
+}
+
+
+extension ItemDetailViewController : ImageShow{
+    func tapOnImage(index:Int?){
+        showImage.removeAll()
+        if let counts = request?.product_images?.count{
+                for i in 0...counts - 1{
+                    let photo = SKPhoto.photoWithImageURL(request?.product_images?[index ?? 0].image ?? "")
+                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+                    showImage.append(photo)
+                }
+            }
+            let browser = SKPhotoBrowser(photos: showImage)
+            browser.initializePageIndex(index ?? 0)
+            present(browser, animated: true, completion: {})
     }
 }

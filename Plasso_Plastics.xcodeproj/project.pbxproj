@@ -43,6 +43,7 @@
 		840C75A327A2721D0088F69C /* AboutUsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840C75A227A2721D0088F69C /* AboutUsViewController.swift */; };
 		840C75A527A272CD0088F69C /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840C75A427A272CD0088F69C /* NotificationViewController.swift */; };
 		8416C0EA27C8B71800BF18F0 /* ViewAllVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8416C0E927C8B71800BF18F0 /* ViewAllVC.swift */; };
+		8418CF8127CE2310005C1036 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8418CF8027CE2310005C1036 /* ChatViewModel.swift */; };
 		842B599C27A7EED800AC05B3 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842B599B27A7EED800AC05B3 /* ProfileViewModel.swift */; };
 		842B599E27A8181600AC05B3 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842B599D27A8181500AC05B3 /* LocationManager.swift */; };
 		842E1B2127A0065E005D6166 /* OTPVc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 842E1B2027A0065E005D6166 /* OTPVc.swift */; };
@@ -260,6 +261,7 @@
 		840C75A227A2721D0088F69C /* AboutUsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutUsViewController.swift; sourceTree = "<group>"; };
 		840C75A427A272CD0088F69C /* NotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
 		8416C0E927C8B71800BF18F0 /* ViewAllVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewAllVC.swift; sourceTree = "<group>"; };
+		8418CF8027CE2310005C1036 /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
 		842B599B27A7EED800AC05B3 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		842B599D27A8181500AC05B3 /* LocationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		842E1B2027A0065E005D6166 /* OTPVc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OTPVc.swift; sourceTree = "<group>"; };
@@ -559,6 +561,7 @@
 				842B599B27A7EED800AC05B3 /* ProfileViewModel.swift */,
 				842EB36927B130A80084BCEA /* HomeViewModel.swift */,
 				84996EF327BD352900912DAD /* Request View Model.swift */,
+				8418CF8027CE2310005C1036 /* ChatViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -1358,6 +1361,7 @@
 				840C2850279836E9008BB48E /* TrackCell.swift in Sources */,
 				842EB36E27B286370084BCEA /* RequiredMaterialVc.swift in Sources */,
 				D43D7D7526F8A7A000204F54 /* IteamCell.swift in Sources */,
+				8418CF8127CE2310005C1036 /* ChatViewModel.swift in Sources */,
 				8499431A27C4B7E5005DAE39 /* UploadCell.swift in Sources */,
 				840C759527A26D4E0088F69C /* IndividualViewController.swift in Sources */,
 				84029DE727BE29DF005C7358 /* UploadImageCell.swift in Sources */,

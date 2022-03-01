@@ -13,20 +13,18 @@ class ChatVC: UIViewController {
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var viewTop: UIView!
     @IBOutlet weak var tblView: UITableView!
+    @IBOutlet weak var lblMsg: UILabel!
+    @IBOutlet weak var imgmsg: UIImageView!
     
-    var details = ["1", "2", "3", "4", "5", "6"]
-    var detail:[String] = []
+    var details = [Chatlist]()
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        if details.count == 0{
-            tblView.isHidden = true
-        }
-        else{
-            initSetup()
-        }
+        hitApi()
+        lblMsg.isHidden = true
+        imgmsg.isHidden = true
         // Do any additional setup after loading the view.
     }
-
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
@@ -40,10 +38,14 @@ extension ChatVC {
         tblView.delegate = self
         tblView.dataSource = self
         tblView.isUserInteractionEnabled = true
+        tblView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        viewTop.dropShadows()
         tblView.register(UINib(nibName: "ChatTableCell", bundle: nil),forCellReuseIdentifier: "ChatTableCell")
 
     }
 }
+
 //MARK: - Extension Table view Delegate
 extension ChatVC : UITableViewDelegate{
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -61,9 +63,11 @@ extension ChatVC : UITableViewDataSource{
             fatalError("wrong")
         }
         cell.selectionStyle = .none
-        //cell.btnClick.setImage(#imageLiteral(resourceName: "ic_Chat"), for: .normal)
-        //cell.btnClick.isHidden = true
-     //  cell.ViewBack.backgroundColor = UIColor.white
+        cell.lblMsg.text = details[indexPath.row].message
+        cell.lblOrderId.text = "Order Id :" + "  " + String(details[indexPath.row].seller_product_id ?? 0)
+        cell.lblName.text = details[indexPath.row].scrap_type
+        cell.lblDay.text = details[indexPath.row].message_date
+        cell.imgView.kf.setImage(with: URL(string: "\(details[indexPath.row].product_image?.image ?? "")"), placeholder: nil, options: nil)
         return cell
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -73,3 +77,36 @@ extension ChatVC : UITableViewDataSource{
 }
 
 
+extension ChatVC{
+    func hitApi(){
+        ChatViewModel.shared.SellerChatList(search: ""){
+            [unowned self] data in
+            switch data{
+            case .success(let data , let code):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.details.append((data?[i])!)
+                    }
+                }
+                tblView.reloadData()
+                Show()
+                break
+            case .failure(_):
+                break
+            }
+    }
+}
+    
+    func Show(){
+    if details.count == 0{
+        lblMsg.isHidden = false
+        imgmsg.isHidden = false
+        tblView.isHidden = true
+    }
+    else{
+        lblMsg.isHidden = true
+        imgmsg.isHidden = true
+        initSetup()
+    }
+}
+}

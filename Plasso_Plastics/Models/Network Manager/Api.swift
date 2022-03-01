@@ -25,6 +25,7 @@ enum Api {
     case QuantityUnit
     case PostRequest
     case HistorySeller
+    case ChatListSeller
     case RequestNow
     case BuyerHome
     case BuyerStatus
@@ -50,6 +51,7 @@ enum Api {
         case .QuantityUnit: return "api/quantity-unit"
         case .PostRequest: return "api/seller/add-product"
         case .HistorySeller: return "api/seller/product/status"
+        case .ChatListSeller: return "api/seller/chat/list"
         case .RequestNow: return "api/seller/request-now"
         case .BuyerHome: return "api/user/home"
         case .BuyerStatus: return "api/user/order-status"

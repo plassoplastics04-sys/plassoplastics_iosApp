@@ -17,6 +17,7 @@ class IndividualChatVC: UIViewController {
     @IBOutlet weak var lblname: UILabel!
     @IBOutlet weak var txtViewmsg: UITextView!
     @IBOutlet weak var tblView: UITableView!
+    @IBOutlet weak var viewBack: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
@@ -33,10 +34,11 @@ class IndividualChatVC: UIViewController {
 
 extension IndividualChatVC{
     func initSetup(){
-            tblView.delegate = self
+        tblView.delegate = self
         tblView.dataSource = self
+        viewBack.roundUpperBothCorner(cornerRadius: 36)
         tblView.register(UINib(nibName: "senderCell", bundle: nil), forCellReuseIdentifier: "senderCell")
-    tblView.register(UINib(nibName: "ReceiverCell", bundle: nil), forCellReuseIdentifier: "ReceiverCell")
+        tblView.register(UINib(nibName: "ReceiverCell", bundle: nil), forCellReuseIdentifier: "ReceiverCell")
     }
 }
 

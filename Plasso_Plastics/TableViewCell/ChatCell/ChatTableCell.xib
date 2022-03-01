@@ -32,7 +32,7 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fQ5-wR-t4w">
                                 <rect key="frame" x="20" y="10" width="322" height="112"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CU6-VY-NWw">
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CU6-VY-NWw">
                                         <rect key="frame" x="10" y="10" width="55" height="45"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="45" id="0hM-Nt-Tea"/>
@@ -40,7 +40,7 @@
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Electronic Waste" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yaP-MJ-hEw">
-                                        <rect key="frame" x="75" y="13" width="124.5" height="15"/>
+                                        <rect key="frame" x="75" y="13" width="112.5" height="15"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="15" id="xgs-2C-PBs"/>
                                         </constraints>
@@ -49,7 +49,7 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Order Id : 2563263" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gEw-oJ-W63">
-                                        <rect key="frame" x="75" y="38" width="118.5" height="13"/>
+                                        <rect key="frame" x="75" y="38" width="109.5" height="13"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="13" id="XHQ-6r-dQ6"/>
                                         </constraints>
@@ -59,13 +59,13 @@
                                     </label>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zbI-cN-RTN">
                                         <rect key="frame" x="0.0" y="66" width="322" height="1"/>
-                                        <color key="backgroundColor" red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="1" colorSpace="calibratedRGB"/>
+                                        <color key="backgroundColor" red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="0.12756684360125209" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="1" id="fBV-el-xLd"/>
                                         </constraints>
                                     </view>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hello, How are you?" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mOA-i6-YhS">
-                                        <rect key="frame" x="10" y="80" width="239.5" height="15"/>
+                                        <rect key="frame" x="10" y="80" width="244.5" height="15"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="15" id="dZk-MP-69f"/>
                                         </constraints>
@@ -74,7 +74,7 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text="Today" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZPO-i7-lrt">
-                                        <rect key="frame" x="274.5" y="81.5" width="37.5" height="12"/>
+                                        <rect key="frame" x="279.5" y="81.5" width="32.5" height="12"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="12" id="Lk7-tJ-7Ih"/>
                                         </constraints>
@@ -103,7 +103,7 @@
                                 </constraints>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.048739037924255005" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="fQ5-wR-t4w" firstAttribute="top" secondItem="C7s-gD-mMp" secondAttribute="top" constant="10" id="JAz-wW-Rab"/>
                             <constraint firstItem="fQ5-wR-t4w" firstAttribute="leading" secondItem="C7s-gD-mMp" secondAttribute="leading" constant="20" id="crG-c1-9yQ"/>
@@ -126,6 +126,7 @@
                 <outlet property="lblMsg" destination="mOA-i6-YhS" id="CtC-eY-xT2"/>
                 <outlet property="lblName" destination="yaP-MJ-hEw" id="U0F-zH-YPR"/>
                 <outlet property="lblOrderId" destination="gEw-oJ-W63" id="cMn-Mh-0Xa"/>
+                <outlet property="mainView" destination="C7s-gD-mMp" id="vDX-Ts-jRR"/>
                 <outlet property="viewBack" destination="fQ5-wR-t4w" id="01u-o3-vXa"/>
             </connections>
             <point key="canvasLocation" x="168.11594202898553" y="120.87053571428571"/>
