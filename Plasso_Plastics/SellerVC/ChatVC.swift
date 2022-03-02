@@ -72,6 +72,7 @@ extension ChatVC : UITableViewDataSource{
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "IndividualChatVC") as! IndividualChatVC
+        vc.index = details[indexPath.row].seller_product_id
           self.navigationController?.pushViewController(vc, animated: true)
     }
 }

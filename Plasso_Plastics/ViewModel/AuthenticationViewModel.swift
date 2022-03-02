@@ -7,7 +7,13 @@
 
 import Foundation
 import UIKit
+import Alamofire
 
+struct CMS: Codable{
+    let content: String?
+    let updated_at : String?
+    let updated_on : String?
+}
 
 struct Login: Codable{
     let access_token : String?
@@ -22,6 +28,17 @@ struct signUp: Codable{
 //    let user_type : String?
 //    let name : String?
 }
+
+struct Faq: Codable{
+    let data : [FAQS]
+}
+struct FAQS: Codable{
+    let question: String?
+    let answer : String?
+    let updated_at: String?
+}
+
+
 
 class AuthenticationViewModel{
     
@@ -117,14 +134,45 @@ class AuthenticationViewModel{
         
     }
     
+    func AboutUs(Type: Int?, completion: @escaping (NetworkResult<CMS>) -> Void){
+        
+        let params = [
+            "user_type": 1,
+            "content_type" : Type
+        ] as [String:Any]
+        NetworkManager.instance.request(endPoint: .SellerCMS,parameters: params, showIndicator: true, completion: { (result:NetworkResult<CMS>) in
+        switch result{
+        case .success(let data, let code):
+
+            completion(.success(data, code))
+            
+        case .failure(_):
+            break
+        }
+    })
+    
+}
+    func faq(completion: @escaping (NetworkResult<Faq>) -> Void){
+        
+        let params = [
+            "user_type": 1,
+            "search" : ""
+        ] as [String:Any]
+        NetworkManager.instance.request(endPoint: .SellerFaq,parameters: params, showIndicator: true, completion: { (result:NetworkResult<Faq>) in
+        switch result{
+        case .success(let data, let code):
+            completion(.success(data, code))
+        case .failure(_):
+            break
+        }
+    })
+    
+    
+    
+    
 }
 
-
-
-
-
-
-
+}
 
 class Request{
     static var shared = Request()

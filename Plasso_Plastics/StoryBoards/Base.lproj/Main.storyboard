@@ -2676,10 +2676,10 @@
             </objects>
             <point key="canvasLocation" x="12292" y="107.88177339901478"/>
         </scene>
-        <!--View Controller-->
+        <!--About UsVC-->
         <scene sceneID="l0b-AM-DTb">
             <objects>
-                <viewController id="Cn8-3O-OHp" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="AboutUsVC" id="Cn8-3O-OHp" customClass="AboutUsVC" customModule="Plasso_Plastics" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="FbY-rQ-Qxr">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2692,54 +2692,51 @@
                                 </constraints>
                                 <state key="normal" image="right-arrow"/>
                                 <connections>
+                                    <action selector="btnBack:" destination="Cn8-3O-OHp" eventType="touchUpInside" id="Wob-YY-P7p"/>
                                     <action selector="btnBack:" destination="A48-eF-Icx" eventType="touchUpInside" id="f9Z-T3-ZWh"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="About us" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lCB-SQ-WhD">
-                                <rect key="frame" x="139.33333333333334" y="109" width="96.666666666666657" height="28"/>
-                                <fontDescription key="fontDescription" name="Metropolis-Bold" family="Metropolis" pointSize="24"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="About us" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lCB-SQ-WhD">
+                                <rect key="frame" x="134" y="109" width="107" height="24"/>
+                                <fontDescription key="fontDescription" name="Axiforma-Bold" family="Axiforma" pointSize="24"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Last update on 10 Feb 2021" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uo0-uU-XqD">
-                                <rect key="frame" x="82" y="147" width="211" height="21"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Last update on 10 Feb 2021" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Uo0-uU-XqD">
+                                <rect key="frame" x="82" y="143" width="211" height="21"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yHR-1X-iaQ">
-                                <rect key="frame" x="20" y="188" width="335" height="624"/>
-                                <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="headerImage" translatesAutoresizingMaskIntoConstraints="NO" id="J2l-YE-ExF">
-                                        <rect key="frame" x="72.666666666666686" y="25" width="190" height="36"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="36" id="Rtj-BY-CUc"/>
-                                            <constraint firstAttribute="width" constant="190" id="jua-vi-Af8"/>
-                                        </constraints>
-                                    </imageView>
-                                </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstItem="J2l-YE-ExF" firstAttribute="centerX" secondItem="yHR-1X-iaQ" secondAttribute="centerX" id="PGV-F4-thX"/>
-                                    <constraint firstItem="J2l-YE-ExF" firstAttribute="top" secondItem="yHR-1X-iaQ" secondAttribute="top" constant="25" id="tib-KA-xky"/>
-                                </constraints>
-                            </view>
+                            <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xwV-0Y-uQA">
+                                <rect key="frame" x="20" y="184" width="335" height="608"/>
+                                <color key="backgroundColor" red="0.36078431370000003" green="0.38823529410000002" blue="0.4039215686" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <wkWebViewConfiguration key="configuration">
+                                    <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                    <wkPreferences key="preferences"/>
+                                </wkWebViewConfiguration>
+                            </wkWebView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="OeK-9H-e19"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="peD-cD-Q2b" firstAttribute="top" secondItem="OeK-9H-e19" secondAttribute="top" constant="15" id="0Ir-UQ-ewG"/>
-                            <constraint firstItem="yHR-1X-iaQ" firstAttribute="leading" secondItem="OeK-9H-e19" secondAttribute="leading" constant="20" id="1F2-3j-dMw"/>
-                            <constraint firstItem="OeK-9H-e19" firstAttribute="trailing" secondItem="yHR-1X-iaQ" secondAttribute="trailing" constant="20" id="2Ps-0H-HcY"/>
+                            <constraint firstItem="xwV-0Y-uQA" firstAttribute="leading" secondItem="OeK-9H-e19" secondAttribute="leading" constant="20" id="3JK-5R-o6u"/>
                             <constraint firstItem="lCB-SQ-WhD" firstAttribute="centerX" secondItem="OeK-9H-e19" secondAttribute="centerX" id="BMU-cM-nPY"/>
                             <constraint firstItem="peD-cD-Q2b" firstAttribute="leading" secondItem="OeK-9H-e19" secondAttribute="leading" constant="20" id="Ofr-H1-Ziv"/>
                             <constraint firstItem="Uo0-uU-XqD" firstAttribute="centerX" secondItem="lCB-SQ-WhD" secondAttribute="centerX" id="Yad-Ab-QcL"/>
-                            <constraint firstItem="yHR-1X-iaQ" firstAttribute="top" secondItem="Uo0-uU-XqD" secondAttribute="bottom" constant="20" id="eCz-E9-g3X"/>
-                            <constraint firstAttribute="bottom" secondItem="yHR-1X-iaQ" secondAttribute="bottom" id="liX-MS-Ssq"/>
+                            <constraint firstAttribute="bottom" secondItem="xwV-0Y-uQA" secondAttribute="bottom" constant="20" id="qjo-b8-P26"/>
                             <constraint firstItem="lCB-SQ-WhD" firstAttribute="top" secondItem="OeK-9H-e19" secondAttribute="top" constant="65" id="quv-XX-cDX"/>
+                            <constraint firstItem="xwV-0Y-uQA" firstAttribute="top" secondItem="Uo0-uU-XqD" secondAttribute="bottom" constant="20" id="vyX-dM-dkc"/>
+                            <constraint firstItem="OeK-9H-e19" firstAttribute="trailing" secondItem="xwV-0Y-uQA" secondAttribute="trailing" constant="20" id="wvl-U2-D2u"/>
                             <constraint firstItem="Uo0-uU-XqD" firstAttribute="top" secondItem="lCB-SQ-WhD" secondAttribute="bottom" constant="10" id="zTJ-SI-M5S"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="LblName" destination="lCB-SQ-WhD" id="m5N-cU-P8K"/>
+                        <outlet property="lblDate" destination="Uo0-uU-XqD" id="Y1B-jw-E2i"/>
+                        <outlet property="webView" destination="xwV-0Y-uQA" id="8NZ-JZ-V76"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tGz-wU-MEZ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -2859,7 +2856,7 @@
         <!--Course DetailVC-->
         <scene sceneID="Emb-Zc-4cm">
             <objects>
-                <viewController id="ss4-7g-ydo" customClass="CourseDetailVC" customModule="Plasso_Plastics" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="CourseDetailVC" id="ss4-7g-ydo" customClass="CourseDetailVC" customModule="Plasso_Plastics" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="0Ea-gB-89b">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -3008,6 +3005,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="lblDate" destination="fJV-2C-4tF" id="PWf-76-rq9"/>
                         <outlet property="tableView" destination="TVn-ao-Zwq" id="gvt-jI-Smx"/>
                     </connections>
                 </viewController>
@@ -8274,19 +8272,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//6Sk//8DAxQUCQn//w0N//9FRSIiERE0NKWlXl4dHQUF
-Tk7//zs75+fx8d7ezc1mZkBAJyf//6urbGz//3x8b29VVRkZvb24uP/////19dfXLy///9DQ+fl3d0lJ
-/v7Gxjg4fn7i4rW16urAwKWl7e3Dw//////8/AcH9/diYlJS29vJySsr1NSysq+vdHR/f///WVmkpHx8
-+/t+fv//ra3u7ri4///MzH9/5ubDw39/1tb//9vb4uLy8rq6Hx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//6am//8DAxQUCQn//w0N//9FRSIiERE0NKenXl4dHQUF
+Tk7//zs76enz8+Dgz89mZkBAJyf//62tbGz//3x8b29VVRkZv7+6uv/////399nZLy///9LS+/t3d0lJ
+///IyDg4fn7k5Le37OzCwqen7+/Fxf/////+/gcH+fliYlJS3d3Lyysr1ta0tLGxdHR/f///WVmmpnx8
+/f1+fv//r6/w8Lq6///Ozn9/6OjFxX9/2Nj//93d5OT09Ly8Hx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACkpP//
-ICD//6WlrKynp///qan//76+sbGqqri41NTIyK+vpqbCwv7+urru7vHx6urk5MvLvLyzs/r619fNzf39
-09POzsTErq7e3tzc/Pz4+PPz5+e1tfn55eX09NHRwMD29uHhubkoKOzs29vv79/fNTXw8ODg//////b2
-pqbJycnJw8Pp6ePjtLTn59ra2NjQ0CMj///GxjQ0MjL19TMz8vJDQ7+/UVHW1m1tLi6zs2BgLCx5eeDg
-paXR0eDgyMhxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACmpv//
+ICD//6enrq6pqf//q6v//8DAs7OsrLq61tbKyrGxqKjExP//vLzw8PPz7Ozm5s3Nvr61tfz82dnPz///
+1dXQ0MbGsLDg4N7e/v76+vX16em3t/v75+f29tPTwsL4+OPju7soKO7u3d3x8eHhNTXy8uLi//////j4
+qKjLy8vLxcXr6+Xltrbp6dzc2trS0iMj///IyDQ0MjL39zMz9PRDQ8HBUVHY2G1tLi61tWBgLCx5eeLi
+p6fT0+LiyspxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

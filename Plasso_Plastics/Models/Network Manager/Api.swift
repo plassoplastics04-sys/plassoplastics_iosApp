@@ -26,6 +26,10 @@ enum Api {
     case PostRequest
     case HistorySeller
     case ChatListSeller
+    case ChatDetailSeller
+    case SendMessageSeller
+    case SellerCMS
+    case SellerFaq
     case RequestNow
     case BuyerHome
     case BuyerStatus
@@ -52,12 +56,17 @@ enum Api {
         case .PostRequest: return "api/seller/add-product"
         case .HistorySeller: return "api/seller/product/status"
         case .ChatListSeller: return "api/seller/chat/list"
+        case .ChatDetailSeller: return "api/seller/chat/details"
+        case .SendMessageSeller: return "api/seller/chat/send-message"
+        case .SellerCMS: return "api/cms"
+        case .SellerFaq: return "api/faq"
         case .RequestNow: return "api/seller/request-now"
         case .BuyerHome: return "api/user/home"
         case .BuyerStatus: return "api/user/order-status"
         case . BuyerProfile: return "api/user/get-profile"
         case .BuyerHistory: return "api/user/order-history"
         case .BuyerItemDetail: return "api/user/product-details"
+            
         }
     }
 }

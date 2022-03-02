@@ -53,19 +53,24 @@ class Profilevc: UIViewController {
     }
     
     @IBAction func btnFaq(_ sender: Any) {
-        createAlert(title: "Plasso", message: "Under Developent")
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "CourseDetailVC") as! CourseDetailVC
+     
+         self.navigationController?.pushViewController(vc, animated: true)
     }
     @IBAction func btnAboutUS(_ sender: Any) {
-        createAlert(title: "Plasso", message: "Under Developent")
-
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+        vc.SetValue = 1
+         self.navigationController?.pushViewController(vc, animated: true)
     }
     @IBAction func privacyPolicy(_ sender: Any) {
-        createAlert(title: "Plasso", message: "Under Developent")
-
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+        vc.SetValue = 2
+         self.navigationController?.pushViewController(vc, animated: true)
     }
     @IBAction func btnTerm(_ sender: Any) {
-        createAlert(title: "Plasso", message: "Under Developent")
-
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+        vc.SetValue = 3
+         self.navigationController?.pushViewController(vc, animated: true)
     }
     
     

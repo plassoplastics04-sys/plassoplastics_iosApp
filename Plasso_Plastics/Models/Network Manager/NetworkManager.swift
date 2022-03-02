@@ -93,6 +93,7 @@ struct NetworkManager {
         var headers = [String:String]()
         headers["Content-Type"] =  "application/json"
         headers["Accept"] = "application/json"
+        //headers["Content-Transfer-Encoding"] = "application/json"
         if let token:String = MyUserDefaults.instance.get(key: .access_token) ,token.count > 0{
             headers[ "Authorization"] = "Bearer " +  token
         }

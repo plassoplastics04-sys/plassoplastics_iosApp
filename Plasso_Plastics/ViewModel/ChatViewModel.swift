@@ -19,6 +19,20 @@ struct ProductImage: Codable{
     let image: String?
 }
 
+struct ChatDetails : Codable
+{
+        let id: Int?
+        let seller_product_id: Int?
+        let message: String?
+        let created_at: String?
+        let sender_id: Int?
+        let isSender: Int?
+        let time: String?
+        let message_date: String?
+}
+struct SendMessage : Codable
+{
+}
 class ChatViewModel{
     
     static let shared = ChatViewModel()
@@ -45,6 +59,39 @@ class ChatViewModel{
     }
     
     
+    func SellerChatDetail(ProductId: Int?, completion: @escaping (NetworkResult<[ChatDetails]>) -> Void){
+        
+        let params = [
+            "seller_product_id": ProductId
+        ] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .ChatDetailSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[ChatDetails]>) in
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                break
+            }
+        })
+    }
+    
+    
+    func SellerMessage(ProductId: Int?,Message: String?, completion: @escaping (NetworkResult<SendMessage>) -> Void){
+        
+        let params = [
+            "seller_product_id": ProductId,
+            "message" : Message
+        ] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .SendMessageSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<SendMessage>) in
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                break
+            }
+        })
+    }
     
     
 }
