@@ -7,34 +7,147 @@
 
 import UIKit
 import IBAnimatable
+import DropDown
+import AVFoundation
+import AVKit
+import DBAttachmentPickerController
+import BSImagePicker
 
-class RequestViewController: UIViewController {
-
+class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate, UINavigationControllerDelegate{
+    
+//MARK: - Property's
+    var washStatusArray = ["Washed","Unwashed"]
+    var supplyArray = ["Ongoing","Onetime"]
+    var ScrapTypeArray = [String]()
+    var ScrapId = [Int]()
+    var applicationArray = [String]()
+    var formScrapArray = [String]()
+    var ScrapFormId = [Int]()
+    var Application = [Int]()
+    var unitId = [Int]()
+    var unitArray = [String]()
+    var details:[UIImage] = []
+    var ScrapTypeId = Int()
+    var ScrapformId = Int()
+    var applicationId = Int()
+    var unitTypeID = Int()
+    var SelectedAssets = [PHAsset]()
+    var washStatus = Int()
+    var supplyType = Int()
+    var clear = 0
+    
+//MARK: - Outlet's
     @IBOutlet weak var heightTf: NSLayoutConstraint!
     @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
     @IBOutlet weak var ViewDashed: UIView!
     @IBOutlet weak var imgCollectionview: UICollectionView!
     @IBOutlet weak var btnAddImage: UIButton!
-    
+    @IBOutlet weak var tfTypeOfScrap: AnimatableTextField!
+    @IBOutlet weak var tfColorOfScrap: AnimatableTextField!
+    @IBOutlet weak var tfApplication: AnimatableTextField!
+    @IBOutlet weak var tfScrapForm: AnimatableTextField!
+    @IBOutlet weak var tfSupplyType: AnimatableTextField!
+    @IBOutlet weak var tfEnterQuantity: AnimatableTextField!
+    @IBOutlet weak var tfSelectUnit: AnimatableTextField!
+    @IBOutlet weak var tfPrice: AnimatableTextField!
+    @IBOutlet weak var tfLocation: AnimatableTextField!
+    @IBOutlet weak var tvInfo: AnimatableTextView!
     @IBOutlet weak var tfWashStatus: AnimatableTextField!
-    
     @IBOutlet weak var TFSelectWash: AnimatableTextField!
     
     
+    //MARK: - DropDown functions
+    
+    let dropScrapType = DropDown()
+    let dropDownApplication = DropDown()
+    let dropScrapForm = DropDown()
+    let dropUnit = DropDown()
+    let dropSupply = DropDown()
+    let dropWash = DropDown()
+    
+    //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        initSetup()
-        heightTf.constant = 0
-        heightviewWashStatus.constant = 50
-        TFSelectWash.isHidden = true
+        dropDown()
+      
         // Do any additional setup after loading the view.
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        typeOfScrap()
+        initSetup()
+        if clear == 0 {
+            heightTf.constant = 0
+            heightviewWashStatus.constant = 58
+            TFSelectWash.isHidden = true
+        }
+    }
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewWillDisappear(false)
+        if clear == 1{
+            clear = 0
+            print("no change")
+        }
+        else {
+            ScrapTypeArray.removeAll()
+            applicationArray.removeAll()
+            formScrapArray.removeAll()
+            unitArray.removeAll()
+            tfColorOfScrap.text = ""
+            tfTypeOfScrap.text = ""
+            tfApplication.text = ""
+            tfScrapForm.text = ""
+            tfSelectUnit.text = ""
+            tfSupplyType.text = ""
+            tfWashStatus.text = ""
+            tfPrice.text = ""
+            tfEnterQuantity.text = ""
+            tfLocation.text = ""
+            TFSelectWash.text = ""
+            clear = 0
+        }
+    }
     
-
-   
-
+//MARK: - Action's
+    @IBAction func btnTypeOfScrap(_ sender: Any) {
+        dropScrapType.dataSource = ScrapTypeArray
+        dropScrapType.show()
+    }
+    @IBAction func btnApplication(_ sender: Any) {
+        dropDownApplication.dataSource = applicationArray
+        dropDownApplication.show()
+    }
+    
+    @IBAction func btnScrapForm(_ sender: Any) {
+        dropScrapForm.dataSource = formScrapArray
+        dropScrapForm.show()
+    }
+    @IBAction func btnWashStatus(_ sender: Any) {
+        dropWash.dataSource = washStatusArray
+        dropWash.show()
+    }
+    @IBAction func btnSupplyType(_ sender: Any) {
+        dropSupply.dataSource = supplyArray
+        dropSupply.show()
+    }
+    @IBAction func btnUnit(_ sender: Any) {
+        dropUnit.dataSource = unitArray
+        dropUnit.show()
+    }
+    
+    @IBAction func btnLocation(_ sender: Any) {
+        clear = 1
+        
+    }
+    
+    @IBAction func btnAddImages(_ sender: Any) {
+        addImage()
+    }
+    @IBAction func btnPost(_ sender: Any) {
+    }
 }
 
+//MARK: - Extension
 extension RequestViewController {
     func initSetup(){
         imgCollectionview.delegate = self
@@ -42,32 +155,115 @@ extension RequestViewController {
         ViewDashed.addDashedBorder(remove: false)
         
     }
+    
+//MARK: - Function DropDown
+    func dropDown(){
+        //MARK: - DropDown Scrap Type
+        dropScrapType.anchorView = tfTypeOfScrap
+        dropScrapType.bottomOffset = CGPoint(x: 0, y:(dropScrapType.anchorView?.plainView.bounds.height)!)
+        dropScrapType.topOffset = CGPoint(x: 0, y:(dropScrapType.anchorView?.plainView.bounds.height)!)
+        dropScrapType.direction = .bottom
+        tfTypeOfScrap.text =  dropScrapType.selectedItem
+        dropScrapType.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfTypeOfScrap.text = ScrapTypeArray[index]
+            ScrapTypeId = ScrapId[index]
+            Request.shared.scrapId = ScrapTypeId
+        }
+        //MARK: - DropDown Application
+        dropDownApplication.anchorView = tfApplication
+        dropDownApplication.bottomOffset = CGPoint(x: 0, y:(dropDownApplication.anchorView?.plainView.bounds.height)!)
+        dropDownApplication.topOffset = CGPoint(x: 0, y:-(dropDownApplication.anchorView?.plainView.bounds.height)!)
+        dropDownApplication.direction = .bottom
+        tfApplication.text =  dropDownApplication.selectedItem
+        dropDownApplication.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfApplication.text = applicationArray[index]
+            applicationId = Application[index]
+            Request.shared.applicationId = applicationId
+        }
+        //MARK: - DropDown Scrap Form
+        dropScrapForm.anchorView = tfScrapForm
+        dropScrapForm.bottomOffset = CGPoint(x: 0, y:(dropScrapForm.anchorView?.plainView.bounds.height)!)
+        dropScrapForm.topOffset = CGPoint(x: 0, y:-(dropScrapForm.anchorView?.plainView.bounds.height)!)
+        dropScrapForm.direction = .bottom
+        tfScrapForm.text =  dropScrapForm.selectedItem
+        dropScrapForm.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfScrapForm.text = formScrapArray[index]
+            ScrapformId = ScrapFormId[index]
+            Request.shared.scrapForm = ScrapformId
+        }
+        //MARK: - DropDown Unit
+        dropUnit.anchorView = tfSelectUnit
+        dropUnit.bottomOffset = CGPoint(x: 0, y:(dropUnit.anchorView?.plainView.bounds.height)!)
+        dropUnit.topOffset = CGPoint(x: 0, y:-(dropUnit.anchorView?.plainView.bounds.height)!)
+        dropUnit.direction = .bottom
+        tfSelectUnit.text =  dropUnit.selectedItem
+        dropUnit.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfSelectUnit.text = unitArray[index]
+            unitTypeID = unitId[index]
+            Request.shared.unitid = unitTypeID
+        }
+        //MARK: - DropDown Wash Status
+        dropWash.anchorView = tfWashStatus
+        dropWash.bottomOffset = CGPoint(x: 0, y:(dropWash.anchorView?.plainView.bounds.height)!)
+        dropWash.topOffset = CGPoint(x: 0, y:-(dropWash.anchorView?.plainView.bounds.height)!)
+        dropWash.direction = .bottom
+        tfWashStatus.text =  dropWash.selectedItem
+        dropWash.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfWashStatus.text = washStatusArray[index]
+            if tfWashStatus.text == "Washed"{
+                heightTf.constant = 50
+                heightviewWashStatus.constant = 110
+                TFSelectWash.isHidden = false
+                washStatus = 0
+                TFSelectWash.placeholder = "Enter moisture percentage"
+            }
+            else if tfWashStatus.text == "Unwashed"
+            {
+                TFSelectWash.isHidden = false
+                heightTf.constant = 50
+                heightviewWashStatus.constant = 110
+                washStatus = 1
+                TFSelectWash.placeholder = "Enter shortage percentage"
+            }
+        }
+        //MARK: - DropDown Supply Type
+        dropSupply.anchorView = tfSupplyType
+        dropSupply.bottomOffset = CGPoint(x: 0, y:(dropSupply.anchorView?.plainView.bounds.height)!)
+        dropSupply.topOffset = CGPoint(x: 0, y:-(dropSupply.anchorView?.plainView.bounds.height)!)
+        dropSupply.direction = .bottom
+        tfSupplyType.text =  dropSupply.selectedItem
+        dropSupply.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfSupplyType.text = supplyArray[index]
+        }
+    }
 }
+//MARK: - Extension CollectionViewDelegate
 extension RequestViewController: UICollectionViewDelegate{
-
 }
+//MARK: - Extension CollectionViewDataSource
 extension RequestViewController: UICollectionViewDataSource{
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 0
+        return details.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "ImageCollectionCell", for: indexPath as IndexPath) as? ImageCollectionCell else {
+        guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "ImageCollCell", for: indexPath as IndexPath) as? ImageCollCell else {
             fatalError("not found")
         }
+        cell.imgView.image = (details[indexPath.row])
         //cell.imgView.image =  UIImage(named: "sellertImgUnselected")
         return cell
     }
-
+    
 }
-
+//MARK: - Extension CollectionViewDelegateFlowLayout
 extension RequestViewController: UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
-       
-            let widths = collectionView.bounds.width
-            let heights = collectionView.bounds.height
-            return CGSize(width: widths, height: heights)
-        }
+        
+        let widths = collectionView.bounds.width
+        let heights = collectionView.bounds.height
+        return CGSize(width: widths, height: heights)
+    }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
         return 0
     }
@@ -77,12 +273,185 @@ extension RequestViewController: UICollectionViewDelegateFlowLayout{
 }
 
 
+//MARK: - Extension Api
+extension RequestViewController{
+    func typeOfScrap(){
+        //MARK: - Api Type of Scrap
+        RequestViewModel.shared.typeOfScrap(){ [unowned self]
+            data  in
+            
+            switch data{
+            case .success(let data , _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.ScrapTypeArray.append((data?[i].scrap_type_name)!)
+                        self.ScrapId.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+        //MARK: - Api Application
+        RequestViewModel.shared.application(){ [unowned self]
+            data  in
+            
+            switch data{
+            case .success(let data , _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.applicationArray.append((data?[i].application_name)!)
+                        self.Application.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+        //MARK: - Api Scrap Form
+        RequestViewModel.shared.ScrapForm(){ [unowned self]
+            data in
+            switch(data){
+                
+            case .success(let data, _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.formScrapArray.append((data?[i].scrap_form_name)!)
+                        self.ScrapFormId.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+        //MARK: - Api Quantity Unit
+        RequestViewModel.shared.quantityUnit(){ [unowned self]
+            data in
+            switch(data){
+            case .success(let data, _):
+                if let count = data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.unitArray.append((data?[i].unit_name)!)
+                        self.unitId.append((data?[i].id)!)
+                    }
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+    }
+    
+    
+    
+//    func RequestApi(){
+//        RequestViewModel.shared.postrequest(scrapColor: txtColorOfScrap.text, Quantity: tfQuantity.text, washtype: washStatus, supplyType: tfSupply.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
+//        {
+//            [unowned self]
+//            data in
+//            switch(data){
+//            case .success(let data, _):
+//                let story = UIStoryboard(name: "Main", bundle:nil)
+//                let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+//                navigationController?.setViewControllers([vc], animated: false)
+//                break
+//            case .failure(_):
+//                break
+//            }
+//        }
+//    }
+}
+
+//MARK: - Add Image
+extension RequestViewController {
+    func addImage()  {
+        let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
+        var evenAssets = [PHAsset]()
+        let imagePicker = ImagePickerController(selectedAssets: SelectedAssets)
+        imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
+        imagePicker.settings.selection.max = 5
+        imagePicker.settings.theme.selectionStyle = .numbered
+        imagePicker.settings.selection.unselectOnReachingMax = true
+        
+        self.presentImagePicker(imagePicker, select: { (asset) in
+            print("Selected: \(asset)")
+            evenAssets.append(asset)
+        }, deselect: { (asset) in
+            //evenAssets.remove(at: asset)
+            print("Deselected: \(asset)")
+        }, cancel: { (assets) in
+            print("Canceled with selections: \(assets)")
+        }, finish: { (assets) in
+            self.SelectedAssets.removeAll()
+            self.details.removeAll()
+            print("Finished with selections: \(assets)")
+            for i in 0..<assets.count
+            {
+                self.SelectedAssets.append(assets[i])
+                
+            }
+            
+            self.convertAssetToImages()
+            
+        })
+    }
+}
+extension RequestViewController:ImagePickerDelegate{
+    func convertAssetToImages() -> Void {
+        
+        if SelectedAssets.count != 0{
+            
+            
+            for i in 0..<SelectedAssets.count{
+                
+                let manager = PHImageManager.default()
+                let option = PHImageRequestOptions()
+                var thumbnail = UIImage()
+                option.isSynchronous = true
+                
+                
+                manager.requestImage(for: SelectedAssets[i], targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info)->Void in
+                    thumbnail = result!
+                    
+                })
+                
+                let data = thumbnail.jpegData(compressionQuality: 0.7)
+                let newImage = UIImage(data: data!)
+                
+                
+                self.details.append(newImage! as UIImage)
+                
+            }
+            
+        }
+        
+        if self.SelectedAssets.count > 0{
+            
+            self.imgCollectionview.reloadData()
+        }
+    }
+    func didSelect(image: UIImage?) {
+        if let images = image {
+            details.append(images)
+            imgCollectionview.reloadData()
+        }
+    }
+}
 
 
 
 
 
 
+
+
+
+
+
+//MARK: - CollectionViewCell Class
 class ImageCollCell: UICollectionViewCell{
     
     

@@ -72,5 +72,7 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>$(PRODUCT_NAME) camera use</string>
+	<key></key>
+	<string></string>
 </dict>
 </plist>

@@ -63,7 +63,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     
     
     
-    //MARK: - DropDown
+    //MARK: - DropDown functions
     
     let dropScrapType = DropDown()
     let dropDownApplication = DropDown()
@@ -264,7 +264,7 @@ extension Requestvc: UICollectionViewDataSource{
             fatalError("not found")
         }
         cell.imgView.image = (details[indexPath.row])
-        //cell.imgView.image =  UIImage(named: "sellertImgUnselected")
+     
         return cell
     }
     

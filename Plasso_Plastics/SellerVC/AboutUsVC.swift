@@ -13,9 +13,13 @@ class AboutUsVC: UIViewController {
     var SetValue = Int()
     var SetData : CMS?
     
+    @IBOutlet weak var topImg: NSLayoutConstraint!
+    @IBOutlet weak var heightImg: NSLayoutConstraint!
+    @IBOutlet weak var imgView: UIImageView!
     @IBOutlet weak var LblName: UILabel!
     @IBOutlet weak var webView: WKWebView!
     @IBOutlet weak var lblDate: UILabel!
+    @IBOutlet weak var topWeb: NSLayoutConstraint!
     override func viewDidLoad() {
         super.viewDidLoad()
         hitApi()
@@ -28,8 +32,12 @@ class AboutUsVC: UIViewController {
         if SetValue == 1{
             LblName.text = "About us"
         } else if SetValue == 2{
+            heightImg.constant = 0.1
+            topImg.constant = 1
             LblName.text = "Privacy Policy"
         } else if SetValue == 3{
+            heightImg.constant = 0.1
+            topImg.constant = 1
             LblName.text = "Terms & Conditions"
         }
     }
