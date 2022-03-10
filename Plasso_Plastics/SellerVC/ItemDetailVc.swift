@@ -89,13 +89,11 @@ extension ItemDetailVc : UITableViewDataSource{
                 cell.lblShortage.text = request?.moisture
             }
             else if washType == 0{
-                
                 cell.lblShortage.text = request?.shortage
             }
             else{
                 print("")
             }
-            cell.lblShortage.text = request?.moisture
             cell.lblExpectedPrice.text = request?.expected_price
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true

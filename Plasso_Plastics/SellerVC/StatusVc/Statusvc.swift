@@ -17,14 +17,16 @@ class Statusvc: UIViewController {
     var selectedSegment = Int()
     var title_text = String()
     var requestType = 1
+    var pageCount = 1
     var statusarray = [status]()
+    var testData : statusBuyer?
+    var isLoadingList : Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
         hitApi()
     }
-    
     func setui()
     {
         viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
@@ -44,13 +46,18 @@ class Statusvc: UIViewController {
         if selectedSegment == 0
         {
             requestType = 1
+            pageCount = 1
+            statusarray.removeAll()
             hitApi()
+            
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
             
         }
         else
         {
             requestType = 2
+            pageCount = 1
+            statusarray.removeAll()
             hitApi()
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 0.9647058824, green: 0.9647058824, blue: 0.9843137255, alpha: 1)
         }
@@ -72,6 +79,8 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
     
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "RequestCell", for: indexPath) as? RequestCell else {
             fatalError("wrong")
         }
@@ -81,10 +90,10 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         cell.contentView.backgroundColor = .clear
         cell.lblWeight.text = statusarray[indexPath.row].quantity ?? ""
         cell.lbl_Amount.text = statusarray[indexPath.row].price
-         cell.lbltypeItem.text = statusarray[indexPath.row].scrap_type?.scrap_type_name
-        cell.lblDate.text = statusarray[indexPath.row].created_at
-        if (statusarray[indexPath.row].seller_product_images?.count) != 0{
-        cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].seller_product_images?[0].image ?? "")"), placeholder: nil, options: nil)
+        cell.lbltypeItem.text = statusarray[indexPath.row].details?.scrap_type?.scrap_type_name
+        cell.lblDate.text = statusarray[indexPath.row].requested_on
+        if (statusarray[indexPath.row].request_images?.count) != 0{
+        cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{
             cell.img.image = UIImage(named: "Mask Group 20")
         }
@@ -109,23 +118,41 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "OrderDetailVc") as? OrderDetailVc)!
         vc.hidesBottomBarWhenPushed = true
+        vc.Id = statusarray[indexPath.row].id ?? 0
+        vc.type =  requestType
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
     }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let offset = scrollView.contentOffset.y
+        let contenHeight = scrollView.contentSize.height
+        if offset > contenHeight - scrollView.frame.height && testData?.total ?? 0 > statusarray.count{
+            if !isLoadingList{
+            self.isLoadingList = true
+            pageCount = pageCount + 1
+            hitApi()
+        }
+    }
+
 }
+}
+
 
 extension Statusvc{
     func hitApi(){
-        HomeViewModel.shared.Status(type: requestType, page: 1) { [unowned self]
+        HomeViewModel.shared.Status(type: requestType, page: pageCount, fromDate: "", toDate: "" ) { [unowned self]
             data in
             print(data)
-            statusarray.removeAll()
+            
             switch data{
             case .success(let data , let code):
-                if let count = data?.count , count > 0{
+                testData = data
+                if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
-                        self.statusarray.append((data?[i])!)
+                        self.statusarray.append((data?.data?[i])!)
                     }
                 }
+                isLoadingList = false
                 tbl_status.reloadData()
                 break
             case .failure(_):

@@ -51,21 +51,19 @@ class ProfileViewModel{
         })
     }
     
-    func editProfileS(name: String?, email: String?, gstno:String?, panno: String?, companyName: String?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
+    func editProfileS(name: String?, email: String?, gstno:String?, panno: String?, companyName: String?,profile:UIImage?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
         
-        guard let image = Request.shared.profilePhoto, let img = image.jpegData(compressionQuality: 0.5) else {
-            showSnackBar(message: "Something Went Wrong")
-            return
-        }
-        let imageData =  ["image" : img]
+        var imagesArray = [UIImage]()
         let params = ["name" : name,
                       "email" : email,
                       "company_name" : companyName,
                       "pan_no" : panno,
                       "gst_no" : gstno] as [String:Any]
+        if let image = profile{
+                   imagesArray.append(image)
+               }
         
-        
-        NetworkManager.instance.multipart(endpoint: .editProfileSeller, image: imageData, parameters: params, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+        NetworkManager.instance.multipart(endpoint: .editProfileSeller, parameters: params, images: imagesArray, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
             switch result{
                 
             case .success(let data, let code):

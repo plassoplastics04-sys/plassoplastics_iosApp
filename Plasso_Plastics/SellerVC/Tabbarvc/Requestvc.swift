@@ -157,7 +157,9 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
         clear = 1
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
         vc.delegate = self
-        self.navigationController?.pushViewController(vc, animated: true)
+        vc.push = 1
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
     }
     
 }

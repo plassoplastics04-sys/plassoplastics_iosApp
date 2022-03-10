@@ -17,7 +17,9 @@ enum Api {
     case editProfileSeller
     case NotificationSeller
     case HomeFeed
+    case ViewAllSeller
     case StatusSeller
+    case SellerRequestDetail
     case ItemDetailSeller
     case TypeOfScrap
     case Application
@@ -36,6 +38,8 @@ enum Api {
     case BuyerProfile
     case BuyerHistory
     case BuyerItemDetail
+    case Call
+    case ContactUs
     
     var value:String{
         switch self {
@@ -47,13 +51,15 @@ enum Api {
         case .editProfileSeller: return "api/seller/edit-profile"
         case .NotificationSeller: return "api/seller/notification"
         case .HomeFeed: return "api/seller/home"
-        case .StatusSeller: return "api/seller/request-list"
+        case .ViewAllSeller: return "api/seller/view-all-item"
+        case .StatusSeller: return "api/seller/product/status"
+        case .SellerRequestDetail: return "api/seller/product/status-details"
         case .ItemDetailSeller: return "api/seller/item-details"
         case .TypeOfScrap: return "api/scrap-type"
         case .Application: return "api/application"
         case .ScrapForm: return "api/scrap-form"
         case .QuantityUnit: return "api/quantity-unit"
-        case .PostRequest: return "api/seller/add-product"
+        case .PostRequest: return "api/seller/custom-product"
         case .HistorySeller: return "api/seller/product/status"
         case .ChatListSeller: return "api/seller/chat/list"
         case .ChatDetailSeller: return "api/seller/chat/details"
@@ -66,7 +72,8 @@ enum Api {
         case . BuyerProfile: return "api/user/get-profile"
         case .BuyerHistory: return "api/user/order-history"
         case .BuyerItemDetail: return "api/user/product-details"
-            
+        case .Call: return "api/help-support"
+        case .ContactUs: return "api/seller/contact-us" 
         }
     }
 }

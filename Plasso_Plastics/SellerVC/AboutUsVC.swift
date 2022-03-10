@@ -53,7 +53,7 @@ class AboutUsVC: UIViewController {
 
 extension AboutUsVC{
     func hitApi(){
-        AuthenticationViewModel.shared.AboutUs(Type: SetValue){
+        AuthenticationViewModel.shared.AboutUs(Type: 1, Content_type: SetValue){
             [unowned self] data in
             switch data{
             case .success(let data , let code):

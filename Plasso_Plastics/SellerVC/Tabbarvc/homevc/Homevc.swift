@@ -7,9 +7,6 @@ import AVKit
 
 class Homevc: UIViewController {
     
-    
-    
-    
     var homefeed : HomeData?
     var bannerArray = [Banner]()
     var requestArray = [BuyerRequestData]()
@@ -28,7 +25,7 @@ class Homevc: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        viewDashed.addDashedBorder(remove: false)
+      //  viewDashed.addDashedBorder(remove: false)
         setui()
     }
     
@@ -44,7 +41,7 @@ class Homevc: UIViewController {
     
     @IBAction func btnall(_ sender: Any) {
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "RequiredMaterialVc") as! RequiredMaterialVc
-        vc.DataArray = requestArray
+       // vc.DataArray = requestArray
         vc.hidesBottomBarWhenPushed = true
         navigationController?.pushViewController(vc, animated: false)
     }
@@ -57,6 +54,9 @@ class Homevc: UIViewController {
         navigationController?.pushViewController(vc, animated: false)
     }
     @IBAction func btnLocation(_ sender: Any) {
+        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
     }
     
     
@@ -250,4 +250,14 @@ extension Homevc : images{
         }
         }
     
+    
+    
+    
+    
+}
+
+extension Homevc: CallBack{
+    func sendData(myData: String) {
+        lblAddress.text = myData
+    }
 }

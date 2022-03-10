@@ -39,15 +39,18 @@ class Profilevc: UIViewController {
   
     @IBAction func edit_tap(_ sender: UIButton) {
          let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "EditProfileVc") as! EditProfileVc
+        vc.Details = Details
           self.navigationController?.pushViewController(vc, animated: false)
     }
     
     @IBAction func BtnChat(_ sender: Any) {
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ChatVC") as! ChatVC
+       
          self.navigationController?.pushViewController(vc, animated: false)
     }
     @IBAction func btnContactUs(_ sender: Any) {
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ContactUsVC") as! ContactUsVC
+        vc.Details = Details
          self.navigationController?.pushViewController(vc, animated: false)
 
     }

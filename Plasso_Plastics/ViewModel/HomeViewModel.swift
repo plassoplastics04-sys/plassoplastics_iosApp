@@ -70,6 +70,11 @@ struct Banner: Codable{
     
 }
 
+struct ViewAll: Codable {
+    let data: [BuyerRequestData]?
+    
+}
+
 
 struct NotificationData: Codable{
     let notification:[Notifications]?
@@ -85,26 +90,34 @@ struct List : Codable{
 
 struct statusBuyer : Codable{
     let data : [status]?
+    let total: Int?
 }//asdasdasd
 struct status : Codable{
-    let id, sellerID, scrapTypeID: Int?
+    let id, seller_id, scrap_type_id: Int?
     let scrap_color, condition_of_scrap, supply_type, application: String?
     let quantity: String?
-    let quantityUnitID: Int?
-    let washType: Int?
+    let quantity_unit_id: Int?
+    let wash_type: Int?
     let moisture, shortage: String?
     let price: String?
     let expected_price: String?
     let remaining_amount: String?
     let additional_information: String?
     let status, product_status, payment_status: Int?
-    let latitude, longitude, created_at, updatedAt: String?
+    let latitude, longitude, requested_on, updatedAt: String?
     let scrapFormID: Int?
     let orderType: String?
+ 
     let order_image: [SellerProductImage]?
-    let seller_product_images: [SellerProductImage]?
+    let request_images: [SellerProductImage]?
+    let details : DataDetail?
     let scrap_type: Scrap?
     let quantity_unit: Quantity?
+}
+
+
+struct DataDetail: Codable{
+    let scrap_type: Scrap?
 }
 
 
@@ -153,8 +166,6 @@ class HomeViewModel{
     
     static let shared = HomeViewModel()
     private init(){}
-    
-    
     func notification(completion: @escaping (NetworkResult<NotificationData>) -> Void){
         
         NetworkManager.instance.request(endPoint: .NotificationSeller,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<NotificationData>) in
@@ -195,20 +206,20 @@ class HomeViewModel{
     
     
     
-    func Status(type: Int?, page: Int?, completion: @escaping (NetworkResult<[status]>) -> Void){
+    func Status(type: Int?, page: Int?, fromDate: String?,toDate: String?, completion: @escaping (NetworkResult<statusBuyer>) -> Void){
         
-        let params = ["request_type" : type,
-                      "page" : page
-        ]
+        let params = ["order_status_type" : type,
+                      "scrap_type" : Request.shared.selectedScrapId,
+                      "page" : page,
+                      "from_date" : fromDate,
+                      "to_date" : toDate]
         as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .StatusSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[status]>) in
+        NetworkManager.instance.request(endPoint: .StatusSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<statusBuyer>) in
             switch result{
             case .success(let data, let code):
                 completion(.success(data ,code))
-                
             case .failure( _):
-                
                 break
             }
         })
@@ -239,10 +250,11 @@ class HomeViewModel{
     func history(completion: @escaping (NetworkResult<History>) -> Void){
         
         
-        let params = ["product_status_type":"2",
+        let params = ["product_status_type":"3",
                       "scrap_type":[],
                       "from_date":"",
-                      "to_date":""]
+                      "to_date":"",
+                      "page" : 0]
         as [String : Any]
         
         
@@ -356,8 +368,29 @@ class HomeViewModel{
                 break
             }
         })
-        
-        
     }
+    
+    
+    
+    func ViellAllSeller(Page: Int?, completion: @escaping (NetworkResult<ViewAll>) -> Void){
+        let params = ["latitude" :  Request.shared.latitude ?? 0.0,
+                      "longitude" : Request.shared.longitude ?? 0.0,
+                      "page" : Page
+        ]
+        as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .ViewAllSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<ViewAll>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+    }
+    
+    
 }
 

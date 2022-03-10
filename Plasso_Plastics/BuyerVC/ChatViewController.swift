@@ -35,6 +35,8 @@ extension ChatViewController{
         tblView.register(UINib(nibName: "ChatTableCell", bundle: nil),forCellReuseIdentifier: "ChatTableCell")
     }
 }
+
+
 extension ChatViewController : UITableViewDelegate,UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         10

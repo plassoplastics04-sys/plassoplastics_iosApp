@@ -143,7 +143,7 @@
                                                     <constraint firstAttribute="height" constant="20" id="qQp-Uq-1BI"/>
                                                 </constraints>
                                             </imageView>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="9Line" translatesAutoresizingMaskIntoConstraints="NO" id="bPj-BR-IlX">
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="9GLine" translatesAutoresizingMaskIntoConstraints="NO" id="bPj-BR-IlX">
                                                 <rect key="frame" x="24" y="225.5" width="4" height="76"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="4" id="eRH-SE-5fu"/>
@@ -156,7 +156,7 @@
                                                     <constraint firstAttribute="width" constant="20" id="ySY-Jz-Z4d"/>
                                                 </constraints>
                                             </imageView>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="9Line" translatesAutoresizingMaskIntoConstraints="NO" id="apF-sH-cMZ">
+                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="9GLine" translatesAutoresizingMaskIntoConstraints="NO" id="apF-sH-cMZ">
                                                 <rect key="frame" x="24" y="341.5" width="4" height="76"/>
                                                 <constraints>
                                                     <constraint firstAttribute="width" constant="4" id="6RH-6m-n5O"/>
@@ -459,6 +459,25 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="biewBack" destination="o8z-r2-IAa" id="iBP-dF-axW"/>
+                <outlet property="imgLine1" destination="xH3-wK-I4P" id="0ga-qp-fl9"/>
+                <outlet property="imgLine2" destination="Hyu-aU-W9n" id="Qaw-kA-Tml"/>
+                <outlet property="imgLine3" destination="bPj-BR-IlX" id="Q3I-QM-rNW"/>
+                <outlet property="imgLine4" destination="apF-sH-cMZ" id="lNn-PZ-Tox"/>
+                <outlet property="imgLine5" destination="QuI-UZ-rdt" id="MOD-0q-3dK"/>
+                <outlet property="imgTick1" destination="qGm-eM-oGZ" id="AVR-Eh-hhm"/>
+                <outlet property="imgTick2" destination="t5w-bf-g5L" id="YRI-kR-aVI"/>
+                <outlet property="imgTick3" destination="AEJ-6R-3wo" id="MDM-ep-c49"/>
+                <outlet property="imgTick4" destination="sL4-UQ-CsP" id="72F-2C-y8T"/>
+                <outlet property="imgTick5" destination="c8q-f1-Cd8" id="dQV-6D-oc3"/>
+                <outlet property="lblDate1" destination="AHf-8j-JpC" id="jMU-Ck-1Zj"/>
+                <outlet property="lblDate2" destination="RA8-s9-5dA" id="D2G-ed-NP4"/>
+                <outlet property="lblDate3" destination="Rps-fg-y1D" id="vXJ-gM-j5b"/>
+                <outlet property="lblDate4" destination="Kn4-EJ-XTO" id="Feb-e5-Sn6"/>
+                <outlet property="lblDate5" destination="QfL-k9-Jh7" id="ZeS-Vi-gAg"/>
+                <outlet property="lblDate6" destination="FpC-fe-AX6" id="boY-7V-Bbd"/>
+                <outlet property="lblDate7" destination="ZZI-nI-Ln7" id="LgH-Dm-imc"/>
+                <outlet property="lblDate8" destination="iZS-B3-QsW" id="JVR-NU-xzv"/>
+                <outlet property="lblid" destination="tZ1-vm-aT5" id="U5L-ze-ofR"/>
                 <outlet property="mainView" destination="iDn-zL-TNa" id="cMu-Zm-BYR"/>
                 <outlet property="viewBottom" destination="BfN-hZ-GTT" id="Sm0-gD-fxc"/>
                 <outlet property="viewTop" destination="3FZ-7G-fsH" id="O4u-Pu-ZS8"/>
@@ -470,7 +489,7 @@
         <image name="5Line" width="4" height="40"/>
         <image name="6GLine" width="4" height="49"/>
         <image name="6Line" width="4" height="49"/>
-        <image name="9Line" width="4" height="76"/>
+        <image name="9GLine" width="4" height="76"/>
         <image name="checkmark-circle" width="20" height="20"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

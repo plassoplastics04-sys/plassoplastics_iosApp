@@ -63,8 +63,20 @@ class ProfileVC: UIViewController {
         break
         case 3:
             let vc = storyboard?.instantiateViewController(withIdentifier: "AboutUsViewController") as! AboutUsViewController
+            vc.setValue = 1
                 navigationController?.pushViewController(vc, animated: true)
             break
+        case 4:
+            let vc = storyboard?.instantiateViewController(withIdentifier: "AboutUsViewController") as! AboutUsViewController
+            vc.setValue = 3
+                navigationController?.pushViewController(vc, animated: true)
+            break
+        case 5:
+            let vc = storyboard?.instantiateViewController(withIdentifier: "AboutUsViewController") as! AboutUsViewController
+            vc.setValue = 3
+                navigationController?.pushViewController(vc, animated: true)
+            break
+            
         default:
             break
         }

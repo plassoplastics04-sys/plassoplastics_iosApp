@@ -39,7 +39,7 @@ class OTPVc: UIViewController {
         initSetup()
         OtpSend()
         lblNumber.text = MobileNumber
-        // Do any additional setup after loading the view.
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -57,10 +57,10 @@ class OTPVc: UIViewController {
     //MARK: - Action's
     @IBAction func BtnCode(_ sender: Any) {
         
-//        if validation(){
-//            verifyOtp()
-//        }
-        Chnge()
+        if validation(){
+            verifyOtp()
+        }
+       //Chnge()
     }
     
     @IBAction func chngeBtn(_ sender: Any) {

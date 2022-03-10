@@ -97,11 +97,11 @@ class OtpVC: UIViewController {
     
     @IBAction func verify_tap(_sender:UIButton)
     {
-//        if validation(){
-//            verifyOtp()
-//        }
+        if validation(){
+            verifyOtp()
+        }
         
-        Chnge()
+        //Chnge()
     }
     
     

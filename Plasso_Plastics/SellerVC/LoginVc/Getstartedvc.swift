@@ -48,10 +48,11 @@ class Getstartedvc: UIViewController {
         AuthenticationViewModel.shared.Verify(mobile_no: Int(txtmobile.text ?? "")){ [unowned self] data  in
             switch data{
             case .success(let data, let code):
+                    
+
                 Request.shared.number = Int(txtmobile.text ?? "")
                 let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier:"OtpVC") as? OtpVC
                 vc?.mobtxt = txtmobile.text!
-                
                 self.navigationController?.pushViewController(vc!, animated: true)
                 break
             case .failure(let error):
@@ -84,7 +85,12 @@ extension Getstartedvc: UITextFieldDelegate
         }
         guard let number = txtmobile.text , Int(number) ?? 0 / 2 != 0 else
         {
-            createAlert(title: "plasso", message: "hello")
+            createAlert(title: "plasso", message: "Enter Valid Number")
+            return false
+        }
+        guard let number = txtmobile.text, Int(number.count) >= 9 else
+        {
+            createAlert(title: "plasso", message: "Enter Valid Number")
             return false
         }
         return true

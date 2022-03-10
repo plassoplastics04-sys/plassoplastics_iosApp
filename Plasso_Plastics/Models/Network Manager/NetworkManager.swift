@@ -191,8 +191,8 @@ struct NetworkManager {
                    // showSnackBar(message: response.msg)
                    completion?(.success(response.data, 400))
                 case 201:
-                   showSnackBar(message: response.msg)
-                    //completion?(.success(response.data, 201))
+                   //showSnackBar(message: response.msg)
+                    completion?(.success(response.data, 201))
                 case -3: break
                 default:
                     showSnackBar(message: response.msg)
@@ -282,10 +282,12 @@ struct NetworkManager {
                     let imgMimeType : String = "image/jpg"
                     let imgFileName = "img\(interval).jpg"
                     
-                    multipartFormData.append(imageData2!, withName: "images", fileName: imgFileName, mimeType: imgMimeType)
+                    multipartFormData.append(imageData2!, withName: "images[]", fileName: imgFileName, mimeType: imgMimeType)
                     
                 }
             }
+            
+            
             
         }, to: apiString,headers: headers,
                          encodingCompletion: { encodingResult in

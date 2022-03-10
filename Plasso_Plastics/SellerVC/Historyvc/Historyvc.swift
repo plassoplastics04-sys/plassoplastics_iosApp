@@ -19,7 +19,7 @@ class Historyvc: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
-        hitApi()
+        //hitApi()
        
     }
     

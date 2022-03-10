@@ -7,6 +7,7 @@ import IBAnimatable
 class EditProfileVc: UIViewController {
     
 
+    var Details : profiledetail?
     @IBOutlet weak var ViewTop: UIView!
     @IBOutlet weak var txtFldname: UITextField!
     @IBOutlet weak var txtFldPhone: AnimatableTextField!
@@ -23,9 +24,12 @@ class EditProfileVc: UIViewController {
     @IBOutlet weak var imgView: UIImageView!
     
     private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
+    
+    var image = UIImage()
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        initSetup()
         imgView.layer.cornerRadius = 65
       
     }
@@ -41,18 +45,44 @@ class EditProfileVc: UIViewController {
     
     
     @IBAction func btnSaveChanges(_ sender: Any) {
+        editApi()
         
     }
     
 }
+
+extension EditProfileVc{
+    func initSetup(){
+        txtFldname.text = Details?.name
+        txtFldPhone.text = String(Details?.mobile_no ?? 0)
+        txtFldEmail.text = Details?.email
+        txtFldCompanyName.text = Details?.company_name
+        txtFldCompanyPAn.text = Details?.pan_no
+        txtFldGST.text = Details?.gst_no
+        imgView.kf.setImage(with: URL(string: "\(Details?.image ?? "")"), placeholder: nil, options: nil)
+    }
+}
+
+
 extension EditProfileVc: ImagePickerDelegate{
     func didSelect(image: UIImage?) {
         self.imgView.image = image
+        
     }
 
 }
 extension EditProfileVc{
     func editApi(){
-        
+        ProfileViewModel.shared.editProfileS(name: txtFldname.text, email: txtFldEmail.text, gstno: txtFldGST.text, panno: txtFldCompanyPAn.text, companyName: txtFldCompanyName.text, profile: image){
+            [unowned self] data in
+            switch data{
+            case .success(let order , let code):
+               popup()
+                break
+            case .failure(_):
+                break
+            }
+            
+        }
     }
 }

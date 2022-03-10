@@ -94,7 +94,7 @@ class RequestViewModel{
     func postrequest(scrapColor :String?, Quantity :String?, washtype :Int?, supplyType :String?, Shortage :String?, moisture :String?,price :String?,Additional :String?,image: [UIImage]?, completion: @escaping (NetworkResult<postRequest>) -> Void){
         
         let params = ["scrap_type_id" : String(Request.shared.scrapId ?? 0) as Any,
-                      "scrap_form" :  String(Request.shared.scrapForm ?? 0),
+                      "scrap_form_id" :  String(Request.shared.scrapForm ?? 0),
                       "scrap_color" : scrapColor,
                       "application" :  String(Request.shared.applicationId ?? 0),
                       "quantity" : Quantity,
@@ -107,7 +107,7 @@ class RequestViewModel{
                       "latitude" : String(Request.shared.latitude ?? 0.0),
                       "longitude" : String(Request.shared.longitude ?? 0.0),
                       "supply_type" : supplyType,
-                      "condition_of_scrap" : "good"
+                     
         ] as [String:Any]
         
         NetworkManager.instance.multipart(endpoint: .PostRequest, image: nil, parameters: params, fileUrl: nil, images: image, showIndicator: true, completion: {  (result:NetworkResult<postRequest>) in

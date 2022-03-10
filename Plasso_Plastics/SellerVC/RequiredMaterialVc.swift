@@ -9,19 +9,25 @@ import UIKit
 
 class RequiredMaterialVc: UIViewController {
 
+    
     @IBOutlet weak var materialCollectionView: UICollectionView!
     
+  
     var DataArray = [BuyerRequestData]()
+    var pageCount = 1
+    var isLoadingList : Bool = false
+
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        hitApi()
         materialCollectionView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         // Do any additional setup after loading the view.
     }
     
-
-  
+    
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
@@ -65,14 +71,44 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
     
     
    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-
        let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ItemDetailVc") as? ItemDetailVc)!
        vc.index = DataArray[indexPath.row].id
        vc.hidesBottomBarWhenPushed = true
        UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 
    }
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        if (((scrollView.contentOffset.y + scrollView.frame.size.height) > scrollView.contentSize.height ) && !isLoadingList){
+            self.isLoadingList = true
+            pageCount = pageCount + 1
+            hitApi()
+        }
 }
+
+}
+
+
+extension RequiredMaterialVc{
+    func hitApi(){
+        HomeViewModel.shared.ViellAllSeller(Page: pageCount){
+             [unowned self] data in
+            print(data)
+            switch data{
+            case .success(let data , let code):
+                if let count = data?.data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.DataArray.append((data?.data?[i])!)
+                    }
+                }
+                isLoadingList = false
+                materialCollectionView.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+        }
+        }
+    }
     
     
     

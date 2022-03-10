@@ -24,9 +24,9 @@ struct verify: Codable{
     
 }
 struct signUp: Codable{
-//    let access_token : String?
-//    let user_type : String?
-//    let name : String?
+    let access_token : String?
+    let user_type : String?
+    let name : String?
 }
 
 struct Faq: Codable{
@@ -38,6 +38,10 @@ struct FAQS: Codable{
     let updated_at: String?
 }
 
+struct callModel : Codable {
+    let mobile_no : Int?
+    let email : String?
+}
 
 
 class AuthenticationViewModel{
@@ -119,12 +123,12 @@ class AuthenticationViewModel{
         NetworkManager.instance.multipart(endpoint: .SignUp, parameters: params, showIndicator: true, completion: { (result:NetworkResult<signUp>) in
             switch result{
             case .success(let data, let code):
-//                let token = data?.access_token
-//                MyUserDefaults.instance.set(value: token, key: .access_token)
-//                let type = data?.user_type
-//                MyUserDefaults.instance.set(value: type, key: .userType)
-//                let name = data?.name
-//                MyUserDefaults.instance.set(value: name, key: .name)
+                let token = data?.access_token
+               MyUserDefaults.instance.set(value: token, key: .access_token)
+                let type = data?.user_type
+                MyUserDefaults.instance.set(value: type, key: .userType)
+                let name = data?.name
+                MyUserDefaults.instance.set(value: name, key: .name)
                 completion(.success(data, code))
                 
             case .failure(_):
@@ -134,11 +138,11 @@ class AuthenticationViewModel{
         
     }
     
-    func AboutUs(Type: Int?, completion: @escaping (NetworkResult<CMS>) -> Void){
+    func AboutUs(Type: Int?,Content_type: Int?, completion: @escaping (NetworkResult<CMS>) -> Void){
         
         let params = [
-            "user_type": 1,
-            "content_type" : Type
+            "user_type": Type,
+            "content_type" : Content_type
         ] as [String:Any]
         NetworkManager.instance.request(endPoint: .SellerCMS,parameters: params, showIndicator: true, completion: { (result:NetworkResult<CMS>) in
         switch result{
@@ -152,10 +156,10 @@ class AuthenticationViewModel{
     })
     
 }
-    func faq(completion: @escaping (NetworkResult<Faq>) -> Void){
+    func faq(Type: Int?,completion: @escaping (NetworkResult<Faq>) -> Void){
         
         let params = [
-            "user_type": 1,
+            "user_type": Type,
             "search" : ""
         ] as [String:Any]
         NetworkManager.instance.request(endPoint: .SellerFaq,parameters: params, showIndicator: true, completion: { (result:NetworkResult<Faq>) in
@@ -166,12 +170,40 @@ class AuthenticationViewModel{
             break
         }
     })
-    
-    
-    
-    
 }
+    
+    func Call(completion: @escaping (NetworkResult<callModel>) -> Void ) {
+        
+        NetworkManager.instance.request(endPoint: .Call,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<callModel>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
 
+    func ContactUs(Query: String?, completion: @escaping (NetworkResult<callModel>) -> Void ){
+        
+        let params = [
+            "query": Query,
+            "call_opted" : 0]
+             as [String:Any]
+        
+        
+        NetworkManager.instance.request(endPoint: .ContactUs,parameters: params, showIndicator: true, completion: { (result:NetworkResult<callModel>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
 }
 
 class Request{
@@ -195,9 +227,12 @@ class Request{
     var scrapId : Int?
     var applicationId : Int?
     var scrapForm : Int?
+    var scrapFormID : Int?
     var unitid : Int?
     var price : String?
     var quantity: String?
-    
+    var selectedScrapId = [Int]()
+    var FromDate : String?
+    var toDate: String?
     
 }

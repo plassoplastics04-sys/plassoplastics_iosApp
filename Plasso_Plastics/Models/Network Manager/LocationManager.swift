@@ -1,7 +1,4 @@
 //
-//  LocationManager.swift
-//  James
-//
 //  Created by Work on 02/11/20.
 //  Copyright © 2020 admin. All rights reserved.
 //
@@ -99,9 +96,7 @@ class LocationManager: NSObject,CLLocationManagerDelegate {
             //getUserCurrentCity()
         }
     }
-    
     func stopUpdatingLocation () {
-        
         locationManager?.stopUpdatingLocation()
         locationManager?.delegate = nil
     }
@@ -131,30 +126,7 @@ class LocationManager: NSObject,CLLocationManagerDelegate {
         }
     }
     
-    
-//    func getUserCurrentCity() {
-//
-//
-//            let geocoder = CLGeocoder()
-//            geocoder.reverseGeocodeLocation(currentLoc ?? CLLocation()) { (placemarks, erro) in
-//                var placeMark : CLPlacemark?
-//                placeMark = placemarks?[0]
-//                print(placeMark?.addressDictionary?["subThoroughfare"] as? String ?? "")
-//                let subLocality = (placemarks?.last?.subLocality ?? "")
-//                let locality = (placemarks?.first?.locality ?? "")
-//                let State = (placemarks?.first?.administrativeArea ?? "")
-//                let postal = (placemarks?.first?.postalCode ?? "")
-//                self.currentCity =  subLocality + " " + locality + " " + State
-//
-//                self.state = State
-//                self.pincode = postal
-//            }
-//
-//            return
-//        }
-//    }
-    
-    func getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D)
+func getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D)
         {
             let geocoder = GMSGeocoder()
             geocoder.reverseGeocodeCoordinate(coordinate) { [self] response , error in

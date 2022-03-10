@@ -77,7 +77,7 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
         cell.lblweight.text = statusarray[indexPath.row].quantity ?? ""
         cell.lblAmount.text = statusarray[indexPath.row].price
          cell.lblType.text = statusarray[indexPath.row].scrap_type?.scrap_type_name
-        cell.lblDate.text = statusarray[indexPath.row].created_at
+        cell.lblDate.text = statusarray[indexPath.row].requested_on
         if (statusarray[indexPath.row].order_image?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].order_image?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{

@@ -99,7 +99,7 @@ class CourseDetailVC: UIViewController {
 
 extension CourseDetailVC{
     func hitApi(){
-        AuthenticationViewModel.shared.faq(){
+        AuthenticationViewModel.shared.faq(Type: 1){
             [unowned self] data in
             switch data{
             case .success(let data , let code):

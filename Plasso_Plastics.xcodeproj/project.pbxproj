@@ -75,6 +75,7 @@
 		846CDD7E2790088200C7D581 /* senderCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 846CDD7C2790088200C7D581 /* senderCell.xib */; };
 		846CDD81279008A400C7D581 /* ReceiverCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846CDD7F279008A300C7D581 /* ReceiverCell.swift */; };
 		846CDD82279008A400C7D581 /* ReceiverCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 846CDD80279008A300C7D581 /* ReceiverCell.xib */; };
+		8471847227D9DE7C0081D3FA /* ItemDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471847127D9DE7B0081D3FA /* ItemDetailViewModel.swift */; };
 		848B606527A2C6740087678D /* OrderDetailCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848B606327A2C6740087678D /* OrderDetailCell.swift */; };
 		848B606627A2C6740087678D /* OrderDetailCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 848B606427A2C6740087678D /* OrderDetailCell.xib */; };
 		8498311C2796DEC10039162B /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8498311B2796DEC10039162B /* ImagePicker.swift */; };
@@ -293,6 +294,7 @@
 		846CDD7C2790088200C7D581 /* senderCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = senderCell.xib; sourceTree = "<group>"; };
 		846CDD7F279008A300C7D581 /* ReceiverCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiverCell.swift; sourceTree = "<group>"; };
 		846CDD80279008A300C7D581 /* ReceiverCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReceiverCell.xib; sourceTree = "<group>"; };
+		8471847127D9DE7B0081D3FA /* ItemDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemDetailViewModel.swift; sourceTree = "<group>"; };
 		848B606327A2C6740087678D /* OrderDetailCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderDetailCell.swift; sourceTree = "<group>"; };
 		848B606427A2C6740087678D /* OrderDetailCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OrderDetailCell.xib; sourceTree = "<group>"; };
 		8498311B2796DEC10039162B /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
@@ -558,6 +560,7 @@
 			isa = PBXGroup;
 			children = (
 				84B73EB4278DACF900DBEF3D /* AuthenticationViewModel.swift */,
+				8471847127D9DE7B0081D3FA /* ItemDetailViewModel.swift */,
 				842B599B27A7EED800AC05B3 /* ProfileViewModel.swift */,
 				842EB36927B130A80084BCEA /* HomeViewModel.swift */,
 				84996EF327BD352900912DAD /* Request View Model.swift */,
@@ -1397,6 +1400,7 @@
 				842EB36A27B130A80084BCEA /* HomeViewModel.swift in Sources */,
 				84B73E9D278D88AE00DBEF3D /* Api.swift in Sources */,
 				84B73EB0278D955C00DBEF3D /* Extension Url.swift in Sources */,
+				8471847227D9DE7C0081D3FA /* ItemDetailViewModel.swift in Sources */,
 				846C3279279579B100922046 /* QuantityCell.swift in Sources */,
 				846C3268279549AF00922046 /* ScrapImagesCell.swift in Sources */,
 			);

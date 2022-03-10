@@ -15,7 +15,7 @@ import BSImagePicker
 
 class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     
-//MARK: - Property's
+    //MARK: - Property's
     var washStatusArray = ["Washed","Unwashed"]
     var supplyArray = ["Ongoing","Onetime"]
     var ScrapTypeArray = [String]()
@@ -36,7 +36,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     var supplyType = Int()
     var clear = 0
     
-//MARK: - Outlet's
+    //MARK: - Outlet's
     @IBOutlet weak var heightTf: NSLayoutConstraint!
     @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
     @IBOutlet weak var ViewDashed: UIView!
@@ -69,7 +69,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         dropDown()
-      
+        
         // Do any additional setup after loading the view.
     }
     override func viewWillAppear(_ animated: Bool) {
@@ -108,7 +108,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
         }
     }
     
-//MARK: - Action's
+    //MARK: - Action's
     @IBAction func btnTypeOfScrap(_ sender: Any) {
         dropScrapType.dataSource = ScrapTypeArray
         dropScrapType.show()
@@ -156,7 +156,7 @@ extension RequestViewController {
         
     }
     
-//MARK: - Function DropDown
+    //MARK: - Function DropDown
     func dropDown(){
         //MARK: - DropDown Scrap Type
         dropScrapType.anchorView = tfTypeOfScrap
@@ -347,22 +347,22 @@ extension RequestViewController{
     
     
     
-//    func RequestApi(){
-//        RequestViewModel.shared.postrequest(scrapColor: txtColorOfScrap.text, Quantity: tfQuantity.text, washtype: washStatus, supplyType: tfSupply.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
-//        {
-//            [unowned self]
-//            data in
-//            switch(data){
-//            case .success(let data, _):
-//                let story = UIStoryboard(name: "Main", bundle:nil)
-//                let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
-//                navigationController?.setViewControllers([vc], animated: false)
-//                break
-//            case .failure(_):
-//                break
-//            }
-//        }
-//    }
+    //    func RequestApi(){
+    //        RequestViewModel.shared.postrequest(scrapColor: txtColorOfScrap.text, Quantity: tfQuantity.text, washtype: washStatus, supplyType: tfSupply.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
+    //        {
+    //            [unowned self]
+    //            data in
+    //            switch(data){
+    //            case .success(let data, _):
+    //                let story = UIStoryboard(name: "Main", bundle:nil)
+    //                let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+    //                navigationController?.setViewControllers([vc], animated: false)
+    //                break
+    //            case .failure(_):
+    //                break
+    //            }
+    //        }
+    //    }
 }
 
 //MARK: - Add Image

@@ -9,10 +9,14 @@ import UIKit
 
 class CallVC: UIViewController {
 
+    var number = Int()
+    var orderId = Int()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         swipe()
-        // Do any additional setup after loading the view.
+        hitApi()
+            
     }
     
     func swipe()
@@ -27,5 +31,37 @@ class CallVC: UIViewController {
         dismiss(animated: true)
     }
 
+    @IBAction func btnCall(_ sender: Any) {
+        
+    }
+    
+    
+    @IBAction func btnMsg(_ sender: Any) {
+        let app = UIApplication.shared
+        let number = URL(string: "tel://\(number)")
+        if app.canOpenURL(number!){
+            app.open(number! )
+    }
+    
+    
 
+}
+}
+
+
+extension CallVC{
+    
+    func hitApi(){
+        AuthenticationViewModel.shared.Call(){ [unowned self]
+            data  in
+            print(data)
+            switch data{
+            case .success(let order , let code):
+                number = order?.mobile_no ?? 0
+                break
+            case .failure(_):
+                break
+            }
+    }
+}
 }
