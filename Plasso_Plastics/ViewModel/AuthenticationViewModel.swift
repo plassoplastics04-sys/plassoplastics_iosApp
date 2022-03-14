@@ -149,7 +149,6 @@ class AuthenticationViewModel{
         case .success(let data, let code):
 
             completion(.success(data, code))
-            
         case .failure(_):
             break
         }
@@ -204,6 +203,28 @@ class AuthenticationViewModel{
             }
         })
     }
+    func DeviceToken(completion: @escaping (NetworkResult<callModel>) -> Void ){
+        
+        let token:String = UserDefaults.standard.string(forKey: "fcmToken") ?? ""
+        
+        let params = [
+            "device_token": token]as [String:Any]
+        
+        
+        NetworkManager.instance.request(endPoint: .DeviceToken,parameters: params, showIndicator: true, completion: { (result:NetworkResult<callModel>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
+    
+    
+    
 }
 
 class Request{
@@ -225,7 +246,7 @@ class Request{
     var longitude: Double?
     var latitude: Double?
     var scrapId : Int?
-    var applicationId : Int?
+    var applicationId : String??
     var scrapForm : Int?
     var scrapFormID : Int?
     var unitid : Int?

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>462664913423-uv6o2s7a3c4gm6u619t90d7j4k4d9a8g.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.462664913423-uv6o2s7a3c4gm6u619t90d7j4k4d9a8g</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>462664913423-325e5vogh195uu3bgnkd9tf4jerbs5nt.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDtMVctjy6JbPPDqiwfvXHkU8-JFYm2pA4</string>
+	<key>GCM_SENDER_ID</key>
+	<string>462664913423</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.Plasso-PlasticsDemo</string>
+	<key>PROJECT_ID</key>
+	<string>plasso-plastic</string>
+	<key>STORAGE_BUCKET</key>
+	<string>plasso-plastic.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:462664913423:ios:4f512ef77df44e4275c97a</string>
+</dict>
+</plist>

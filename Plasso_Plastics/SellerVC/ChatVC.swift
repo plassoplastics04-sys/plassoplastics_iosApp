@@ -62,17 +62,20 @@ extension ChatVC : UITableViewDataSource{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "ChatTableCell", for: indexPath) as? ChatTableCell else {
             fatalError("wrong")
         }
+
+    
         cell.selectionStyle = .none
         cell.lblMsg.text = details[indexPath.row].message
-        cell.lblOrderId.text = "Order Id :" + "  " + String(details[indexPath.row].seller_product_id ?? 0)
+        cell.lblOrderId.text = "Order Id :" + "  " + String(details[indexPath.row].request_id ?? 0)
         cell.lblName.text = details[indexPath.row].scrap_type
         cell.lblDay.text = details[indexPath.row].message_date
-        cell.imgView.kf.setImage(with: URL(string: "\(details[indexPath.row].product_image?.image ?? "")"), placeholder: nil, options: nil)
+        cell.imgView.kf.setImage(with: URL(string: "\(details[indexPath.row].request_image?.image ?? "")"), placeholder: nil, options: nil)
         return cell
     }
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "IndividualChatVC") as! IndividualChatVC
-        vc.index = details[indexPath.row].seller_product_id
+        vc.index = details[indexPath.row].request_id
+        vc.name = details[indexPath.row].scrap_type
           self.navigationController?.pushViewController(vc, animated: true)
     }
 }

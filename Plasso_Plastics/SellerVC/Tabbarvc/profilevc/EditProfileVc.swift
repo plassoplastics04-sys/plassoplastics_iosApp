@@ -25,7 +25,7 @@ class EditProfileVc: UIViewController {
     
     private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
     
-    var image = UIImage()
+    var Getimage : UIImage?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -67,13 +67,14 @@ extension EditProfileVc{
 extension EditProfileVc: ImagePickerDelegate{
     func didSelect(image: UIImage?) {
         self.imgView.image = image
+        Getimage = image
         
     }
 
 }
 extension EditProfileVc{
     func editApi(){
-        ProfileViewModel.shared.editProfileS(name: txtFldname.text, email: txtFldEmail.text, gstno: txtFldGST.text, panno: txtFldCompanyPAn.text, companyName: txtFldCompanyName.text, profile: image){
+        ProfileViewModel.shared.editProfileS(name: txtFldname.text, email: txtFldEmail.text, number: txtFldPhone.text, gstno: txtFldGST.text, panno: txtFldCompanyPAn.text, companyName: txtFldCompanyName.text, profile: Getimage){
             [unowned self] data in
             switch data{
             case .success(let order , let code):

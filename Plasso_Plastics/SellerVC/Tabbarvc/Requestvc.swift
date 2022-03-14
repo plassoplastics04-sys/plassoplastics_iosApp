@@ -192,7 +192,7 @@ extension Requestvc {
         dropDownApplication.selectionAction = { [unowned self] (index: Int, item: String) in
             tfApplication.text = applicationArray[index]
             applicationId = Application[index]
-            Request.shared.applicationId = applicationId
+            Request.shared.applicationId = tfApplication.text
         }
         //MARK: - DropDown Scrap Form
         dropScrapForm.anchorView = tfScrapForm

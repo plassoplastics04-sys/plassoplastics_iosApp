@@ -9,9 +9,10 @@ import Foundation
 
 struct Chatlist: Codable{
     let id : Int?
-    let seller_product_id : Int?
+    let seller_id : Int?
+    let request_id: Int?
     let scrap_type: String?
-    let product_image: ProductImage?
+    let request_image: ProductImage?
     let message_date : String?
     let message : String?
 }
@@ -23,6 +24,7 @@ struct ChatDetails : Codable
 {
         let id: Int?
         let seller_product_id: Int?
+         let request_id: Int?
         let message: String?
         let created_at: String?
         let sender_id: Int?
@@ -62,9 +64,8 @@ class ChatViewModel{
     func SellerChatDetail(ProductId: Int?, completion: @escaping (NetworkResult<[ChatDetails]>) -> Void){
         
         let params = [
-            "seller_product_id": ProductId
+            "request_id": ProductId
         ] as [String:Any]
-        
         NetworkManager.instance.request(endPoint: .ChatDetailSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[ChatDetails]>) in
             switch result {
             case .success(let data, let code):
@@ -79,7 +80,7 @@ class ChatViewModel{
     func SellerMessage(ProductId: Int?,Message: String?, completion: @escaping (NetworkResult<SendMessage>) -> Void){
         
         let params = [
-            "seller_product_id": ProductId,
+            "request_id": ProductId,
             "message" : Message
         ] as [String:Any]
         

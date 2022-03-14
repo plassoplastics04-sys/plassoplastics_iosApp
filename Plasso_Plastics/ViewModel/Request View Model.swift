@@ -96,7 +96,7 @@ class RequestViewModel{
         let params = ["scrap_type_id" : String(Request.shared.scrapId ?? 0) as Any,
                       "scrap_form_id" :  String(Request.shared.scrapForm ?? 0),
                       "scrap_color" : scrapColor,
-                      "application" :  String(Request.shared.applicationId ?? 0),
+                      "application" :  Request.shared.applicationId,
                       "quantity" : Quantity,
                       "quantity_unit_id" :  String(Request.shared.unitid ?? 0),
                       "wash_type" : String(washtype ?? 0),

@@ -19,6 +19,7 @@ class Statusvc: UIViewController {
     var requestType = 1
     var pageCount = 1
     var statusarray = [status]()
+    var reversedNames = [status]()
     var testData : statusBuyer?
     var isLoadingList : Bool = false
     
@@ -48,6 +49,7 @@ class Statusvc: UIViewController {
             requestType = 1
             pageCount = 1
             statusarray.removeAll()
+            reversedNames.removeAll()
             hitApi()
             
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
@@ -58,6 +60,7 @@ class Statusvc: UIViewController {
             requestType = 2
             pageCount = 1
             statusarray.removeAll()
+            reversedNames.removeAll()
             hitApi()
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 0.9647058824, green: 0.9647058824, blue: 0.9843137255, alpha: 1)
         }
@@ -114,6 +117,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
 //        cell.layer.transform = CATransform3DIdentity
 //        cell.alpha = 1.0
 //    }
+//}
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "OrderDetailVc") as? OrderDetailVc)!
@@ -147,10 +151,12 @@ extension Statusvc{
             switch data{
             case .success(let data , let code):
                 testData = data
+                
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
-                        self.statusarray.append((data?.data?[i])!)
+                        self.reversedNames.append((data?.data?[i])!)
                     }
+                    statusarray = Array(reversedNames.reversed())
                 }
                 isLoadingList = false
                 tbl_status.reloadData()

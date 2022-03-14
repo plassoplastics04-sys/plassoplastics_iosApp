@@ -11,6 +11,7 @@ class CallVC: UIViewController {
 
     var number = Int()
     var orderId = Int()
+    var callBAck:(()->())?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -32,19 +33,21 @@ class CallVC: UIViewController {
     }
 
     @IBAction func btnCall(_ sender: Any) {
-        
-    }
-    
-    
-    @IBAction func btnMsg(_ sender: Any) {
         let app = UIApplication.shared
         let number = URL(string: "tel://\(number)")
         if app.canOpenURL(number!){
             app.open(number! )
     }
     
+    }
     
-
+    
+    @IBAction func btnMsg(_ sender: Any) {
+        self.callBAck?()
+        dismiss(animated: false)
+//        let vc = self.storyboard?.instantiateViewController(withIdentifier: "IndividualChatVC") as! IndividualChatVC
+//         vc.index = orderId
+//        self.navigationController?.pushViewController(vc, animated: true)
 }
 }
 

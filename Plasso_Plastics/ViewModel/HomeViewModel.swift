@@ -72,6 +72,7 @@ struct Banner: Codable{
 
 struct ViewAll: Codable {
     let data: [BuyerRequestData]?
+    let total: Int?
     
 }
 

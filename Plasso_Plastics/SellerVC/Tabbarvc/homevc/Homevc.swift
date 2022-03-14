@@ -27,6 +27,7 @@ class Homevc: UIViewController {
         super.viewDidLoad()
       //  viewDashed.addDashedBorder(remove: false)
         setui()
+        DeviceToken()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -79,7 +80,7 @@ class Homevc: UIViewController {
 extension Homevc: UITableViewDelegate,UITableViewDataSource
 {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 3
+        return 1
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -143,10 +144,10 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
     }
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 1{
-            return viewTop
+            return nil
         }
         else if section == 2{
-            return viewDown
+            return nil
         }
         else{
             return nil
@@ -160,7 +161,13 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         }
         else if section == 2
         {
+            if ratingArray.count == 0{
+                return 0.1
+            }
+            else
+            {
             return 20
+        }
         }
         else{
             return 0.1
@@ -208,12 +215,24 @@ extension Homevc{
                         self.requestArray.append((data?.buyerRequestData?[i])!)
                     }
                 }
-                if let count = data?.rating?.count ,count > 0{
-                    for i in 0...count - 1{
-                        self.ratingArray.append((data?.rating?[i])!)
-                    }
-                }
+//                if let count = data?.rating?.count ,count > 0{
+//                    for i in 0...count - 1{
+//                        self.ratingArray.append((data?.rating?[i])!)
+//                    }
+//                }
                 tbl_home.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+        }
+    }
+    
+    func DeviceToken(){
+        AuthenticationViewModel.shared.DeviceToken(){
+            [unowned self] data in
+            switch data{
+            case .success(let data , let code):
                 break
             case .failure(_):
                 break

@@ -10,7 +10,7 @@ import IBAnimatable
 import DropDown
 
 
-class FilterVc: UIViewController {
+class FilterVc: UIViewController, UITextFieldDelegate {
 
     //MARK: = Outlet's
     @IBOutlet weak var tfScrapType: AnimatableTextField!
@@ -36,6 +36,7 @@ class FilterVc: UIViewController {
         dropDown()
         createDatePicker()
         toDatePicker()
+        tfTodate.delegate = self
         
     }
     func swipe()
@@ -67,7 +68,11 @@ class FilterVc: UIViewController {
     
     @IBAction func btnSaveChnges(_ sender: Any) {
     }
-    
+    func textFieldDidEndEditing(_ textField: UITextField) {
+//        if tfFromDate.text > tfTodate.text {
+//         createAlert(title: "Plaaso", message: "enter Valid Date")
+//        }
+    }
     
 }
 extension FilterVc{
@@ -111,7 +116,7 @@ func createDatePicker()
                    datePicker.preferredDatePickerStyle = .wheels
                }
         datePicker.maximumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
-        datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: -100, to: Date())
+        datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: -30, to: Date())
         
     }
     func toDatePicker()
@@ -136,7 +141,7 @@ func createDatePicker()
                        datePicker.preferredDatePickerStyle = .wheels
                    }
             datePicker.maximumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
-            datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: -100, to: Date())
+            datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: -30, to: Date())
             
         }
     @objc func donePickers() {

@@ -40,6 +40,7 @@ enum Api {
     case BuyerItemDetail
     case Call
     case ContactUs
+    case DeviceToken
     
     var value:String{
         switch self {
@@ -73,7 +74,8 @@ enum Api {
         case .BuyerHistory: return "api/user/order-history"
         case .BuyerItemDetail: return "api/user/product-details"
         case .Call: return "api/help-support"
-        case .ContactUs: return "api/seller/contact-us" 
+        case .ContactUs: return "api/seller/contact-us"
+        case .DeviceToken: return "api/seller/device-token"
         }
     }
 }

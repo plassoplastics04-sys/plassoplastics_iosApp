@@ -12,6 +12,7 @@ class OrderDetailVc: UIViewController {
     
     @IBOutlet weak var tvlOrder:UITableView!
     @IBOutlet weak var CallBtn: UIButton!
+    @IBOutlet weak var lblRequestId: UILabel!
     
     
     var Id = Int()
@@ -26,12 +27,19 @@ class OrderDetailVc: UIViewController {
         super.viewDidLoad()
         initSetup()
         hitApi()
-        
+        lblRequestId.text = "Request Id :" + "  " + String(Id ?? 0)
     }
     
     @IBAction func btnMsgCall(_ sender: Any) {
-        let vc = self.storyboard?.instantiateViewController(withIdentifier: "CallVC") as! CallVC
         
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "CallVC") as! CallVC
+        vc.orderId = Id
+        vc.callBAck = {
+            let vc = self.storyboard?.instantiateViewController(withIdentifier: "IndividualChatVC") as! IndividualChatVC
+            vc.index = self.Id
+            vc.name = self.StatusData?.details?.scrap_type?.scrap_type_name
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }
@@ -68,10 +76,10 @@ extension OrderDetailVc : UITableViewDataSource{
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         if indexPath.row == 0{
-            
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
                 fatalError("wrong")
             }
+         
             cell.lblType.text = StatusData?.details?.scrap_type?.scrap_type_name
             cell.lblColor.text = StatusData?.details?.scrap_color
             cell.lblApplication.text = StatusData?.details?.application
@@ -105,18 +113,49 @@ extension OrderDetailVc : UITableViewDataSource{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
                 fatalError("wrong")
             }
+            cell.lblid.text = "Request Id :" + "  " + String(Id ?? 0)
             cell.selectionStyle = .none
-            if StatusData?.requestStatus?.placed != nil{
-                
+            if StatusData?.requestStatus?.placed != "" && StatusData?.requestStatus?.placed != nil {
+                cell.imgLine1.image = UIImage(named: "5Gline")
+                cell.lblDate1.text = StatusData?.requestStatus?.placed
+            }
+           
+            if StatusData?.requestStatus?.progress != "" && StatusData?.requestStatus?.progress != nil {
+                cell.imgTick2.image = UIImage(named: "checkmark-circle")
+                cell.imgLine2.image = UIImage(named: "6GLine")
+                cell.lblDate2.text = StatusData?.requestStatus?.progress
+            }
+            if StatusData?.requestStatus?.in_process != "" && StatusData?.requestStatus?.in_process != nil{
+
+                cell.imgTick3.image = UIImage(named: "checkmark-circle")
+                cell.lblDate3.text = StatusData?.requestStatus?.in_process
+            }
+            if StatusData?.requestStatus?.under_plasso != "" && StatusData?.requestStatus?.under_plasso != nil{
+                cell.imgLine3.image = UIImage(named: "9GLine")
+                cell.lblDate4.text = StatusData?.requestStatus?.under_plasso
+            }
+            if StatusData?.requestStatus?.delivery_in_process != "" && StatusData?.requestStatus?.delivery_in_process != nil{
+                cell.imgTick4.image = UIImage(named: "checkmark-circle")
+                cell.lblDate5.text = StatusData?.requestStatus?.delivery_in_process
+            }
+            if StatusData?.requestStatus?.delivery_initiated != "" && StatusData?.requestStatus?.delivery_initiated != nil{
+                cell.imgLine4.image = UIImage(named: "9GLine")
+                cell.lblDate6.text = StatusData?.requestStatus?.delivery_initiated
+            }
+            if StatusData?.requestStatus?.delivery_completed != "" && StatusData?.requestStatus?.delivery_completed != nil{
+                cell.imgLine5.image = UIImage(named: "6GLine")
+                cell.lblDate7.text = StatusData?.requestStatus?.delivery_completed
+            }
+            if StatusData?.requestStatus?.completed != "" && StatusData?.requestStatus?.completed != nil{
+                cell.imgTick5.image = UIImage(named: "checkmark-circle")
+                cell.lblDate8.text = StatusData?.requestStatus?.completed
             }
             
-            
-            
+
             return cell
         }
         
     }
-    
     
     
 }
@@ -127,10 +166,18 @@ extension OrderDetailVc{
     func hitApi(){
         ItemDetailViewModel.shared.RequestDetail(type: type, id: Id){
             [unowned self] data in
-            
             switch data{
             case .success(let data , let code):
                 StatusData = data
+                if StatusData?.id == nil{
+                       let alertView = UIAlertController(title: "plasso", message: "Your product is under process", preferredStyle: .alert)
+                       let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                           self.popup()
+                     
+                       })
+                       alertView.addAction(action)
+                       self.present(alertView, animated: true, completion: nil)
+                }else{
                 washType = StatusData?.details?.wash_type
                 if washType == 1{
                     WashType = "Washed"
@@ -138,6 +185,7 @@ extension OrderDetailVc{
                     WashType = "Unwashed"
                 }
                 tvlOrder.reloadData()
+                }
                 break
             case .failure(_):
                 break

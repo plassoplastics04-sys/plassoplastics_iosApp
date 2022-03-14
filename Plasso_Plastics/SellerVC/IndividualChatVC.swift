@@ -12,6 +12,7 @@ class IndividualChatVC: UIViewController {
     
     var details = [ChatDetails]()
     var message : [String] = []
+    var name : String?
     var index : Int?
     var timer = Timer()
     @IBOutlet weak var lblid: UILabel!
@@ -23,23 +24,24 @@ class IndividualChatVC: UIViewController {
         super.viewDidLoad()
         initSetup()
         hitApi()
+        lblname.text = name
         // Do any additional setup after loading the view.
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
         timer = Timer.scheduledTimer(timeInterval: 5.0, target: self, selector: #selector(FireTimer), userInfo: nil, repeats: true)
     }
-    
+    override func viewWillDisappear(_ animated: Bool) {
+           timer.invalidate()
+        }
     @IBAction func btnsend(_ sender: Any) {
         SendMessage()
-    }
+     }
     
     @IBAction func btnBack(_ sender: Any) {
         popup()
         hitApi()
     }
-    
-    
     func scrollToBottom()
         {
             DispatchQueue.main.async
@@ -88,6 +90,7 @@ extension IndividualChatVC : UITableViewDataSource{
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
+        lblid.text = "Order Id :" + "  " + String(details[indexPath.row].request_id ?? 0)
         if details[indexPath.row].isSender == 1{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "ReceiverCell", for: indexPath) as? ReceiverCell else {
             fatalError("UserCell cell could not initialize")
@@ -101,8 +104,8 @@ extension IndividualChatVC : UITableViewDataSource{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "senderCell", for: indexPath) as? senderCell else {
                 fatalError("UserCell cell could not initialize")
             }
-        cell.lblMessage.text = details[indexPath.row].message
-        cell.lblTime.text = details[indexPath.row].time
+           cell.lblMessage.text = details[indexPath.row].message
+           cell.lblTime.text = details[indexPath.row].time
             return cell
             }
 }
@@ -117,7 +120,6 @@ extension IndividualChatVC{
         ChatViewModel.shared.SellerChatDetail(ProductId: index){
             [unowned self] data in
             switch data{
-               
             case .success(let data , let code):
                 details.removeAll()
                 if let count = data?.count , count > 0{
@@ -125,6 +127,8 @@ extension IndividualChatVC{
                         self.details.append((data?[i])!)
                     }
                 }
+                
+                
                 tblView.reloadData()
                 scrollToBottom()
                 break

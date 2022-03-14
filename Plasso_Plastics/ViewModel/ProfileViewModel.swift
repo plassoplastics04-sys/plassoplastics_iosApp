@@ -51,13 +51,14 @@ class ProfileViewModel{
         })
     }
     
-    func editProfileS(name: String?, email: String?, gstno:String?, panno: String?, companyName: String?,profile:UIImage?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
+    func editProfileS(name: String?, email: String?,number: String?, gstno:String?, panno: String?, companyName: String?,profile:UIImage?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
         
         var imagesArray = [UIImage]()
         let params = ["name" : name,
                       "email" : email,
                       "company_name" : companyName,
                       "pan_no" : panno,
+                      "mobile_no": number,
                       "gst_no" : gstno] as [String:Any]
         if let image = profile{
                    imagesArray.append(image)

@@ -97,17 +97,20 @@ class OtpVC: UIViewController {
     
     @IBAction func verify_tap(_sender:UIButton)
     {
-        if validation(){
-            verifyOtp()
-        }
+//        if validation(){
+//            verifyOtp()
+//        }
+       // var otp = (firstTxt.text) + (secondTxt.text) + (thirdtxt.text) + (fourthtxt.text)
         
-        //Chnge()
-    }
+        
+       
+             Chnge()
+        
     
     
     
 }
-
+}
 
 extension OtpVC : UITextFieldDelegate
 {
