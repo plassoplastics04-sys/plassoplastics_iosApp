@@ -100,11 +100,15 @@ class OtpVC: UIViewController {
 //        if validation(){
 //            verifyOtp()
 //        }
-       // var otp = (firstTxt.text) + (secondTxt.text) + (thirdtxt.text) + (fourthtxt.text)
+        var otp = "\(firstTxt.text!)\(secondTxt.text!)\(thirdtxt.text!)\(fourthtxt.text!)"
         
-        
-       
+        if otp == "1234"{
              Chnge()
+        } else {
+            createAlert(title: "Plasso " , message: "Enter Otp")
+        }
+       
+         
         
     
     
@@ -255,7 +259,6 @@ extension OtpVC{
                             self.Chnge()
                             
                         }
-                        
                         print("match")
                         
                     }

@@ -25,14 +25,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Messaging.messaging().delegate = self
         Messaging.messaging().isAutoInitEnabled = true
         UNUserNotificationCenter.current().delegate = self
-        defer{
-            registerForPushNotification()
-        }
+        registerForRemoteNotifications(application: application)
+        
         return true
     }
     
     
-    // MARK: UISceneSession Lifecycle
+    // MARK: - UISceneSession Lifecycle
     
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         // Called when a new scene session is being created.
@@ -53,24 +52,23 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
     
-    private func registerForPushNotification() {
-        
-        // REGISTER FOR PUSH NOTIFICATIONS
-        let center  = UNUserNotificationCenter.current()
-        center.delegate = self
-        center.requestAuthorization(options: [.sound,.alert,.badge]) { (granted, error) in
-            // Enable or disable features based on authorization
-            print("Is Notification granted : \(granted)")
-            if granted {
-                DispatchQueue.main.async {
-                    UIApplication.shared.registerForRemoteNotifications()
-                    
-                }
-            }
-        }
-        
-        
-    }
+    func registerForRemoteNotifications(application:UIApplication){
+           if #available(iOS 10.0, *) {
+             // For iOS 10 display notification (sent via APNS)
+             UNUserNotificationCenter.current().delegate = self
+
+             let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
+             UNUserNotificationCenter.current().requestAuthorization(
+               options: authOptions,
+               completionHandler: {_,_ in })
+           } else {
+             let settings: UIUserNotificationSettings =
+             UIUserNotificationSettings(types: [.alert, .badge, .sound], categories: nil)
+             application.registerUserNotificationSettings(settings)
+           }
+           application.registerForRemoteNotifications()
+       }
+    
     
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
@@ -121,7 +119,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         
         // content.body = info[AnyHashable("message")].html2String
     
-        completionHandler([UNNotificationPresentationOptions.alert,UNNotificationPresentationOptions.sound,UNNotificationPresentationOptions.badge])
+        completionHandler([.sound,.badge,.alert])
     }
     
     

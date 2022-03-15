@@ -144,10 +144,22 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
     }
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 1{
+            
+            if requestArray.count == 0{
             return nil
         }
+            else {
+            return viewTop
+        }
+            
+        }
         else if section == 2{
+            if ratingArray.count == 0{
             return nil
+        }
+            else {
+            return viewDown
+        }
         }
         else{
             return nil
@@ -161,13 +173,7 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         }
         else if section == 2
         {
-            if ratingArray.count == 0{
-                return 0.1
-            }
-            else
-            {
             return 20
-        }
         }
         else{
             return 0.1

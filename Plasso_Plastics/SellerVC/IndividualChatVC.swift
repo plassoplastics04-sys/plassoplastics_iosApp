@@ -25,6 +25,7 @@ class IndividualChatVC: UIViewController {
         initSetup()
         hitApi()
         lblname.text = name
+        lblid.text = "Order Id :" + "  " + String(index ?? 0)
         // Do any additional setup after loading the view.
     }
     override func viewWillAppear(_ animated: Bool) {
