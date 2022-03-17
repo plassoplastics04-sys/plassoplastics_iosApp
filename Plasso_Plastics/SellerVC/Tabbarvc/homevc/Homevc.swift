@@ -100,7 +100,6 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         if indexPath.section == 0
         {
             let cell = self.tbl_home.dequeueReusableCell(withIdentifier: "HomeTopcell") as! HomeTopcell
-            
             cell.delegate = self
             cell.selectionStyle = .none
             cell.arrayBnaner = self.bannerArray
@@ -253,7 +252,7 @@ extension Homevc : images{
         showImage.removeAll()
         if bannerArray[index ?? 0].file_type == 1{
          let counts = bannerArray.count
-                for i in 0...counts - 1{
+                for i in 0...counts - 1 {
                     let photo = SKPhoto.photoWithImageURL(bannerArray[index ?? 0].file ?? "")
                     photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
                     showImage.append(photo)

@@ -315,6 +315,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="StackExpectedPricce" destination="gbs-Hv-8eA" id="GJO-2g-EF0"/>
                 <outlet property="StackFinalPrice" destination="3Cq-td-kVg" id="hO6-9S-di5"/>
                 <outlet property="StackYourPrice" destination="gkr-xe-wZX" id="ZOk-EF-Vtg"/>
                 <outlet property="lblApplication" destination="Bro-Rc-ElZ" id="o7E-W2-Jfg"/>

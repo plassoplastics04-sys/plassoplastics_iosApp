@@ -22,6 +22,7 @@ class MapVC: UIViewController {
     var lat = Double()
     var long =  Double()
     var delegate : DataSet?
+    var push : Int?
     var darkMarkerIndex = 0
     let locationManager = CLLocationManager()
     
@@ -70,9 +71,15 @@ class MapVC: UIViewController {
         let block : String = fullAddress[1]
       
      let Final = street + "" + block + "" + city
-        
         delegate?.sendData(myData: Final)
+        
+        
+        if push == 1{
+            dismiss(animated: false)
+        }else{
         popup()
+        }
+       
     }
     
 }

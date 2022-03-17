@@ -7,15 +7,15 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "BAE74AF8-2F19-42A3-A9D3-AE8F4AE91D29"
-            shouldBeEnabled = "No"
+            uuid = "0CB8D9A6-C132-41BA-8BA9-63718A2649F2"
+            shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Plasso_Plastics/SellerVC/OrderDetailVc/OrderDetailVc.swift"
+            filePath = "Plasso_Plastics/SellerVC/IndividualChatVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "75"
-            endingLineNumber = "75"
+            startingLineNumber = "94"
+            endingLineNumber = "94"
             landmarkName = "tableView(_:cellForRowAt:)"
             landmarkType = "7">
          </BreakpointContent>
@@ -23,80 +23,32 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "7F0FFE66-7565-447F-BFB4-F713010C4CEC"
+            uuid = "3010D055-6FE5-43BB-8B87-4A1AC83FC39A"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Plasso_Plastics/Models/Network Manager/NetworkManager.swift"
+            filePath = "Plasso_Plastics/SellerVC/CourseDetailVC.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "277"
-            endingLineNumber = "277"
-            landmarkName = "multipart(endpoint:image:parameters:fileUrl:images:showIndicator:completion:)"
+            startingLineNumber = "38"
+            endingLineNumber = "38"
+            landmarkName = "actionBtnBack(_:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "245409BB-27A9-42FB-9660-824A35C60D80"
+            uuid = "8A3D7CA2-7B21-468F-A435-85EF3A5DDB25"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "Plasso_Plastics/Models/Network Manager/NetworkManager.swift"
+            filePath = "Plasso_Plastics/Utilies/Extensions.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "278"
-            endingLineNumber = "278"
-            landmarkName = "multipart(endpoint:image:parameters:fileUrl:images:showIndicator:completion:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "DADCA9D6-42CF-41AE-8776-BBBF897F3BC6"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Plasso_Plastics/Models/Network Manager/NetworkManager.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "279"
-            endingLineNumber = "279"
-            landmarkName = "multipart(endpoint:image:parameters:fileUrl:images:showIndicator:completion:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "4BA8A326-D176-4785-80F2-E6CAA28A950D"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Plasso_Plastics/Models/Network Manager/NetworkManager.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "285"
-            endingLineNumber = "285"
-            landmarkName = "multipart(endpoint:image:parameters:fileUrl:images:showIndicator:completion:)"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "13E37AAA-D578-48B0-BE9E-B36E70E47943"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "Plasso_Plastics/Models/Network Manager/NetworkManager.swift"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "290"
-            endingLineNumber = "290"
-            landmarkName = "multipart(endpoint:image:parameters:fileUrl:images:showIndicator:completion:)"
+            startingLineNumber = "1107"
+            endingLineNumber = "1107"
+            landmarkName = "isValidName(_:)"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

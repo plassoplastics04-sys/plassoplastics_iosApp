@@ -16,7 +16,10 @@ class StatusVC: UIViewController {
     var selectedSegment = Int()
     var title_text = String()
     var requestType = 1
+    var pageCount = 1
     var statusarray = [status]()
+    var testData : statusBuyer?
+    var isLoadingList : Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -76,10 +79,10 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
         cell.contentView.backgroundColor = .clear
         cell.lblweight.text = statusarray[indexPath.row].quantity ?? ""
         cell.lblAmount.text = statusarray[indexPath.row].price
-         cell.lblType.text = statusarray[indexPath.row].scrap_type?.scrap_type_name
+         cell.lblType.text = statusarray[indexPath.row].details?.scrap_type?.scrap_type_name
         cell.lblDate.text = statusarray[indexPath.row].requested_on
-        if (statusarray[indexPath.row].order_image?.count) != 0{
-        cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].order_image?[0].image ?? "")"), placeholder: nil, options: nil)
+        if (statusarray[indexPath.row].request_images?.count) != 0{
+        cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{
             cell.img.image = UIImage(named: "Mask Group 20")
         }
@@ -94,15 +97,25 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
         vc.hidesBottomBarWhenPushed = true
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
     }
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let offset = scrollView.contentOffset.y
+        let contenHeight = scrollView.contentSize.height
+        if offset > contenHeight - scrollView.frame.height && testData?.total ?? 0 > statusarray.count{
+            if !isLoadingList{
+            self.isLoadingList = true
+            pageCount = pageCount + 1
+            hitApi()
+        }
+    }
     
 }
-
+}
 
 extension StatusVC{
     func hitApi(){
-        HomeViewModel.shared.buyerStatus(type: requestType){
+        HomeViewModel.shared.buyerStatus(type: requestType, page: 1, fromDate: "", toDate: ""){
             [unowned self] data in
-            statusarray.removeAll()
+           
             switch data{
             case .success(let data , let code):
                 if let count = data?.data?.count , count > 0{

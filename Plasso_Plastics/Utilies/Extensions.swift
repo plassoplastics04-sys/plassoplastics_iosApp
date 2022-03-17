@@ -1047,23 +1047,20 @@ extension String {
         let predicate = NSPredicate(format:"SELF MATCHES %@", emailRegEx)
         return predicate.evaluate(with:self)
     }
-    
-    
-    func isValidGSTIN() -> Bool{
-        var uniScalars = [Int]();for (index, item) in (self.dropLast().unicodeScalars).enumerated(){ let alpha = Int((48...57 ~= item.value) ?(item.value - 48) : (item.value - 55));let beta = (((index + 1) % 2 == 0) ?2 : 1);  uniScalars.append((alpha * beta < 36) ? alpha * beta : 1 + ( alpha * beta - 36))};let gamma = (uniScalars.reduce(0, +) % 36);
-        return ((self.dropLast() + "\((Character(UnicodeScalar((0...9 ~= (36 - gamma)+48) ?(36 - gamma) : (36 - gamma)+55)!)))") == self ) ? true : false
-        
+    var isValidInput: Bool {
+        let RegEx = "[A-Za-z]"
+        let Test = NSPredicate(format:"SELF MATCHES %@", RegEx)
+        return Test.evaluate(with:self)
     }
 
     
-
-    
+  
     var isValidPhoneNo:Bool {
         let phoneCharacters = CharacterSet(charactersIn: "+0123456789").inverted
         let arrCharacters = self.components(separatedBy: phoneCharacters)
         return self == arrCharacters.joined(separator: "")
     }
-}
+    }
 
 
 
@@ -1104,6 +1101,30 @@ extension UIViewController {
     @objc func dismissKeyboard() {
         view.endEditing(true)
     }
+    
+    func isValidName(_ nameString: String) -> Bool {
+
+        var returnValue = true
+        let mobileRegEx =  "[A-Za-z]{3,18}"  // {3} -> at least 3 alphabet are compulsory.
+
+        do {
+            let regex = try NSRegularExpression(pattern: mobileRegEx)
+            let nsString = nameString as NSString
+            let results = regex.matches(in: nameString, range: NSRange(location: 0, length: nsString.length))
+
+            if results.count == 0
+            {
+                returnValue = false
+            }
+
+        } catch let error as NSError {
+            print("invalid regex: \(error.localizedDescription)")
+            returnValue = false
+        }
+
+        return  returnValue
+    }
+
 }
 
 

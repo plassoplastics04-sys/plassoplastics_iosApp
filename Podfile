@@ -21,7 +21,11 @@ target 'Plasso_Plastics' do
   pod 'NVActivityIndicatorView/Extended'
   pod 'DBAttachmentPickerController'
   pod 'SKPhotoBrowser'
+  pod 'Firebase/Analytics'
+  pod 'Firebase/Messaging'
+  pod 'Firebase/Crashlytics'
+  pod 'Firebase/Core'
   
-
-
- end
+  
+  
+end

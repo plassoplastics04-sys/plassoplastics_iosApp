@@ -9,6 +9,7 @@ import UIKit
 
 class itemdetailCell: UITableViewCell {
 
+    @IBOutlet weak var StackExpectedPricce: UIStackView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var viewBAck: UIView!
     @IBOutlet weak var StackYourPrice: UIStackView!

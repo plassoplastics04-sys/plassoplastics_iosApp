@@ -48,6 +48,7 @@ class FilterVc: UIViewController, UITextFieldDelegate {
         }
     @objc
     private func dismissVC() {
+        Request.shared.selectedScrapId.removeAll()
         dismiss(animated: true)
     }
     
@@ -67,6 +68,7 @@ class FilterVc: UIViewController, UITextFieldDelegate {
     }
     
     @IBAction func btnSaveChnges(_ sender: Any) {
+        dismiss(animated: true)
     }
     func textFieldDidEndEditing(_ textField: UITextField) {
 //        if tfFromDate.text > tfTodate.text {
@@ -154,7 +156,7 @@ func createDatePicker()
         let dateString = formatter.string(from: datePicker.date)
         print(dateString)
         tfFromDate.text = formatter.string(from: datePicker.date)
-        Request.shared.FromDate = dateString
+       // Request.shared.FromDate = dateString
         view.endEditing(true)
     }
     
@@ -168,7 +170,7 @@ func createDatePicker()
         let toDate = formatter.string(from: datePicker.date)
         print(toDate)
         tfTodate.text = formatter.string(from: datePicker.date)
-        Request.shared.toDate = toDate
+       // Request.shared.toDate = toDate
         view.endEditing(true)
     }
     

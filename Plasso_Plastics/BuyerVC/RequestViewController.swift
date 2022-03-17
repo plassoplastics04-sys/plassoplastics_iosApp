@@ -15,6 +15,7 @@ import BSImagePicker
 
 class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     
+    
     //MARK: - Property's
     var washStatusArray = ["Washed","Unwashed"]
     var supplyArray = ["Ongoing","Onetime"]
@@ -137,13 +138,20 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     
     @IBAction func btnLocation(_ sender: Any) {
         clear = 1
-        
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
+        vc.delegate = self
+        vc.push = 1
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
     }
     
     @IBAction func btnAddImages(_ sender: Any) {
         addImage()
     }
     @IBAction func btnPost(_ sender: Any) {
+        if validation(){
+        RequestApi()
+        }
     }
 }
 
@@ -347,22 +355,22 @@ extension RequestViewController{
     
     
     
-    //    func RequestApi(){
-    //        RequestViewModel.shared.postrequest(scrapColor: txtColorOfScrap.text, Quantity: tfQuantity.text, washtype: washStatus, supplyType: tfSupply.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
-    //        {
-    //            [unowned self]
-    //            data in
-    //            switch(data){
-    //            case .success(let data, _):
-    //                let story = UIStoryboard(name: "Main", bundle:nil)
-    //                let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
-    //                navigationController?.setViewControllers([vc], animated: false)
-    //                break
-    //            case .failure(_):
-    //                break
-    //            }
-    //        }
-    //    }
+        func RequestApi(){
+            RequestViewModel.shared.BuyerRequest(scrapColor: tfColorOfScrap.text, Quantity: tfEnterQuantity.text, washtype: washStatus, supplyType: tfSupplyType.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
+            {
+                [unowned self]
+                data in
+                switch(data){
+                case .success(let data, _):
+                    let story = UIStoryboard(name: "Main", bundle:nil)
+                    let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+                    navigationController?.setViewControllers([vc], animated: false)
+                    break
+                case .failure(_):
+                    break
+                }
+            }
+        }
 }
 
 //MARK: - Add Image
@@ -440,6 +448,82 @@ extension RequestViewController:ImagePickerDelegate{
         }
     }
 }
+extension RequestViewController: UITextFieldDelegate
+{
+    func validation() -> Bool{
+       
+        guard let scrapType = tfTypeOfScrap.text, !scrapType.isBlank else{
+            createAlert(title: "Plasso", message: "Select Scrap type")
+            
+            return false
+        }
+        guard let color = tfColorOfScrap.text, !color.isBlank else{
+            createAlert(title: "Plasso", message: "Enter color")
+            return false
+        }
+        guard let application = tfApplication.text, !application.isBlank else{
+            createAlert(title: "Plasso", message: "Select Application")
+            
+            return false
+        }
+        guard let scrapForm = tfScrapForm.text, !scrapForm.isBlank else{
+            createAlert(title: "Plasso", message: "Select Scrap form")
+            return false
+        }
+        guard let washS = tfWashStatus.text, !washS.isBlank else{
+            createAlert(title: "Plasso", message: "Select Wash Status")
+            return false
+        }
+        
+        guard let supply = tfSupplyType.text, !supply.isBlank else{
+            createAlert(title: "Plasso", message: "Select Supply")
+            return false
+        }
+        
+        guard let quantity = tfEnterQuantity.text, !quantity.isBlank else{
+            createAlert(title: "Plasso", message: "Enter quantity")
+            return false
+        }
+        guard let unit = tfSelectUnit.text, !unit.isBlank else{
+            createAlert(title: "Plasso", message: "Select Unit")
+            return false
+        }
+        
+        guard let additional = tvInfo.text, !additional.isBlank else{
+            createAlert(title: "Plasso", message: "Enter Information")
+            return false
+        }
+        
+        guard let price = tfPrice.text, !price.isBlank else{
+            createAlert(title: "Plasso", message: "Enter Price")
+            
+            return false
+        }
+        guard let location = tfLocation.text, !location.isBlank else{
+            createAlert(title: "Plasso", message: "Enter Location")
+            return false
+        }
+        if details.count == 0{
+            createAlert(title: "Plasso", message: "Add image")
+            return false
+        }
+        
+        if (tfWashStatus.text == "Washed"){
+            guard let selectW = TFSelectWash.text, !selectW.isBlank else{
+                createAlert(title: "Plasso", message: "Enter Moisture")
+                return false
+            }
+        }
+        else if(tfWashStatus.text == "Unwashed"){
+            guard let selectW = TFSelectWash.text, !selectW.isBlank else{
+                createAlert(title: "Plasso", message: "Enter Shortage")
+                return false
+            }
+        }
+            return true
+        }
+    }
+    
 
 
 
@@ -448,8 +532,13 @@ extension RequestViewController:ImagePickerDelegate{
 
 
 
-
-
+extension RequestViewController: DataSet{
+    func sendData(myData: String) {
+        tfLocation.text = myData
+    }
+    
+    
+}
 
 //MARK: - CollectionViewCell Class
 class ImageCollCell: UICollectionViewCell{

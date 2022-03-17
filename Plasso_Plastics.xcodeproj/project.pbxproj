@@ -76,6 +76,7 @@
 		846CDD81279008A400C7D581 /* ReceiverCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 846CDD7F279008A300C7D581 /* ReceiverCell.swift */; };
 		846CDD82279008A400C7D581 /* ReceiverCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 846CDD80279008A300C7D581 /* ReceiverCell.xib */; };
 		8471847227D9DE7C0081D3FA /* ItemDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8471847127D9DE7B0081D3FA /* ItemDetailViewModel.swift */; };
+		8471847427DB7A300081D3FA /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8471847327DB7A2F0081D3FA /* GoogleService-Info.plist */; };
 		848B606527A2C6740087678D /* OrderDetailCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848B606327A2C6740087678D /* OrderDetailCell.swift */; };
 		848B606627A2C6740087678D /* OrderDetailCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 848B606427A2C6740087678D /* OrderDetailCell.xib */; };
 		8498311C2796DEC10039162B /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8498311B2796DEC10039162B /* ImagePicker.swift */; };
@@ -295,6 +296,8 @@
 		846CDD7F279008A300C7D581 /* ReceiverCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiverCell.swift; sourceTree = "<group>"; };
 		846CDD80279008A300C7D581 /* ReceiverCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReceiverCell.xib; sourceTree = "<group>"; };
 		8471847127D9DE7B0081D3FA /* ItemDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemDetailViewModel.swift; sourceTree = "<group>"; };
+		8471847327DB7A2F0081D3FA /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Plasso_Plastics/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		8471847527DB7BD80081D3FA /* Plasso_Plastics.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Plasso_Plastics.entitlements; sourceTree = "<group>"; };
 		848B606327A2C6740087678D /* OrderDetailCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderDetailCell.swift; sourceTree = "<group>"; };
 		848B606427A2C6740087678D /* OrderDetailCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OrderDetailCell.xib; sourceTree = "<group>"; };
 		8498311B2796DEC10039162B /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
@@ -886,6 +889,7 @@
 		D4891FC326E79E61005B1CE6 = {
 			isa = PBXGroup;
 			children = (
+				8471847327DB7A2F0081D3FA /* GoogleService-Info.plist */,
 				D4891FCE26E79E61005B1CE6 /* Plasso_Plastics */,
 				D4891FCD26E79E61005B1CE6 /* Products */,
 				83182558958F4BF39D5BDDC4 /* Pods */,
@@ -904,6 +908,7 @@
 		D4891FCE26E79E61005B1CE6 /* Plasso_Plastics */ = {
 			isa = PBXGroup;
 			children = (
+				8471847527DB7BD80081D3FA /* Plasso_Plastics.entitlements */,
 				D4891FE626E79EC9005B1CE6 /* Models */,
 				D4891FE426E79E9B005B1CE6 /* SellerVC */,
 				84B73EB6278EB78700DBEF3D /* Resources */,
@@ -1145,6 +1150,7 @@
 				84B73EEE278EBB2600DBEF3D /* TiemposHeadline-Light.otf in Resources */,
 				84DC2A83278F14AB0023F450 /* ChatTableCell.xib in Resources */,
 				84CD1C4727A3D0F1001B5F0D /* Axiforma-Medium.woff2 in Resources */,
+				8471847427DB7A300081D3FA /* GoogleService-Info.plist in Resources */,
 				84CD1C6D27A3D0F1001B5F0D /* Axiforma-HeavyItalic.woff2 in Resources */,
 				84B73EEB278EBB1A00DBEF3D /* TiemposHeadline-BlackItalic.otf in Resources */,
 				840C284727982E2E008BB48E /* SendRatingCell.xib in Resources */,
@@ -1551,10 +1557,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = Plasso_Plastics/Plasso_Plastics.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = WTNK5W86KT;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1573,10 +1581,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = Plasso_Plastics/Plasso_Plastics.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = WTNK5W86KT;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

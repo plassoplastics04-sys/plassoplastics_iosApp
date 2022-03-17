@@ -42,6 +42,8 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     
     
     //MARK: - Outlet's
+    
+    @IBOutlet weak var scrlVie: UIScrollView!
     @IBOutlet weak var heightTf: NSLayoutConstraint!
     @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
     @IBOutlet weak var ViewDashed: UIView!
@@ -60,6 +62,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     @IBOutlet weak var TFSelectWash: AnimatableTextField!
     @IBOutlet weak var viewTopBack: UIView!
     @IBOutlet weak var txtColorOfScrap: AnimatableTextField!
+    
     
     
     
@@ -84,6 +87,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
         typeOfScrap()
         initSetup()
         if clear == 0 {
+            scrlVie.scrollToTop() 
             heightTf.constant = 0
             heightviewWashStatus.constant = 58
             TFSelectWash.isHidden = true
@@ -103,6 +107,9 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
             applicationArray.removeAll()
             formScrapArray.removeAll()
             unitArray.removeAll()
+            details.removeAll()
+            imgCollectionview.reloadData()
+            tvInfo.text = ""
             txtColorOfScrap.text = ""
             tfTypeOfScrap.text = ""
             tfApplication.text = ""
@@ -116,7 +123,6 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
             TFSelectWash.text = ""
             clear = 0
         }
-        
     }
     //MARK: - Action's
     @IBAction func AddImageBtn(_ sender: Any) {
@@ -202,8 +208,8 @@ extension Requestvc {
         tfScrapForm.text =  dropScrapForm.selectedItem
         dropScrapForm.selectionAction = { [unowned self] (index: Int, item: String) in
             tfScrapForm.text = formScrapArray[index]
-            ScrapformId = ScrapFormId[index]
-            Request.shared.scrapForm = ScrapformId
+        ScrapformId = ScrapFormId[index]
+        Request.shared.scrapForm = ScrapformId
         }
         //MARK: - DropDown Unit
         dropUnit.anchorView = tfUnit
@@ -565,3 +571,15 @@ extension Requestvc: UITextFieldDelegate
         }
         
     }
+
+extension UIScrollView {
+    func scrollToTop() {
+        let desiredOffset = CGPoint(x: 0, y: -contentInset.top)
+        setContentOffset(desiredOffset, animated: true)
+   }
+}
+
+
+extension Requestvc: UITabBarControllerDelegate{
+    
+}

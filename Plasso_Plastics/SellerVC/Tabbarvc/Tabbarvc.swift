@@ -4,12 +4,17 @@ import  SOTabBar
 
 class Tabbarvc: UITabBarController {
     
+    var viewControllerToSelect: UIViewController?
     let button = UIButton.init(type: .custom)
 
+    
+  
+
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view, typically from a nib.
-        
+        delegate = self
         button.setTitleColor(.black, for: .normal)
         button.setTitleColor(#colorLiteral(red: 0.9999960065, green: 1, blue: 1, alpha: 1), for: .highlighted)
         button.setImage(UIImage(named: "requestunselected"), for: .normal)
@@ -30,12 +35,43 @@ class Tabbarvc: UITabBarController {
         self.view.insertSubview(button, aboveSubview: self.tabBar)
     }
 
+    func showLeavingAlert() {
+        let leavingAlert = UIAlertController(title: "Plasso", message: "Do you want to Cancel the request?", preferredStyle: .alert)
+
+        let saveAction = UIAlertAction(title: "Yes", style: .default) { (action) in
+            }
+        leavingAlert.addAction(saveAction)
+
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel) { (action) in
+            // switch viewcontroller immediately
+            self.performSwitch()
+        }
+        leavingAlert.addAction(cancelAction)
+
+        present(leavingAlert, animated: true, completion: nil)
+    }
+    
+func performSwitch() {
+      if let viewControllerToSelect = viewControllerToSelect {
+          // switch viewcontroller immediately
+          selectedViewController = viewControllerToSelect
+          // reset reference
+        self.viewControllerToSelect = nil
+      }
+  }
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
        button.frame = CGRect.init(x: self.tabBar.center.x - 100, y: self.view.bounds.height - 0, width: 64, height: 64)
         
         button.frame = CGRect.init(x: UIScreen.main.bounds.width - 100, y: self.view.bounds.height - 0, width: 64, height: 70)
     }
+    
+    
+    
+    
+    
+    
+    
     
     override func didReceiveMemoryWarning() {
         super.didReceiveMemoryWarning()
@@ -45,4 +81,23 @@ class Tabbarvc: UITabBarController {
 }
 
 
+
+
         
+extension Tabbarvc: UITabBarControllerDelegate {
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+         let navigationController = selectedViewController as? UINavigationController
+        let _ = navigationController?.visibleViewController as? UIViewController
+                    // save a reference to the viewcontroller the user wants to switch to
+        if selectedViewController is Requestvc {
+                  
+            
+        
+            showLeavingAlert()
+            return false
+            }  // return false so that the tabs do not get switched immediately
+                 
+
+                return true
+            }
+}

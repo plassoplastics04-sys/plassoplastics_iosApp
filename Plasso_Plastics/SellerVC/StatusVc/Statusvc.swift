@@ -28,6 +28,13 @@ class Statusvc: UIViewController {
         setui()
         hitApi()
     }
+    
+//    override func viewWillAppear(_ animated: Bool) {
+//        super.viewWillAppear(animated)
+//        hitApi()
+//        setui()
+//
+//    }
     func setui()
     {
         viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
@@ -51,7 +58,6 @@ class Statusvc: UIViewController {
             statusarray.removeAll()
             reversedNames.removeAll()
             hitApi()
-            
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
             
         }
@@ -151,7 +157,8 @@ extension Statusvc{
             switch data{
             case .success(let data , let code):
                 testData = data
-                
+//                statusarray.removeAll()
+//                reversedNames.removeAll()
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
                         self.reversedNames.append((data?.data?[i])!)

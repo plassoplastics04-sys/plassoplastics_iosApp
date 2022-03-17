@@ -100,8 +100,8 @@ class SelectUserVc: UIViewController {
             self.buyerImg.image = UIImage(named:"buyerImgSeleced" )
             self.sellerImg.image = UIImage(named: "sellertImgUnselected")
             self.greenTicks.image = UIImage(named:"green_tick" )
-            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
+//            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+//            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
             self.greenTickSeller.isHidden  =  true
             self.greenTicks.isHidden  = false
             self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
@@ -117,8 +117,8 @@ class SelectUserVc: UIViewController {
             self.greenTickSeller.image = UIImage(named:"green_tick" )
             self.greenTickSeller.isHidden  =  false
             self.greenTicks.isHidden  = true
-            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
+//            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+//            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
             self.greenTicks.isHidden  =  true
             self.btnContinuew.backgroundColor = #colorLiteral(red: 0.5607843137, green: 0.5607843137, blue: 0.5607843137, alpha: 1)
             
@@ -135,8 +135,8 @@ class SelectUserVc: UIViewController {
             self.sellerImg.image = UIImage(named:"sellerSelected" )
             self.buyerImg.image = UIImage(named: "buyer_unselected")
             self.greenTickSeller.image = UIImage(named:"green_tick" )
-            self.buyerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
-            self.sellerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+//            self.buyerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
+//            self.sellerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
             self.greenTicks.isHidden  =  true
             self.greenTickSeller.isHidden  =  false
             self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
@@ -148,8 +148,8 @@ class SelectUserVc: UIViewController {
             self.buyerImg.image = UIImage(named:"buyerImgSeleced" )
             self.sellerImg.image = UIImage(named: "sellertImgUnselected")
             self.greenTicks.image = UIImage(named:"green_tick" )
-            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
+//            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+//            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
             self.greenTicks.isHidden  =  false
             self.greenTickSeller.isHidden  =  true
             self.btnContinuew.backgroundColor = #colorLiteral(red: 0.5607843137, green: 0.5607843137, blue: 0.5607843137, alpha: 1)

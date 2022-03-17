@@ -314,9 +314,13 @@ class HomeViewModel{
         })
         
     }
-    func buyerStatus(type: Int?, completion: @escaping (NetworkResult<statusBuyer>) -> Void){
+    func buyerStatus(type: Int?,page: Int?, fromDate: String?,toDate: String?, completion: @escaping (NetworkResult<statusBuyer>) -> Void){
         
-        let params = ["order_status_type" : type]
+        let params = ["order_status_type" : type,
+                      "scrap_type" : Request.shared.selectedScrapId,
+                      "page" : page,
+                      "from_date" : fromDate,
+                      "to_date" : toDate]
         as [String:Any]
         
         NetworkManager.instance.request(endPoint: .BuyerStatus, parameters: params, showIndicator: true, completion: { (result:NetworkResult<statusBuyer>) in

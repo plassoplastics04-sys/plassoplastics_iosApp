@@ -38,6 +38,7 @@ enum Api {
     case BuyerProfile
     case BuyerHistory
     case BuyerItemDetail
+    case BuyerPostRequest
     case Call
     case ContactUs
     case DeviceToken
@@ -70,12 +71,13 @@ enum Api {
         case .RequestNow: return "api/seller/request-now"
         case .BuyerHome: return "api/user/home"
         case .BuyerStatus: return "api/user/order-status"
-        case . BuyerProfile: return "api/user/get-profile"
+        case .BuyerProfile: return "api/user/get-profile"
         case .BuyerHistory: return "api/user/order-history"
         case .BuyerItemDetail: return "api/user/product-details"
         case .Call: return "api/help-support"
         case .ContactUs: return "api/seller/contact-us"
         case .DeviceToken: return "api/seller/device-token"
+        case .BuyerPostRequest: return "api/user/custom-add-request" 
         }
     }
 }

@@ -119,4 +119,33 @@ class RequestViewModel{
             }
         })
     }
+    
+    func BuyerRequest(scrapColor :String?, Quantity :String?, washtype :Int?, supplyType :String?, Shortage :String?, moisture :String?,price :String?,Additional :String?,image: [UIImage]?, completion: @escaping (NetworkResult<postRequest>) -> Void){
+        
+        let params = ["scrap_type_id" : String(Request.shared.scrapId ?? 0) as Any,
+                      "scrap_form_id" :  String(Request.shared.scrapForm ?? 0),
+                      "scrap_color" : scrapColor,
+                      "application" :  Request.shared.applicationId,
+                      "quantity" : Quantity,
+                      "quantity_unit_id" :  String(Request.shared.unitid ?? 0),
+                      "wash_type" : String(washtype ?? 0),
+                      "moisture" : moisture,
+                      "price" : price,
+                      "shortage" : Shortage,
+                      "additional_information" : Additional,
+                      "latitude" : String(Request.shared.latitude ?? 0.0),
+                      "longitude" : String(Request.shared.longitude ?? 0.0),
+                      "supply_type" : supplyType,
+                     
+        ] as [String:Any]
+        
+        NetworkManager.instance.multipart(endpoint: .BuyerPostRequest, image: nil, parameters: params, fileUrl: nil, images: image, showIndicator: true, completion: {  (result:NetworkResult<postRequest>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                break
+            }
+        })
+    }
 }

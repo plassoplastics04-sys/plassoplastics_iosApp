@@ -259,6 +259,7 @@ extension ItemDetailVc: CallBack{
         tblView.reloadData()
     }
 }
+
 extension ItemDetailVc : ImageShow{
     func tapOnImage(index:Int?){
         showImage.removeAll()

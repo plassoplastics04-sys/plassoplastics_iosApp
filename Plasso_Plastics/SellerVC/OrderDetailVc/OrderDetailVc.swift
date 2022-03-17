@@ -98,13 +98,15 @@ extension OrderDetailVc : UITableViewDataSource{
             else{
                 print("")
             }
-            cell.lblExpectedPrice.text = StatusData?.price
+            cell.lblYourPrice.text = StatusData?.price
             
             if StatusData?.final_price_buyer == nil{
-                cell.StackYourPrice.isHidden = true
+                cell.StackExpectedPricce.isHidden = true
             }else{
-                cell.lblYourPrice.text = StatusData?.final_price_buyer
+                cell.StackExpectedPricce.isHidden = false
+                cell.lblExpectedPrice.text = StatusData?.final_price_buyer
             }
+    
             cell.StackFinalPrice.isHidden = true
             cell.selectionStyle = .none
             return cell

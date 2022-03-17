@@ -88,6 +88,10 @@ extension SignUpVc: UISearchTextFieldDelegate
            createAlert(title: "Plasso", message: "Please Enter valid Email")
             return false
         }
+        if isValidName(nametxt.text ?? ""){
+            createAlert(title: "Plasso", message: "Please Enter valid Name")
+             return false
+         }
       
         return true
     }
