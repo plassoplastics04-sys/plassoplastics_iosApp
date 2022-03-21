@@ -15,6 +15,7 @@ struct Chatlist: Codable{
     let request_image: ProductImage?
     let message_date : String?
     let message : String?
+    let created_at: String?
 }
 struct ProductImage: Codable{
     let image: String?

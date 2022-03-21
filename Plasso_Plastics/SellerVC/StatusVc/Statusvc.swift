@@ -97,8 +97,8 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         cell.Viewback.layer.cornerRadius = 16.0
         cell.Viewback.dropShadows()
         cell.contentView.backgroundColor = .clear
-        cell.lblWeight.text = statusarray[indexPath.row].quantity ?? ""
-        cell.lbl_Amount.text = statusarray[indexPath.row].price
+        cell.lblWeight.text = "\(statusarray[indexPath.row].quantity ?? "")\(statusarray[indexPath.row].quantity_unit?.unit_name ?? "")"
+        cell.lbl_Amount.text = "\("₹") \(statusarray[indexPath.row].price ?? "")"
         cell.lbltypeItem.text = statusarray[indexPath.row].details?.scrap_type?.scrap_type_name
         cell.lblDate.text = statusarray[indexPath.row].requested_on
         if (statusarray[indexPath.row].request_images?.count) != 0{

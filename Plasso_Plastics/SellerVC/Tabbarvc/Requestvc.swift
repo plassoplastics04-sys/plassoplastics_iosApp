@@ -174,6 +174,7 @@ extension Requestvc {
     func initSetup(){
         imgCollectionview.delegate = self
         imgCollectionview.dataSource = self
+        tvInfo.delegate = self
         ViewDashed.addDashedBorder(remove: false)
         
     }
@@ -235,7 +236,7 @@ extension Requestvc {
                 heightviewWashStatus.constant = 110
                 TFSelectWash.isHidden = false
                 washStatus = 0
-                TFSelectWash.placeholder = "Enter moisture percentage"
+                TFSelectWash.placeholder = "Enter moisture percentage*"
             }
             else if tfWashStatus.text == "Unwashed"
             {
@@ -243,7 +244,7 @@ extension Requestvc {
                 heightTf.constant = 50
                 heightviewWashStatus.constant = 110
                 washStatus = 1
-                TFSelectWash.placeholder = "Enter shortage percentage"
+                TFSelectWash.placeholder = "Enter shortage percentage*"
             }
         }
         //MARK: - DropDown Supply Type
@@ -271,8 +272,9 @@ extension Requestvc: UICollectionViewDataSource{
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "ImageCollectionCell", for: indexPath as IndexPath) as? ImageCollectionCell else {
             fatalError("not found")
         }
+        cell.delegate = self
         cell.imgView.image = (details[indexPath.row])
-     
+        cell.removeBtn.tag = indexPath.row
         return cell
     }
     
@@ -550,28 +552,6 @@ extension Requestvc: UITextFieldDelegate
     }
     
     
-    
-    
-    
-    
-    //MARK: - Collection view cell
-    class ImageCollectionCell: UICollectionViewCell{
-        
-        
-        @IBOutlet weak var removeBtn: UIButton!
-        @IBOutlet weak var imgView: UIImageView!
-        
-        override func awakeFromNib() {
-            super.awakeFromNib()
-            imgView.layer.cornerRadius = 12
-            // Initialization code
-        }
-        @IBAction func btnRemove(_ sender: Any) {
-            
-        }
-        
-    }
-
 extension UIScrollView {
     func scrollToTop() {
         let desiredOffset = CGPoint(x: 0, y: -contentInset.top)
@@ -580,6 +560,52 @@ extension UIScrollView {
 }
 
 
-extension Requestvc: UITabBarControllerDelegate{
-    
+
+extension Requestvc: UITextViewDelegate
+{
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let maxLength = 300
+        let currentString: NSString = (textView.text ?? "") as NSString
+        let newString: NSString = currentString.replacingCharacters(in: range, with: text) as NSString
+        
+       //currentString.replacingCharacters(in: range, with: string) as NSString
+        return newString.length <= maxLength
 }
+}
+
+
+extension Requestvc : MyProtocol{
+    func delete(type: Int) {
+        details.remove(at: type)
+        SelectedAssets.remove(at: type)
+        self.imgCollectionview.reloadData()
+    }
+}
+    
+    
+    
+    //MARK: - Collection view cell
+class ImageCollectionCell: UICollectionViewCell{
+    var delegate : MyProtocol?
+        @IBOutlet weak var removeBtn: UIButton!
+        @IBOutlet weak var imgView: UIImageView!
+        
+        override func awakeFromNib() {
+            super.awakeFromNib()
+            imgView.layer.cornerRadius = 12
+            // Initialization code
+        }
+        @IBAction func btnRemove(_ sender: UIButton) {
+            delegate?.delete(type: sender.tag)
+
+        }
+
+        
+    }
+protocol MyProtocol {
+    func delete(type: Int)
+}
+
+
+
+

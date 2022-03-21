@@ -109,6 +109,7 @@ extension CourseDetailVC{
                         
                        // self.dataArrayQuestion.append((data?.data[i].question)!)
                     }
+                    lblDate.text  = "\("Last update on") \(data?.data[0].updated_at ?? "")" 
                 }
                 //lblDate.text  = "\("Last update on") \(data?.data.updated_at ?? "")" ?? ""
                 tableView.reloadData()

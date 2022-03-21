@@ -82,6 +82,13 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
         }
     }
     
+    @IBAction func btnBack(_ sender: Any) {
+        if push == 1{
+            dismiss(animated: false)
+        }else{
+        popup()
+        }
+    }
     
 }
   

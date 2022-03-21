@@ -91,7 +91,7 @@ extension IndividualChatVC : UITableViewDataSource{
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        lblid.text = "Order Id :" + "  " + String(details[indexPath.row].request_id ?? 0)
+        lblid.text = "Request Id :" + "  " + String(details[indexPath.row].request_id ?? 0)
         if details[indexPath.row].isSender == 1{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "ReceiverCell", for: indexPath) as? ReceiverCell else {
             fatalError("UserCell cell could not initialize")
@@ -156,3 +156,6 @@ extension IndividualChatVC{
     }
     
 }
+
+
+

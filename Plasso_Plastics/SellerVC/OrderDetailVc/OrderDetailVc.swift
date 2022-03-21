@@ -13,6 +13,7 @@ class OrderDetailVc: UIViewController {
     @IBOutlet weak var tvlOrder:UITableView!
     @IBOutlet weak var CallBtn: UIButton!
     @IBOutlet weak var lblRequestId: UILabel!
+    @IBOutlet weak var lblName: UILabel!
     
     
     var Id = Int()
@@ -25,6 +26,12 @@ class OrderDetailVc: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        if type == 1{
+            lblName.text = "Request Details"
+        }
+        else if type == 2{
+            lblName.text = "Ongoing Request Details"
+        }
         initSetup()
         hitApi()
         lblRequestId.text = "Request Id :" + "  " + String(Id ?? 0)
@@ -90,21 +97,21 @@ extension OrderDetailVc : UITableViewDataSource{
             cell.lblWash.text = WashType
             if washType == 1{
                 cell.lblShort.text = "Moisture"
-                cell.lblShortage.text = StatusData?.details?.moisture
+                cell.lblShortage.text = "\(StatusData?.details?.moisture ?? "")\("%")"
             }
             else if washType == 0{
-                cell.lblShortage.text = StatusData?.details?.shortage
+                cell.lblShortage.text = "\(StatusData?.details?.shortage ?? "")\("%")"
             }
             else{
                 print("")
             }
-            cell.lblYourPrice.text = StatusData?.price
+            cell.lblYourPrice.text = "\("₹") \(StatusData?.price ?? "")"
             
             if StatusData?.final_price_buyer == nil{
                 cell.StackExpectedPricce.isHidden = true
             }else{
                 cell.StackExpectedPricce.isHidden = false
-                cell.lblExpectedPrice.text = StatusData?.final_price_buyer
+                cell.lblExpectedPrice.text = "\("₹") \(StatusData?.final_price_buyer ?? ""  )"
             }
     
             cell.StackFinalPrice.isHidden = true

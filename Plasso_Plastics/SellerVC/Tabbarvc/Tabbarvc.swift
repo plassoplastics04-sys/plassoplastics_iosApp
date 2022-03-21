@@ -91,13 +91,31 @@ extension Tabbarvc: UITabBarControllerDelegate {
                     // save a reference to the viewcontroller the user wants to switch to
         if selectedViewController is Requestvc {
                   
-            
-        
-            showLeavingAlert()
+            let leavingAlert = UIAlertController(title: "Plasso", message: "Do you want to Cancel the request?", preferredStyle: .alert)
+            let saveAction = UIAlertAction(title: "Yes", style: .default, handler: { (alert) in
+                let index = self.viewControllers?.index(of: viewController)
+                let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "Tabbarvc") as? Tabbarvc
+                vc?.selectedIndex = index ?? 6
+                self.navigationController?.pushViewController(vc!, animated: false)
+              //  self.navigationController.p
+                //self.hidesBottomBarWhenPushed = false
+                //self.navigationController?.pushViewController(viewController, animated: true)
+                
+                
+            })
+            leavingAlert.addAction(saveAction)
+            let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: { (alert) in
+
+             })
+                self.performSwitch()
+            leavingAlert.addAction(cancelAction)
+            present(leavingAlert, animated: true, completion: nil)
+           //showLeavingAlert()
             return false
             }  // return false so that the tabs do not get switched immediately
                  
-
+        else{
                 return true
             }
+    }
 }

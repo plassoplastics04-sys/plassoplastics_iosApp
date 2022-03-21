@@ -1,7 +1,7 @@
 
 import UIKit
 import Photos
-
+import Alamofire
 import IBAnimatable
 
 class EditProfileVc: UIViewController {
@@ -25,11 +25,14 @@ class EditProfileVc: UIViewController {
     
     private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
     
+    var Cname = String()
+    var pan = String()
     var Getimage : UIImage?
 
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        txtFldPhone.isUserInteractionEnabled = false
         imgView.layer.cornerRadius = 65
       
     }
@@ -45,8 +48,10 @@ class EditProfileVc: UIViewController {
     
     
     @IBAction func btnSaveChanges(_ sender: Any) {
+        if validation(){
         editApi()
         
+        }
     }
     
 }
@@ -86,4 +91,69 @@ extension EditProfileVc{
             
         }
     }
+}
+extension EditProfileVc{
+func validation() -> Bool{
+   
+    guard let scrapType = txtFldname.text, !scrapType.isBlank else{
+        createAlert(title: "Plasso", message: "Select Scrap type")
+        
+        return false
+    }
+    guard let color = txtFldEmail.text, !color.isBlank else{
+        createAlert(title: "Plasso", message: "Enter color")
+        return false
+    }
+    guard let application = txtFldCompanyName.text, !application.isBlank else{
+        createAlert(title: "Plasso", message: "Select Application")
+        
+        return false
+    }
+    if(txtFldGST.text == ""){
+        return true
+    }
+    else{
+        if (txtFldCompanyPAn.text != pan){
+            createAlert(title: "Plasso", message: "Enter Valid Pan")
+            return false
+        }
+        else if(txtFldCompanyName.text != Cname) {
+            createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
+            return false
+
+        }
+        else{
+            return true
+        }
+    }
+}
+}
+
+extension EditProfileVc {
+    func get_data_from_url()
+     {
+         let urlString = "https://appyflow.in/api/verifyGST?gstNo=\(txtFldGST.text ?? "")&key_secret=Wyw3af2fKHUtbfFBziOyv4XZIVR2"
+             Alamofire.request(urlString, method: .get, parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
+
+                 print(resposeData.result.value as Any)
+                 
+                 if let responseDict : NSDictionary = resposeData.result.value as? NSDictionary{
+                     
+                     let error = responseDict.value(forKey: "error") ?? 0
+                     let message = responseDict.value(forKey: "message") ?? ""
+                        let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
+                         print("contentInfo:---->",contentInfo)
+                         let contentDict = contentInfo
+                        // print(contentInfo?["lgnm"])
+                         self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                         self.pan = contentInfo?["panNo"] as? String ?? ""
+                     
+                     if error as? Int == 1{
+                         self.createAlert(title: "Plasso", message: message as! String)
+                     }
+                     
+                 }
+                 }
+             }
+        
 }

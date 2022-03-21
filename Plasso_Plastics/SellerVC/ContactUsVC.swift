@@ -37,8 +37,9 @@ class ContactUsVC: UIViewController {
     }
     
     @IBAction func btnSubmit(_ sender: Any) {
+        if validation(){
         Api()
-
+        }
     }
 }
 
@@ -63,9 +64,12 @@ extension ContactUsVC{
             [unowned self] data in
             switch data{
             case .success(let order , let code):
-                createAlert(title: "Plasso", message: "Your query submitted successfully !")
-                tfQuery.resignFirstResponder()
-                tfQuery.text = ""
+                let alertView = UIAlertController(title: "Plasso", message: "Your query submitted successfully !", preferredStyle: .alert)
+                let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                    self.popup()
+                })
+                alertView.addAction(action)
+                self.present(alertView, animated: true, completion: nil)
                 break
             case .failure(_):
                 break
@@ -77,9 +81,31 @@ extension ContactUsVC{
     func initSetup(){
         tfNAme.text = Details?.name
         tfEmail.text = Details?.email
+        tfQuery.delegate = self
         tfNumber.text = String(Details?.mobile_no ?? 0)
         tfEmail.isUserInteractionEnabled = false
         tfNAme.isUserInteractionEnabled = false
         tfNumber.isUserInteractionEnabled = false
+    }
+}
+
+extension ContactUsVC: UITextViewDelegate
+{
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let maxLength = 300
+        let currentString: NSString = (textView.text ?? "") as NSString
+        let newString: NSString = currentString.replacingCharacters(in: range, with: text) as NSString
+        
+       //currentString.replacingCharacters(in: range, with: string) as NSString
+        return newString.length <= maxLength
+}
+    
+    func validation ()-> Bool
+    {
+        if(tfQuery.text?.count == 0){
+            createAlert(title: "plasso", message: "Please Enter query")
+            return false
+        }
+        return true
     }
 }

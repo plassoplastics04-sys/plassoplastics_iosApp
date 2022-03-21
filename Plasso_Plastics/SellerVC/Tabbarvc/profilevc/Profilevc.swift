@@ -82,11 +82,8 @@ class Profilevc: UIViewController {
        
             clearUserDefaluts()
             let story = UIStoryboard(name: "Main", bundle:nil)
-            let vc = story.instantiateViewController(withIdentifier: "OnboardingVc") as! OnboardingVc
-            navigationController?.setViewControllers([vc], animated: false)
-
-
-            
+            let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
+            navigationController?.setViewControllers([vc], animated: false)            
         }
     }
 
