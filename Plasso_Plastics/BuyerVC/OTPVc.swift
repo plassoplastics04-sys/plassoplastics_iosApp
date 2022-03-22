@@ -272,8 +272,9 @@ extension OTPVc{
                 }
                 else if(code == 200)
                 {
-                    let vc = storyboard?.instantiateViewController(withIdentifier: "StartedVC") as! StartedVC
-                    self.navigationController?.pushViewController(vc, animated: true)
+                    let storyboard: UIStoryboard = UIStoryboard(name: "Buyer", bundle: nil)
+                    let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+                    navigationController?.pushViewController(vc, animated: true)
                 }
                 break
             case .failure(let error):

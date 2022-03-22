@@ -16,26 +16,7 @@ import BSImagePicker
 class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     
     
-    //MARK: - Property's
-    var washStatusArray = ["Washed","Unwashed"]
-    var supplyArray = ["Ongoing","Onetime"]
-    var ScrapTypeArray = [String]()
-    var ScrapId = [Int]()
-    var applicationArray = [String]()
-    var formScrapArray = [String]()
-    var ScrapFormId = [Int]()
-    var Application = [Int]()
-    var unitId = [Int]()
-    var unitArray = [String]()
-    var details:[UIImage] = []
-    var ScrapTypeId = Int()
-    var ScrapformId = Int()
-    var applicationId = Int()
-    var unitTypeID = Int()
-    var SelectedAssets = [PHAsset]()
-    var washStatus = Int()
-    var supplyType = Int()
-    var clear = 0
+  
     
     //MARK: - Outlet's
     @IBOutlet weak var heightTf: NSLayoutConstraint!
@@ -57,6 +38,27 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     @IBOutlet weak var TFSelectWash: AnimatableTextField!
     
     
+    //MARK: - Property's
+    var washStatusArray = ["Washed","Unwashed"]
+    var supplyArray = ["Ongoing","Onetime"]
+    var ScrapTypeArray = [String]()
+    var ScrapId = [Int]()
+    var applicationArray = [String]()
+    var formScrapArray = [String]()
+    var ScrapFormId = [Int]()
+    var Application = [Int]()
+    var unitId = [Int]()
+    var unitArray = [String]()
+    var details:[UIImage] = []
+    var ScrapTypeId = Int()
+    var ScrapformId = Int()
+    var applicationId = Int()
+    var unitTypeID = Int()
+    var SelectedAssets = [PHAsset]()
+    var washStatus = Int()
+    var supplyType = Int()
+    var clear = 0
+    
     //MARK: - DropDown functions
     
     let dropScrapType = DropDown()
@@ -77,36 +79,12 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
         super.viewWillAppear(true)
         typeOfScrap()
         initSetup()
-        if clear == 0 {
             heightTf.constant = 0
             heightviewWashStatus.constant = 58
             TFSelectWash.isHidden = true
-        }
     }
     override func viewDidDisappear(_ animated: Bool) {
         super.viewWillDisappear(false)
-        if clear == 1{
-            clear = 0
-            print("no change")
-        }
-        else {
-            ScrapTypeArray.removeAll()
-            applicationArray.removeAll()
-            formScrapArray.removeAll()
-            unitArray.removeAll()
-            tfColorOfScrap.text = ""
-            tfTypeOfScrap.text = ""
-            tfApplication.text = ""
-            tfScrapForm.text = ""
-            tfSelectUnit.text = ""
-            tfSupplyType.text = ""
-            tfWashStatus.text = ""
-            tfPrice.text = ""
-            tfEnterQuantity.text = ""
-            tfLocation.text = ""
-            TFSelectWash.text = ""
-            clear = 0
-        }
     }
     
     //MARK: - Action's
@@ -137,7 +115,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     }
     
     @IBAction func btnLocation(_ sender: Any) {
-        clear = 1
+      //  clear = 1
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
         vc.delegate = self
         vc.push = 1
@@ -362,7 +340,7 @@ extension RequestViewController{
                 data in
                 switch(data){
                 case .success(let data, _):
-                    let story = UIStoryboard(name: "Main", bundle:nil)
+                    let story = UIStoryboard(name: "Buyer", bundle:nil)
                     let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
                     navigationController?.setViewControllers([vc], animated: false)
                     break

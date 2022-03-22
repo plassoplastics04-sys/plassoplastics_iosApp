@@ -18,26 +18,6 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     
     
     
-    //MARK: - Property's
-    var washStatusArray = ["Washed","Unwashed"]
-    var supplyArray = ["Ongoing","Onetime"]
-    var ScrapTypeArray = [String]()
-    var ScrapId = [Int]()
-    var applicationArray = [String]()
-    var formScrapArray = [String]()
-    var ScrapFormId = [Int]()
-    var Application = [Int]()
-    var unitId = [Int]()
-    var unitArray = [String]()
-    var details:[UIImage] = []
-    var ScrapTypeId = Int()
-    var ScrapformId = Int()
-    var applicationId = Int()
-    var unitTypeID = Int()
-    var SelectedAssets = [PHAsset]()
-    var washStatus = Int()
-    var supplyType = Int()
-    var clear = 0
     
     
     
@@ -65,9 +45,29 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     
     
     
+    //MARK: - Property's
+    var washStatusArray = ["Washed","Unwashed"]
+    var supplyArray = ["Ongoing","Onetime"]
+    var ScrapTypeArray = [String]()
+    var ScrapId = [Int]()
+    var applicationArray = [String]()
+    var formScrapArray = [String]()
+    var ScrapFormId = [Int]()
+    var Application = [Int]()
+    var unitId = [Int]()
+    var unitArray = [String]()
+    var details:[UIImage] = []
+    var ScrapTypeId = Int()
+    var ScrapformId = Int()
+    var applicationId = Int()
+    var unitTypeID = Int()
+    var SelectedAssets = [PHAsset]()
+    var washStatus = Int()
+    var supplyType = Int()
+    var clear = 0
+    
     
     //MARK: - DropDown functions
-    
     let dropScrapType = DropDown()
     let dropDownApplication = DropDown()
     let dropScrapForm = DropDown()
@@ -86,43 +86,43 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
         super.viewWillAppear(true)
         typeOfScrap()
         initSetup()
-        if clear == 0 {
-            scrlVie.scrollToTop() 
+//        if clear == 0 {
+            //scrlVie.scrollToTop()
             heightTf.constant = 0
             heightviewWashStatus.constant = 58
             TFSelectWash.isHidden = true
-        }
+       // }
     }
     
     
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewWillDisappear(false)
-        if clear == 1{
-            clear = 0
-            print("no change")
-        }
-        else {
-            ScrapTypeArray.removeAll()
-            applicationArray.removeAll()
-            formScrapArray.removeAll()
-            unitArray.removeAll()
-            details.removeAll()
-            imgCollectionview.reloadData()
-            tvInfo.text = ""
-            txtColorOfScrap.text = ""
-            tfTypeOfScrap.text = ""
-            tfApplication.text = ""
-            tfScrapForm.text = ""
-            tfUnit.text = ""
-            tfSupply.text = ""
-            tfWashStatus.text = ""
-            tfPrice.text = ""
-            tfQuantity.text = ""
-            tfLocation.text = ""
-            TFSelectWash.text = ""
-            clear = 0
-        }
+//        if clear == 1{
+//            clear = 0
+//            print("no change")
+//        }
+//        else {
+//            ScrapTypeArray.removeAll()
+//            applicationArray.removeAll()
+//            formScrapArray.removeAll()
+//            unitArray.removeAll()
+//            details.removeAll()
+//            imgCollectionview.reloadData()
+//            tvInfo.text = ""
+//            txtColorOfScrap.text = ""
+//            tfTypeOfScrap.text = ""
+//            tfApplication.text = ""
+//            tfScrapForm.text = ""
+//            tfUnit.text = ""
+//            tfSupply.text = ""
+//            tfWashStatus.text = ""
+//            tfPrice.text = ""
+//            tfQuantity.text = ""
+//            tfLocation.text = ""
+//            TFSelectWash.text = ""
+//            clear = 0
+//        }
     }
     //MARK: - Action's
     @IBAction func AddImageBtn(_ sender: Any) {
@@ -160,7 +160,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     }
     
     @IBAction func btnLocation(_ sender: Any) {
-        clear = 1
+       // clear = 1
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
         vc.delegate = self
         vc.push = 1
@@ -408,7 +408,7 @@ extension Requestvc {
         imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
         imagePicker.settings.selection.max = 5
         imagePicker.settings.theme.selectionStyle = .numbered
-        imagePicker.settings.selection.unselectOnReachingMax = true
+        imagePicker.settings.selection.unselectOnReachingMax = false
         
         self.presentImagePicker(imagePicker, select: { (asset) in
             print("Selected: \(asset)")
@@ -552,12 +552,12 @@ extension Requestvc: UITextFieldDelegate
     }
     
     
-extension UIScrollView {
-    func scrollToTop() {
-        let desiredOffset = CGPoint(x: 0, y: -contentInset.top)
-        setContentOffset(desiredOffset, animated: true)
-   }
-}
+//extension UIScrollView {
+//    func scrollToTop() {
+//        let desiredOffset = CGPoint(x: 0, y: -contentInset.top)
+//        setContentOffset(desiredOffset, animated: true)
+//   }
+//}
 
 
 

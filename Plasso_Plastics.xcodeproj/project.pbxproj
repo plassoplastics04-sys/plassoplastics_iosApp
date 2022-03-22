@@ -946,8 +946,8 @@
 				84528D37279EE62600CDD266 /* CallVC.swift */,
 				846B73AC27996871002F7D7B /* HomeView.swift */,
 				84A729902790637600289716 /* NotificationVC.swift */,
-				8469314E27959C9000BCCDD8 /* CourseDetailVC.swift */,
 				846CDD76278FF32100C7D581 /* ChatVC.swift */,
+				8469314E27959C9000BCCDD8 /* CourseDetailVC.swift */,
 				8469314C2795843F00BCCDD8 /* AboutUsVC.swift */,
 			);
 			path = SellerVC;

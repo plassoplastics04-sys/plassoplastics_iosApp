@@ -10,6 +10,7 @@ import GoogleMaps
 import GooglePlaces
 
 class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
+    
 
     @IBOutlet weak var address_txt: UILabel!
    
@@ -32,7 +33,7 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
         LocationManager.shared.startUpdating()
         lat = LocationManager.shared.latitude
         long = LocationManager.shared.longitude
-        //getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: long))
+       // getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: long))
         Request.shared.longitude = LocationManager.shared.longitude
         Request.shared.latitude = LocationManager.shared.latitude
         Request.shared.pinCode = LocationManager.shared.pincode 
@@ -65,6 +66,13 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
     
     
     
+    @IBAction func btnSearch(_ sender: Any) {
+        let autoCompleteController = GMSAutocompleteViewController()
+                autoCompleteController.delegate = self
+                
+                self.present(autoCompleteController, animated: true, completion: nil)
+        
+    }
     
     
     @IBAction func btnSave(_ sender: Any) {
@@ -72,7 +80,8 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
         let fullAddress = address.components(separatedBy: ",")
         let street : String = fullAddress[0]
         let block : String = fullAddress[1]
-     let Final = street + "" + block + "" + city
+        city = LocationManager.shared.city ?? ""
+     let Final = street + "" + block + " " + city
         delegate?.sendData(myData: Final)
 
         if push == 1{
@@ -120,11 +129,11 @@ extension MapgetVC :GMSMapViewDelegate,CLLocationManagerDelegate{
 //
 //        print(position.target.latitude)
 //        print(position.target.longitude)
-//       // getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: position.target.latitude, longitude: position.target.longitude))
+//       getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: position.target.latitude, longitude: position.target.longitude))
 //
 //
 //    }
-   
+//
 }
 
    
@@ -136,5 +145,53 @@ protocol CallBack{
     
     
     
+
+// Search Controller for Google Places
+extension MapgetVC :GMSAutocompleteViewControllerDelegate
+{
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace)
+    {
+        if let address = place.formattedAddress
+        {
+            self.lat = place.coordinate.latitude
+            self.long = place.coordinate.longitude
+            print(address)
+        }
+        LocationManager.shared.getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude))
+       
+        self.dismiss(animated: true, completion: {
+            self.address_txt.text = LocationManager.shared.currentCity
+            Request.shared.longitude = place.coordinate.longitude
+            
+            Request.shared.latitude = place.coordinate.latitude
+//            let storyboard: UIStoryboard = UIStoryboard(name: "Login", bundle: nil)
+////            let viewController = storyboard.instantiateViewController(withIdentifier: "ConfirmLocationVC") as! ConfirmLocationVC
+//            viewController.lat = self.lat
+//            viewController.long = self.long
+//            self.navigationController?.pushViewController(viewController, animated: true)
+        
+        })
+        
+       
+        
+        
+    }
     
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: Error) {
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        self.dismiss(animated: true, completion: nil)
+    }
+    
+    func didRequestAutocompletePredictions(_ viewController: GMSAutocompleteViewController) {
+        UIApplication.shared.isNetworkActivityIndicatorVisible = true
+    }
+    
+    func didUpdateAutocompletePredictions(_ viewController: GMSAutocompleteViewController) {
+        UIApplication.shared.isNetworkActivityIndicatorVisible = false
+    }
+    
+}
  

@@ -25,6 +25,7 @@ class Homevc: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        LocationManager.shared.startUpdating()
       //  viewDashed.addDashedBorder(remove: false)
         setui()
         DeviceToken()
@@ -57,6 +58,7 @@ class Homevc: UIViewController {
     @IBAction func btnLocation(_ sender: Any) {
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
         vc.delegate = self
+        vc.hidesBottomBarWhenPushed = true
         self.navigationController?.pushViewController(vc, animated: true)
     }
     

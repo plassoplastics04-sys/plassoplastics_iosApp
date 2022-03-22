@@ -11,7 +11,7 @@ class Welcomevc: UIViewController {
  
     override func viewDidLoad() {
         super.viewDidLoad()
-        LocationManager.shared.startUpdating()
+       
        
         setui()
     }

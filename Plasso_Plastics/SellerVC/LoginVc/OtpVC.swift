@@ -286,7 +286,8 @@ extension OtpVC{
                 }
                 else if(code == 200)
                 {
-                    let vc = storyboard?.instantiateViewController(withIdentifier: "Welcomevc") as! Welcomevc
+                    let storyboard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+                    let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
                     self.navigationController?.pushViewController(vc, animated: true)
                 }
                 break

@@ -27,12 +27,12 @@ func initSetup(){
     {
         if MyUserDefaults.instance.get(key: .userType) == 1 {
             let storyboard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
-            let vc = storyboard.instantiateViewController(withIdentifier: "Welcomevc") as! Welcomevc
+            let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
             navigationController?.pushViewController(vc, animated: true)
         }
         else if MyUserDefaults.instance.get(key: .userType) == 2 {
             let storyboard: UIStoryboard = UIStoryboard(name: "Buyer", bundle: nil)
-            let vc = storyboard.instantiateViewController(withIdentifier: "StartedVC") as! StartedVC
+            let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
             navigationController?.pushViewController(vc, animated: true)
         }
         

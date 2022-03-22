@@ -253,6 +253,7 @@ class Request{
     var price : String?
     var quantity: String?
     var selectedScrapId = [Int]()
+    var selectedScrap = [String]()
     var FromDate : String?
     var toDate: String?
     

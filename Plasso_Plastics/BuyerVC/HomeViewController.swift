@@ -24,6 +24,7 @@ class HomeViewController: UIViewController {
         super.viewDidLoad()
         initSetup()
         apiHit()
+        LocationManager.shared.startUpdating()
     }
     
     @IBAction func btnViewAll(_ sender: Any) {

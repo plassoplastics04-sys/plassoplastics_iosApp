@@ -16,12 +16,13 @@ class OrderDetailVc: UIViewController {
     @IBOutlet weak var lblName: UILabel!
     
     
+    
     var Id = Int()
     var type = Int()
     var washType : Int?
     var WashType : String?
     var StatusData : RequestDetail?
-    
+    var pushType = Int()
     
     
     override func viewDidLoad() {
@@ -78,7 +79,13 @@ extension OrderDetailVc : UITableViewDelegate{
 //MARK: - Extension Table view Data Source
 extension OrderDetailVc : UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if pushType == 1{
+            return 3
+        }
+        else
+        {
         return 2
+        }
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
@@ -118,7 +125,7 @@ extension OrderDetailVc : UITableViewDataSource{
             cell.selectionStyle = .none
             return cell
         }
-        else  {
+        else if indexPath.row == 1 {
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
                 fatalError("wrong")
             }
@@ -161,6 +168,13 @@ extension OrderDetailVc : UITableViewDataSource{
             }
             
 
+            return cell
+        }
+        else{
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
+                fatalError("wrong")
+            }
+            cell.selectionStyle = .none
             return cell
         }
         

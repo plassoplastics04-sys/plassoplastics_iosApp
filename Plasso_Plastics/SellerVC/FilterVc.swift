@@ -26,7 +26,10 @@ class FilterVc: UIViewController, UITextFieldDelegate {
     let datePicker = UIDatePicker()
     var ScrapTypeArray = [String]()
     var ScrapId = [Int]()
+    var Scrap = [String]()
     var selected = [Int]()
+ 
+    var callBAck:(()->())?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -37,6 +40,9 @@ class FilterVc: UIViewController, UITextFieldDelegate {
         createDatePicker()
         toDatePicker()
         tfTodate.delegate = self
+        tfFromDate.text = Request.shared.FromDate
+        tfTodate.text =  Request.shared.toDate
+        tfScrapType.text = Request.shared.selectedScrap.joined(separator: ", ")
         
     }
     func swipe()
@@ -68,6 +74,7 @@ class FilterVc: UIViewController, UITextFieldDelegate {
     }
     
     @IBAction func btnSaveChnges(_ sender: Any) {
+        self.callBAck?()
         dismiss(animated: true)
     }
     func textFieldDidEndEditing(_ textField: UITextField) {
@@ -85,13 +92,19 @@ extension FilterVc{
         dropScrapType.direction = .bottom
         tfScrapType.text =  dropScrapType.selectedItem
         dropScrapType.multiSelectionAction = { [unowned self] (index: [Int], item: [String])  in
-                tfScrapType.text = item.joined(separator: ", ")
+                tfScrapType.text = item.joined(separator: ",  ")
             Request.shared.selectedScrapId.removeAll()
+            Request.shared.selectedScrap.removeAll()
+            for i in index
+            {
+                Request.shared.selectedScrap.append(ScrapTypeArray[i])
+            }
                 for i in index
                 {
                     Request.shared.selectedScrapId.append(ScrapId[i])
                 }
     }
+        
 }
     
     
@@ -156,7 +169,7 @@ func createDatePicker()
         let dateString = formatter.string(from: datePicker.date)
         print(dateString)
         tfFromDate.text = formatter.string(from: datePicker.date)
-       // Request.shared.FromDate = dateString
+       Request.shared.FromDate = dateString
         view.endEditing(true)
     }
     
@@ -170,7 +183,7 @@ func createDatePicker()
         let toDate = formatter.string(from: datePicker.date)
         print(toDate)
         tfTodate.text = formatter.string(from: datePicker.date)
-       // Request.shared.toDate = toDate
+       Request.shared.toDate = toDate
         view.endEditing(true)
     }
     

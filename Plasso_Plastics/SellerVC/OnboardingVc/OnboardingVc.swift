@@ -54,10 +54,12 @@ class OnboardingVc: UIViewController {
         self.clvSpalsh.isScrollEnabled = true
         self.clvSpalsh.isPagingEnabled = true
         self.setui()
+        
+//        pgControl.transform = CGAffineTransform(scaleX: 1.8, y: 1.8)
     }
     private func setui()
     {
-        self.eclipis.currentPage = imgArray.count
+       // self.eclipis.currentPage = imgArray.count
     }
     
     @IBAction func skipTap(_sender:UIButton)
@@ -79,7 +81,7 @@ class OnboardingVc: UIViewController {
         let contentOffset = CGFloat(floor(self.clvSpalsh.contentOffset.x + collectionBounds.size.width))
 
         let row = clvSpalsh.indexPathsForVisibleItems.first
-        if row?.row == imgArray.count - 1 {
+        if row?.row == imgArray.count - 2 {
             self.moveCollectionToFrame(contentOffset: contentOffset)
             pgControl.isHidden = true
             getStartbtn.isHidden = false
@@ -95,7 +97,7 @@ class OnboardingVc: UIViewController {
     }
 }
 
-extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout,UIScrollViewDelegate
+extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout
 {
     
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -104,36 +106,32 @@ extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICo
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell =  self.clvSpalsh.dequeueReusableCell(withReuseIdentifier: "Splashcell", for: indexPath) as? Splashcell
-        if (indexPath.row == 4)
-        {
+    
+//        pgControl.currentPage = indexPath.row
+//        if (indexPath.row == 4)
+//        {
             cell!.splaceIconImg.image = UIImage(named:imgArray[indexPath.row] as! String )
             cell?.lblFooter.text = footerLbl[indexPath.item]
             cell?.sublblFooter.text = subTxt[indexPath.item]
             cell?.sublblFooter.setLineHeight(lineHeight: 1.5)
-            lblGetStarted.isHidden = false
-          getStartbtn.isHidden = false
-            pgControl.isHidden = true
-          // cell?.sublblFooter.textAlignment = NSTextAlignment.center;
             cell?.splasg_view.dropShadows()
             cell?.splasg_view.layer.cornerRadius = 12
-        }
-        else{
-            lblGetStarted.isHidden = true
-        getStartbtn.isHidden = true
-        pgControl.isHidden = false
-        cell!.splaceIconImg.image = UIImage(named:imgArray[indexPath.row] as! String )
-        cell?.lblFooter.text = footerLbl[indexPath.item]
-        cell?.sublblFooter.text = subTxt[indexPath.item]
-        cell?.sublblFooter.setLineHeight(lineHeight: 1.5)
-      // cell?.sublblFooter.textAlignment = NSTextAlignment.center;
-        cell?.splasg_view.dropShadows()
-        cell?.splasg_view.layer.cornerRadius = 12
-        }
+//        }
+//        else{
+//        cell!.splaceIconImg.image = UIImage(named:imgArray[indexPath.row] as! String )
+//        cell?.lblFooter.text = footerLbl[indexPath.item]
+//        cell?.sublblFooter.text = subTxt[indexPath.item]
+//        cell?.sublblFooter.setLineHeight(lineHeight: 1.5)
+//      // cell?.sublblFooter.textAlignment = NSTextAlignment.center;
+//        cell?.splasg_view.dropShadows()
+//        cell?.splasg_view.layer.cornerRadius = 12
+//        }
         return cell!
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize
     {
+       
         return CGSize(width: self.clvSpalsh.frame.size.width , height: self.clvSpalsh.frame.size.height)
     }
     
@@ -144,38 +142,43 @@ extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICo
         return 0
     }
     
+    
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView)
-        {
-        eclipis.currentPage = Int(scrollView.contentOffset.x) / Int(scrollView.frame.width)
-        if Int(scrollView.contentOffset.x) / Int(scrollView.frame.width) == 2{
+    {
+        let center = self.view.convert(self.clvSpalsh.center, to: self.clvSpalsh)
+        let index = clvSpalsh!.indexPathForItem(at: center)
+        let indexx = index![1]
+        pgControl?.currentPage = indexx
+        
+        if indexx == 4 {
+            lblGetStarted.isHidden = false
+                      getStartbtn.isHidden = false
+                        pgControl.isHidden = true
+        }else {
+            lblGetStarted.isHidden = true
+                    getStartbtn.isHidden = true
+                    pgControl.isHidden = false
         }
+
+       
     }
+    
     func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView)
     {
-        eclipis.currentPage = Int(scrollView.contentOffset.x) / Int(scrollView.frame.width)
-        if Int(scrollView.contentOffset.x) / Int(scrollView.frame.width) == 2{
-        }
-    }
-    
-}
-
-
-
-
-
-
-
-extension UICollectionView {
-    func scrollToNextItem() {
-        let contentOffset = CGFloat(floor(self.contentOffset.x + self.bounds.size.width))
-        self.moveToFrame(contentOffset: contentOffset)
-    }
-    func scrollToPreviousItem() {
-        let contentOffset = CGFloat(floor(self.contentOffset.x - self.bounds.size.width))
-        self.moveToFrame(contentOffset: contentOffset)
-    }
-    
-    func moveToFrame(contentOffset : CGFloat) {
-        self.setContentOffset(CGPoint(x: contentOffset, y: self.contentOffset.y), animated: true)
+        
+        let center = self.view.convert(self.clvSpalsh.center, to: self.clvSpalsh)
+        let index = clvSpalsh!.indexPathForItem(at: center)
+        let indexx = index![1]
+        pgControl?.currentPage = indexx
+//        practice_lbl.text = infoList1[indexx]
+//        detai_lbl.text = infoList2[indexx]
+//        if index![1] == 4
+//        {
+//            getStartbtn.isHidden = false
+//        }
+//        else
+//        {
+//            getStartbtn.isHidden = true
+//        }
     }
 }

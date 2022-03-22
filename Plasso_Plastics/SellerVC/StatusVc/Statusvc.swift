@@ -26,15 +26,22 @@ class Statusvc: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
-        hitApi()
+       // hitApi()
     }
     
-//    override func viewWillAppear(_ animated: Bool) {
-//        super.viewWillAppear(animated)
-//        hitApi()
-//        setui()
-//
-//    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        Request.shared.selectedScrapId.removeAll()
+        Request.shared.selectedScrap.removeAll()
+        Request.shared.FromDate = ""
+        Request.shared.toDate = ""
+        statusarray.removeAll()
+        reversedNames.removeAll()
+        pageCount = 1
+        hitApi()
+        
+
+    }
     func setui()
     {
         viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
@@ -55,6 +62,10 @@ class Statusvc: UIViewController {
         {
             requestType = 1
             pageCount = 1
+            Request.shared.selectedScrapId.removeAll()
+            Request.shared.selectedScrap.removeAll()
+            Request.shared.FromDate = ""
+            Request.shared.toDate = ""
             statusarray.removeAll()
             reversedNames.removeAll()
             hitApi()
@@ -65,6 +76,10 @@ class Statusvc: UIViewController {
         {
             requestType = 2
             pageCount = 1
+            Request.shared.selectedScrapId.removeAll()
+            Request.shared.selectedScrap.removeAll()
+            Request.shared.FromDate = ""
+            Request.shared.toDate = ""
             statusarray.removeAll()
             reversedNames.removeAll()
             hitApi()
@@ -74,6 +89,12 @@ class Statusvc: UIViewController {
     
     @IBAction func btnFilter(_ sender: Any) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterVc") as! FilterVc
+        vc.callBAck = {
+            self.statusarray.removeAll()
+            self.reversedNames.removeAll()
+            self.pageCount = 1
+            self.hitApi()
+        }
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }
@@ -96,6 +117,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         cell.selectionStyle = .none
         cell.Viewback.layer.cornerRadius = 16.0
         cell.Viewback.dropShadows()
+        cell.img.layer.cornerRadius = 12
         cell.contentView.backgroundColor = .clear
         cell.lblWeight.text = "\(statusarray[indexPath.row].quantity ?? "")\(statusarray[indexPath.row].quantity_unit?.unit_name ?? "")"
         cell.lbl_Amount.text = "\("₹") \(statusarray[indexPath.row].price ?? "")"
@@ -113,17 +135,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         return  UITableView.automaticDimension
         
     }
-//    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-//
-//    let rotationTransform = CATransform3DTranslate(CATransform3DIdentity, 0, 200, 0)
-//    cell.layer.transform = rotationTransform
-//    cell.alpha = 0.5
-//
-//    UIView.animate(withDuration: 0.5){
-//        cell.layer.transform = CATransform3DIdentity
-//        cell.alpha = 1.0
-//    }
-//}
+
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "OrderDetailVc") as? OrderDetailVc)!
