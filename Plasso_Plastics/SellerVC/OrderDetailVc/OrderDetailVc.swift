@@ -175,6 +175,7 @@ extension OrderDetailVc : UITableViewDataSource{
                 fatalError("wrong")
             }
             cell.selectionStyle = .none
+            
             return cell
         }
         

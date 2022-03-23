@@ -37,11 +37,6 @@ class FilterViewController: UIViewController {
 
     @IBAction func btnScrapType(_ sender: Any) {
     }
-    @IBAction func btnFromDate(_ sender: Any) {
-    }
-    
-    @IBAction func btnToDate(_ sender: Any) {
-    }
     
     @IBAction func btnSaveChnages(_ sender: Any) {
     }

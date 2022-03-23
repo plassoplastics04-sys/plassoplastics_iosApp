@@ -16,6 +16,7 @@ class SetUpProfile1VC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        tfName.delegate = self
         Border()
         setui()
 }
@@ -88,4 +89,22 @@ extension SetUpProfile1VC: UISearchTextFieldDelegate
     }
     
   
+}
+
+extension SetUpProfile1VC: UITextFieldDelegate{
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+          if textField == tfName {
+                      let allowedCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz "
+                      let allowedCharacterSet = CharacterSet(charactersIn: allowedCharacters)
+                      let typedCharacterSet = CharacterSet(charactersIn: string)
+                      let alphabet = allowedCharacterSet.isSuperset(of: typedCharacterSet)
+                      if alphabet == false{
+                         createAlert(title: "Plasso", message: "Name should not contain special characters & number")
+                      }
+                      return alphabet
+
+
+            }
+          return true
+        }
 }

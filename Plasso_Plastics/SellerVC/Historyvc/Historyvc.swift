@@ -2,7 +2,7 @@
 //  Historyvc.swift
 //  Plasso_Plastics
 //
-//  Created by Pawan Kumar on 13/09/21.
+//  Created by Udit Rajput on 13/09/21.
 //
 
 import UIKit
@@ -18,7 +18,7 @@ class Historyvc: UIViewController {
 
 // MARK: - Property's
     var HistoryArray = [status]()
-    var reversed = [status]()
+  //  var reversed = [status]()
     var testData : statusBuyer?
     var pageCount = 1
     var isLoadingList : Bool = false
@@ -46,7 +46,7 @@ class Historyvc: UIViewController {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterVc") as! FilterVc
         vc.callBAck = {
             self.HistoryArray.removeAll()
-            self.reversed.removeAll()
+           // self.reversed.removeAll()
             self.pageCount = 1
             self.hitApi()
         }
@@ -74,7 +74,7 @@ class Historyvc: UIViewController {
 extension Historyvc: UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return HistoryArray.count
+         return HistoryArray.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -142,13 +142,13 @@ extension Historyvc {
             switch data{
             case .success(let data , let code):
                 testData = data
-                HistoryArray.removeAll()
-                reversed.removeAll()
+               // HistoryArray.removeAll()
+                //reversed.removeAll()
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
-                        self.reversed.append((data?.data?[i])!)
+                        self.HistoryArray.append((data?.data?[i])!)
                     }
-                    HistoryArray = Array(reversed.reversed())
+                    //HistoryArray = Array(reversed.reversed())
                 }
                 isLoadingList = false
                 tvlHistory.reloadData()

@@ -53,11 +53,6 @@ class MapVC: UIViewController {
                let coordinate = CLLocationCoordinate2D(latitude: lat, longitude:lon)
                self.ViewMap.camera = GMSCameraPosition(target: coordinate, zoom: 15, bearing: 0, viewingAngle: 0)
     }
-
-
-    
-    
-    
     self.setupforlocation()
     // Do any additional setup after loading the view.
 }
@@ -81,6 +76,22 @@ class MapVC: UIViewController {
         }
        
     }
+    
+    
+    @IBAction func btnBAck(_ sender: Any) {
+        if push == 1{
+            dismiss(animated: false)
+        }else{
+        popup()
+        }
+    }
+    @IBAction func btnSearch(_ sender: Any) {
+        let autoCompleteController = GMSAutocompleteViewController()
+                autoCompleteController.delegate = self
+                
+                self.present(autoCompleteController, animated: true, completion: nil)
+    }
+    
     
 }
 extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
@@ -114,4 +125,42 @@ protocol DataSet{
     
     
     
+extension MapVC :GMSAutocompleteViewControllerDelegate
+{
+    func viewController(_ viewController: GMSAutocompleteViewController, didAutocompleteWith place: GMSPlace)
+    {
+        if let address = place.formattedAddress
+        {
+            self.lat = place.coordinate.latitude
+            self.long = place.coordinate.longitude
+            print(address)
+        }
+        LocationManager.shared.getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude))
+       
+        self.dismiss(animated: true, completion: {
+            self.lbladdress.text = LocationManager.shared.currentCity
+            Request.shared.longitude = place.coordinate.longitude
+            
+            Request.shared.latitude = place.coordinate.latitude
+        })
+    }
+    
+    func viewController(_ viewController: GMSAutocompleteViewController, didFailAutocompleteWithError error: Error) {
+        print("Error: ", error.localizedDescription)
+    }
+    
+    func wasCancelled(_ viewController: GMSAutocompleteViewController) {
+        self.dismiss(animated: true, completion: nil)
+    }
+    
+    func didRequestAutocompletePredictions(_ viewController: GMSAutocompleteViewController) {
+        UIApplication.shared.isNetworkActivityIndicatorVisible = true
+    }
+    
+    func didUpdateAutocompletePredictions(_ viewController: GMSAutocompleteViewController) {
+        UIApplication.shared.isNetworkActivityIndicatorVisible = false
+    }
+    
+}
  
+

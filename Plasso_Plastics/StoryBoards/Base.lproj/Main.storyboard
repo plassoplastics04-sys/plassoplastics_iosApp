@@ -3484,7 +3484,7 @@
                                                             </userDefinedRuntimeAttribute>
                                                         </userDefinedRuntimeAttributes>
                                                     </textView>
-                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="send" translatesAutoresizingMaskIntoConstraints="NO" id="sFZ-9D-uIV">
+                                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="sendmsg" translatesAutoresizingMaskIntoConstraints="NO" id="sFZ-9D-uIV">
                                                         <rect key="frame" x="310" y="0.0" width="40" height="40"/>
                                                         <constraints>
                                                             <constraint firstAttribute="width" constant="40" id="4rF-ci-yb8"/>
@@ -8572,19 +8572,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//7Ky//8DAxQUCQn//w0N//9FRSIiERE0NLOzXl4dHQUF
-Tk7//zs79fX//+zs29tmZkBAJyf//7m5bGz//3x8b29VVRkZy8vGxv///////+XlLy///97e//93d0lJ
-///U1Dg4fn7w8MPD+PjOzrOz+/vR0f///////wcH//9iYlJS6enX1ysr4uLAwL29dHR/f///WVmysnx8
-//9+fv//u7v8/MbG///a2n9/9PTR0X9/5OT//+np8PD//8jIHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//7Oz//8DAxQUCQn//w0N//9FRSIiERE0NLS0Xl4dHQUF
+Tk7//zs79vb//+3t3NxmZkBAJyf//7q6bGz//3x8b29VVRkZzMzHx////////+bmLy///9/f//93d0lJ
+///V1Tg4fn7x8cTE+fnPz7S0/PzS0v///////wcH//9iYlJS6urY2Csr4+PBwb6+dHR/f///WVmzs3x8
+//9+fv//vLz9/cfH///b239/9fXS0n9/5eX//+rq8fH//8nJHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACysv//
-ICD//7Ozurq1tf//t7f//8zMv7+4uMbG4uLW1r29tLTQ0P//yMj8/P//+Pjy8tnZysrBwf//5eXb2///
-4eHc3NLSvLzs7Orq////////9fXDw///8/P//9/fzs7//+/vx8coKPr66en9/e3tNTX+/u7u////////
-tLTX19fX0dH39/HxwsL19ejo5ube3iMj///U1DQ0MjL//zMz//9DQ83NUVHk5G1tLi7BwWBgLCx5ee7u
-s7Pf3+7u1tZxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACzs///
+ICD//7S0u7u2tv//uLj//83NwMC5ucfH4+PX176+tbXR0f//ycn9/f//+fnz89ray8vCwv//5ubc3P//
+4uLd3dPTvb3t7evr////////9vbExP//9PT//+Dgz8////DwyMgoKPv76ur+/u7uNTX//+/v////////
+tbXY2NjY0tL4+PLyw8P29unp5+ff3yMj///V1TQ0MjL//zMz//9DQ87OUVHl5W1tLi7CwmBgLCx5ee/v
+tLTg4O/v19dxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -8755,7 +8755,7 @@ AAAAAAAAUQAAAAAAAAAAAAAAAAACJx8
         <image name="right-arrow" width="30" height="15"/>
         <image name="right-arrow-1" width="30" height="14.666666984558105"/>
         <image name="sellertImg" width="223.33332824707031" height="106"/>
-        <image name="send" width="40" height="40"/>
+        <image name="sendmsg" width="40" height="40"/>
         <image name="signimg" width="70" height="70"/>
         <image name="status selected" width="22" height="24"/>
         <image name="statusselected" width="22" height="24"/>

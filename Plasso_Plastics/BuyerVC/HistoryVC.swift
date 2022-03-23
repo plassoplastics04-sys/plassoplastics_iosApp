@@ -14,8 +14,9 @@ class HistoryVC: UIViewController {
     @IBOutlet weak var imgHistory: UIImageView!
     @IBOutlet weak var lblHistory: UILabel!
     
-    var history : History?
-    var historyArray = [HistoryData]()
+    var historyArray = [status]()
+ //   var reversedNames = [status]()
+    var testData : statusBuyer?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -61,11 +62,15 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
        cell.viewBack.layer.cornerRadius = 16.0
        cell.viewBack.dropShadows()
        cell.contentView.backgroundColor = .clear
-        cell.lblType.text = historyArray[indexPath.row].scrap_type?.scrap_type_name
-        cell.lblDate.text =  historyArray[indexPath.row].created_at
-        cell.lblweight.text = historyArray[indexPath.row].quantity
+        cell.lblweight.text = historyArray[indexPath.row].quantity ?? ""
         cell.lblAmount.text = historyArray[indexPath.row].price
-        cell.img.kf.setImage(with: URL(string: "\(historyArray[indexPath.row].order_image[0].image ?? "")"), placeholder: nil, options: nil)
+         cell.lblType.text = historyArray[indexPath.row].details?.scrap_type?.scrap_type_name
+        cell.lblDate.text = historyArray[indexPath.row].requested_on
+        if (historyArray[indexPath.row].request_images?.count) != 0{
+        cell.img.kf.setImage(with: URL(string: "\(historyArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
+        }else{
+            cell.img.image = UIImage(named: "Mask Group 20")
+        }
         return cell
     }
     
@@ -85,23 +90,27 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
 
 extension HistoryVC {
     func hitApi(){
-        HomeViewModel.shared.HistoryBuyer(){
+        HomeViewModel.shared.buyerStatus(type: 3, page: 1, fromDate: "", toDate: ""){
             [unowned self] data in
-            switch(data){
-        case .success(let data, _):
-                self.history = data
-                   if let count = data?.data?.count , count > 0{
-                      for i in 0...count - 1{
-                     self.historyArray.append((data?.data?[i])!)
-                      }
-                  }
+           
+            switch data{
+                
+                
+            case .success(let data , let code):
+                if let count = data?.data?.count , count > 0{
+                    for i in 0...count - 1{
+                        self.historyArray.append((data?.data?[i])!)
+                    }
+                   // statusarray = Array(reversedNames.reversed())
+                }
+             
                 tblView.reloadData()
                 check()
-            break
-        case .failure(_):
-            break
-        }
-        }
+                break
+            case .failure(_):
+                break
+            }
+    }
     }
     
     

@@ -72,7 +72,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         dropDown()
-        
+        tvInfo.delegate = self
         // Do any additional setup after loading the view.
     }
     override func viewWillAppear(_ animated: Bool) {
@@ -237,6 +237,8 @@ extension RequestViewController: UICollectionViewDataSource{
             fatalError("not found")
         }
         cell.imgView.image = (details[indexPath.row])
+        cell.removebtn.tag = indexPath.row
+        cell.delegate = self
         //cell.imgView.image =  UIImage(named: "sellertImgUnselected")
         return cell
     }
@@ -251,7 +253,7 @@ extension RequestViewController: UICollectionViewDelegateFlowLayout{
         return CGSize(width: widths, height: heights)
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
-        return 0
+        return 10
     }
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
         return 0
@@ -360,7 +362,7 @@ extension RequestViewController {
         imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
         imagePicker.settings.selection.max = 5
         imagePicker.settings.theme.selectionStyle = .numbered
-        imagePicker.settings.selection.unselectOnReachingMax = true
+        imagePicker.settings.selection.unselectOnReachingMax = false
         
         self.presentImagePicker(imagePicker, select: { (asset) in
             print("Selected: \(asset)")
@@ -501,7 +503,20 @@ extension RequestViewController: UITextFieldDelegate
             return true
         }
     }
-    
+
+
+extension RequestViewController: UITextViewDelegate
+{
+    func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        let maxLength = 300
+        let currentString: NSString = (textView.text ?? "") as NSString
+        let newString: NSString = currentString.replacingCharacters(in: range, with: text) as NSString
+        
+       //currentString.replacingCharacters(in: range, with: string) as NSString
+        return newString.length <= maxLength
+}
+}
+
 
 
 
@@ -517,15 +532,39 @@ extension RequestViewController: DataSet{
     
     
 }
+extension RequestViewController : DeleteProtocol{
+    func delete(type: Int) {
+        details.remove(at: type)
+        SelectedAssets.remove(at: type)
+        self.imgCollectionview.reloadData()
+    }
+}
+    
 
 //MARK: - CollectionViewCell Class
 class ImageCollCell: UICollectionViewCell{
     
-    
+    var delegate : DeleteProtocol?
     @IBOutlet weak var imgView: UIImageView!
+    @IBOutlet weak var removebtn: UIButton!
+    
+    
     
     override func awakeFromNib() {
         super.awakeFromNib()
+        imgView.layer.cornerRadius = 12
+        
         // Initialization code
     }
+    
+    
+    @IBAction func btnRemove(_ sender: UIButton) {
+        delegate?.delete(type: sender.tag)
+    }
+}
+
+
+
+protocol DeleteProtocol {
+    func delete(type: Int)
 }

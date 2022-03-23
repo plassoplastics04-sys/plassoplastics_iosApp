@@ -19,7 +19,7 @@ class Statusvc: UIViewController {
     var requestType = 1
     var pageCount = 1
     var statusarray = [status]()
-    var reversedNames = [status]()
+   // var reversedNames = [status]()
     var testData : statusBuyer?
     var isLoadingList : Bool = false
     
@@ -36,7 +36,7 @@ class Statusvc: UIViewController {
         Request.shared.FromDate = ""
         Request.shared.toDate = ""
         statusarray.removeAll()
-        reversedNames.removeAll()
+      //  reversedNames.removeAll()
         pageCount = 1
         hitApi()
         
@@ -67,7 +67,7 @@ class Statusvc: UIViewController {
             Request.shared.FromDate = ""
             Request.shared.toDate = ""
             statusarray.removeAll()
-            reversedNames.removeAll()
+           // reversedNames.removeAll()
             hitApi()
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 1, green: 1, blue: 1, alpha: 1)
             
@@ -81,7 +81,7 @@ class Statusvc: UIViewController {
             Request.shared.FromDate = ""
             Request.shared.toDate = ""
             statusarray.removeAll()
-            reversedNames.removeAll()
+           // reversedNames.removeAll()
             hitApi()
             self.segment.selectedSegmentTintColor = #colorLiteral(red: 0.9647058824, green: 0.9647058824, blue: 0.9843137255, alpha: 1)
         }
@@ -91,7 +91,7 @@ class Statusvc: UIViewController {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterVc") as! FilterVc
         vc.callBAck = {
             self.statusarray.removeAll()
-            self.reversedNames.removeAll()
+            //self.reversedNames.removeAll()
             self.pageCount = 1
             self.hitApi()
         }
@@ -143,8 +143,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         vc.Id = statusarray[indexPath.row].id ?? 0
         vc.type =  requestType
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
-    }
-    
+    } 
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let offset = scrollView.contentOffset.y
         let contenHeight = scrollView.contentSize.height
@@ -155,7 +154,6 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
             hitApi()
         }
     }
-
 }
 }
 
@@ -173,9 +171,9 @@ extension Statusvc{
 //                reversedNames.removeAll()
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
-                        self.reversedNames.append((data?.data?[i])!)
+                        self.statusarray.append((data?.data?[i])!)
                     }
-                    statusarray = Array(reversedNames.reversed())
+                   
                 }
                 isLoadingList = false
                 tbl_status.reloadData()

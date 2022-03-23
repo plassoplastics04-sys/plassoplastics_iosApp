@@ -37,6 +37,8 @@ class EditProfileViewController: UIViewController {
         popup()
     }
     
+    @IBAction func btnSaveChanges(_ sender: Any) {
+    }
 }
 
 extension EditProfileViewController{
