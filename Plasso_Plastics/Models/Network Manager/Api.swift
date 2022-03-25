@@ -32,16 +32,24 @@ enum Api {
     case SendMessageSeller
     case SellerCMS
     case SellerFaq
+    case BuyerNotification
     case RequestNow
     case BuyerHome
     case BuyerStatus
+    case BuyerRequestDetail
     case BuyerProfile
+    case BuyerEditProfile
     case BuyerHistory
+    case ViewAllBuyer
     case BuyerItemDetail
     case BuyerPostRequest
+    case ChatListBuyer
+    case ChatDetailBuyer
+    case SendMessageBuyer
     case Call
     case ContactUs
     case DeviceToken
+    case Rating
     
     var value:String{
         switch self {
@@ -68,16 +76,24 @@ enum Api {
         case .SendMessageSeller: return "api/seller/chat/send-message"
         case .SellerCMS: return "api/cms"
         case .SellerFaq: return "api/faq"
+        case .BuyerNotification: return "api/user/notification"
         case .RequestNow: return "api/seller/request-now"
         case .BuyerHome: return "api/user/home"
         case .BuyerStatus: return "api/user/order-status"
+        case .BuyerRequestDetail: return "api/user/order-details"
         case .BuyerProfile: return "api/user/get-profile"
+        case .BuyerEditProfile: return "api/user/edit-profile"
         case .BuyerHistory: return "api/user/order-history"
+        case .ViewAllBuyer: return "api/user/view-all-product"
         case .BuyerItemDetail: return "api/user/product-details"
+        case .ChatListBuyer: return "api/user/chat/list"
+        case .ChatDetailBuyer: return "api/user/chat/details"
+        case .SendMessageBuyer: return "api/user/chat/send-message"
         case .Call: return "api/help-support"
         case .ContactUs: return "api/seller/contact-us"
         case .DeviceToken: return "api/seller/device-token"
-        case .BuyerPostRequest: return "api/user/custom-add-request" 
+        case .BuyerPostRequest: return "api/user/custom-add-request"
+        case .Rating: return "api/seller/rating-review"
         }
     }
 }

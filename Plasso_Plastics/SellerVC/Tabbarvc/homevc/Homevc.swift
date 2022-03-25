@@ -211,15 +211,15 @@ extension Homevc{
             switch data{
             case .success(let data , let code):
                 self.homefeed = data
-                print(data?.buyerRequestData)
+               // print(data?.buyerRequestData)
                 if let count = data?.banner?.count , count > 0{
                     for i in 0...count - 1{
                         self.bannerArray.append((data?.banner?[i])!)
                     }
                 }
-                if let count = data?.buyerRequestData?.count ,count > 0{
+                if let count = data?.products?.count ,count > 0{
                     for i in 0...count - 1{
-                        self.requestArray.append((data?.buyerRequestData?[i])!)
+                        self.requestArray.append((data?.products?[i])!)
                     }
                 }
 //                if let count = data?.rating?.count ,count > 0{

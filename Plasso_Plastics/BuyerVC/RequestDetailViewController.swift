@@ -12,14 +12,29 @@ class RequestDetailViewController: UIViewController {
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var ViewBack: UIView!
     @IBOutlet weak var viewTop: UIView!
+    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblid: UILabel!
     
     
+    var Id = Int()
+    var type = Int()
+    var washType : Int?
+    var WashType : String?
+    var StatusData : RequestDetail?
+    var pushType = Int()
     
     override func viewDidLoad() {
         super.viewDidLoad()
+     
+        if type == 1{
+            lblName.text = "Request Details"
+        }
+        else if type == 2{
+            lblName.text = "Ongoing Request Details"
+        }
         initSetup()
-
-       
+        hitApi()
+        lblid.text = "Request Id :" + "  " + String(Id ?? 0)
     }
     
 
@@ -28,6 +43,7 @@ class RequestDetailViewController: UIViewController {
     }
     
     @IBAction func btnCall(_ sender: Any) {
+        
     }
 }
 
@@ -38,6 +54,7 @@ extension RequestDetailViewController{
         tblView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         tblView.isUserInteractionEnabled = true
         tblView.register(UINib(nibName: "TrackCell", bundle: nil),forCellReuseIdentifier: "TrackCell")
+        tblView.register(UINib(nibName: "RejectionCell", bundle: nil),forCellReuseIdentifier: "RejectionCell")
         tblView.register(UINib(nibName: "SendRatingCell", bundle: nil),forCellReuseIdentifier: "SendRatingCell")
         tblView.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
         
@@ -52,7 +69,13 @@ extension RequestDetailViewController : UITableViewDelegate{
 //MARK: - Extension Table view Data Source
 extension RequestDetailViewController : UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
+        if pushType == 1 && StatusData?.rejected_at == nil{
+            return 3
+        }
+        else
+        {
+        return 2
+        }
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
@@ -61,18 +84,90 @@ extension RequestDetailViewController : UITableViewDataSource{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
             fatalError("wrong")
         }
+        cell.selectionStyle = .none
+            cell.lblType.text = StatusData?.details?.scrap_type?.scrap_type_name
+            cell.lblColor.text = StatusData?.details?.scrap_color
+            cell.lblApplication.text = StatusData?.details?.application
+            cell.lblScrapForm.text = StatusData?.details?.scrap_form?.scrap_form_name
+            cell.lblQuantity.text = "\(StatusData?.quantity ?? "") \(StatusData?.quantity_unit?.unit_name ?? "")"
             
-    cell.selectionStyle = .none
+            cell.lblSupply.text = StatusData?.details?.supply_type
+            cell.lblWash.text = WashType
+            if washType == 1{
+                cell.lblShort.text = "Moisture"
+                cell.lblShortage.text = "\(StatusData?.details?.moisture ?? "")\("%")"
+            }
+            else if washType == 0{
+                cell.lblShortage.text = "\(StatusData?.details?.shortage ?? "")\("%")"
+            }
+            else{
+                print("")
+            }
+            cell.lblYourPrice.text = "\("₹") \(StatusData?.price ?? "")"
+            
+            if StatusData?.final_price_buyer == nil{
+                cell.StackExpectedPricce.isHidden = true
+            }else{
+                cell.StackExpectedPricce.isHidden = false
+                cell.lblExpectedPrice.text = "\("₹") \(StatusData?.final_price_buyer ?? ""  )"
+            }
+            cell.StackFinalPrice.isHidden = true
         return cell
         }
         else if indexPath.row == 1{
-        guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
-            fatalError("wrong")
-        }
             
-            cell.selectionStyle = .none
-        return cell
+            
+            if StatusData?.rejected_at == nil {
+
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
+                fatalError("wrong")
             }
+            cell.lblid.text = "Request Id :" + "  " + String(Id ?? 0)
+            cell.selectionStyle = .none
+            if StatusData?.requestStatus?.placed != "" && StatusData?.requestStatus?.placed != nil {
+                cell.imgLine1.image = UIImage(named: "5Gline")
+                cell.lblDate1.text = StatusData?.requestStatus?.placed
+            }
+           
+            if StatusData?.requestStatus?.progress != "" && StatusData?.requestStatus?.progress != nil {
+                cell.imgTick2.image = UIImage(named: "checkmark-circle")
+                cell.imgLine2.image = UIImage(named: "6GLine")
+                cell.lblDate2.text = StatusData?.requestStatus?.progress
+            }
+            if StatusData?.requestStatus?.in_process != "" && StatusData?.requestStatus?.in_process != nil{
+
+                cell.imgTick3.image = UIImage(named: "checkmark-circle")
+                cell.lblDate3.text = StatusData?.requestStatus?.in_process
+            }
+            if StatusData?.requestStatus?.under_plasso != "" && StatusData?.requestStatus?.under_plasso != nil{
+                cell.imgLine3.image = UIImage(named: "9GLine")
+                cell.lblDate4.text = StatusData?.requestStatus?.under_plasso
+            }
+            if StatusData?.requestStatus?.delivery_in_process != "" && StatusData?.requestStatus?.delivery_in_process != nil{
+                cell.imgTick4.image = UIImage(named: "checkmark-circle")
+                cell.lblDate5.text = StatusData?.requestStatus?.delivery_in_process
+            }
+            if StatusData?.requestStatus?.delivery_initiated != "" && StatusData?.requestStatus?.delivery_initiated != nil{
+                cell.imgLine4.image = UIImage(named: "9GLine")
+                cell.lblDate6.text = StatusData?.requestStatus?.delivery_initiated
+            }
+            if StatusData?.requestStatus?.delivery_completed != "" && StatusData?.requestStatus?.delivery_completed != nil{
+                cell.imgLine5.image = UIImage(named: "6GLine")
+                cell.lblDate7.text = StatusData?.requestStatus?.delivery_completed
+            }
+            if StatusData?.requestStatus?.completed != "" && StatusData?.requestStatus?.completed != nil{
+                cell.imgTick5.image = UIImage(named: "checkmark-circle")
+                cell.lblDate8.text = StatusData?.requestStatus?.completed
+            }
+            return cell
+        }
+            else{
+                guard let cell = tableView.dequeueReusableCell(withIdentifier: "RejectionCell", for: indexPath) as? RejectionCell else {
+                    fatalError("wrong")
+                }
+                return cell
+            }
+        }
         else{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
                 fatalError("wrong")
@@ -80,10 +175,39 @@ extension RequestDetailViewController : UITableViewDataSource{
             cell.selectionStyle = .none
             return cell
         }
-        
     }
-        
-   
-    
 }
 
+
+
+extension RequestDetailViewController{
+    func hitApi(){
+        ItemDetailViewModel.shared.RequestDetailBuyer(type: type, id: Id){
+            [unowned self] data in
+            switch data{
+            case .success(let data , let code):
+                StatusData = data
+                if StatusData?.id == nil{
+                       let alertView = UIAlertController(title: "plasso", message: "Your product is under process", preferredStyle: .alert)
+                       let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                           self.popup()
+                     
+                       })
+                       alertView.addAction(action)
+                       self.present(alertView, animated: true, completion: nil)
+                }else{
+                washType = StatusData?.details?.wash_type
+                if washType == 1{
+                    WashType = "Washed"
+                }else {
+                    WashType = "Unwashed"
+                }
+                tblView.reloadData()
+                }
+                break
+            case .failure(_):
+                break
+            }
+        }
+    }
+}

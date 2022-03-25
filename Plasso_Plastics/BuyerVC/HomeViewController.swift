@@ -16,6 +16,7 @@ class HomeViewController: UIViewController {
     var requestArray = [BuyerRequestData]()
     var ratingArray = [Rating]()
     
+    @IBOutlet weak var lblAddress: UILabel!
     @IBOutlet var viewbottom: UIView!
     @IBOutlet var viewHeaderTop: UIView!
     @IBOutlet weak var TopView: UIView!
@@ -37,6 +38,8 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func btnNotification(_ sender: Any) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "NotificationViewController") as! NotificationViewController
+          self.navigationController?.pushViewController(vc, animated: true)
     }
 }
 
@@ -172,7 +175,7 @@ extension HomeViewController{
             {
             case .success(let data , let code):
 //                   self.homefeed = data
-                print(data?.buyerRequestData)
+               print(data?.products)
                       if let count = data?.banner?.count , count > 0{
                          for i in 0...count - 1{
                         self.bannerArray.append((data?.banner?[i])!)
@@ -180,7 +183,7 @@ extension HomeViewController{
                      }
           if let count = data?.products?.count ,count > 0{
           for i in 0...count - 1{
-          self.requestArray.append((data?.products?[i])!)
+              self.requestArray.append((data?.products?[i])!)
           }
       }
       if let count = data?.rating?.count ,count > 0{

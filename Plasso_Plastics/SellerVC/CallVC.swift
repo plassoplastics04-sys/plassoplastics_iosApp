@@ -9,6 +9,9 @@ import UIKit
 
 class CallVC: UIViewController {
 
+    @IBOutlet weak var viewBack: UIView!
+    
+    
     var number = Int()
     var orderId = Int()
     var callBAck:(()->())?
@@ -17,6 +20,7 @@ class CallVC: UIViewController {
         super.viewDidLoad()
         swipe()
         hitApi()
+        viewBack.roundUpperBothCorner(cornerRadius: 30)
             
     }
     

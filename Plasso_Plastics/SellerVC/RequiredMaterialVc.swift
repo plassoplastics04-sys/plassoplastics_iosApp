@@ -50,10 +50,10 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "RequiredMaterialCell", for: indexPath) as? RequiredMaterialCell else{
             fatalError("wrong")
             }
-        cell.lblColor.text = DataArray[indexPath.row].scrap_color
-        cell.lblQuantity.text = DataArray[indexPath.row].quantity
-        cell.lbltype.text = DataArray[indexPath.row].scrap_type?.scrap_type_name
-        cell.imgMain.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].order_images?[0].image ?? "")"), placeholder: nil, options: nil)
+//        cell.lblColor.text = DataArray[indexPath.row].details?.scrap_color
+//        cell.lblQuantity.text = DataArray[indexPath.row].quantity
+//        cell.lbltype.text = DataArray[indexPath.row].details?.scrap_type?.scrap_type_name
+//        cell.imgMain.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
      
         return cell
     }
@@ -72,7 +72,7 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
     
    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
        let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ItemDetailVc") as? ItemDetailVc)!
-       vc.index = DataArray[indexPath.row].id
+     //  vc.index = DataArray[indexPath.row].id
        vc.hidesBottomBarWhenPushed = true
        UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 

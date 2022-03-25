@@ -10,7 +10,7 @@ import UIKit
 class NotificationVC: UIViewController {
 
     
-    var details = ["1", "2", "3", "4", "5", "6", "7"]
+   
     var Details : NotificationData?
     var notificatioArray = [Notifications]()
     
@@ -75,17 +75,21 @@ extension NotificationVC : UITableViewDataSource{
         let value = Details?.notification?[indexPath.section].list?.count ?? 0
         if Details?.notification?[indexPath.section].list?.count == 1{
             cell.viewBack.layer.cornerRadius = 12
+            cell.BootomView.isHidden = true
         }
         else {
            if indexPath.row == 0{
+               cell.BootomView.isHidden = false
             cell.viewBack.roundUpperBothCorner(cornerRadius: 12)
            }
             else if value - 1 ==  indexPath.row
             {
+            cell.BootomView.isHidden = true
             cell.viewBack.roundLowerBothCorner(cornerRadius: 12)
           }
         else{
             cell.clipsToBounds = true
+            cell.BootomView.isHidden = false
             cell.viewBack.layer.cornerRadius = 0
 
         }

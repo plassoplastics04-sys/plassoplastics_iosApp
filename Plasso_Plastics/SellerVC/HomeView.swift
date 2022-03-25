@@ -12,6 +12,7 @@ class HomeView: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
        initSetup()
+        LocationManager.shared.startUpdating()
     }
     
 func initSetup(){

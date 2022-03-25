@@ -64,7 +64,11 @@ extension OrderDetailVc{
         tvlOrder.delegate = self
         tvlOrder.dataSource = self
         tvlOrder.isUserInteractionEnabled = true
+      //  viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+   
+        tvlOrder.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         tvlOrder.register(UINib(nibName: "TrackCell", bundle: nil),forCellReuseIdentifier: "TrackCell")
+        tvlOrder.register(UINib(nibName: "RejectionCell", bundle: nil),forCellReuseIdentifier: "RejectionCell")
         tvlOrder.register(UINib(nibName: "SendRatingCell", bundle: nil),forCellReuseIdentifier: "SendRatingCell")
         tvlOrder.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
         
@@ -79,7 +83,7 @@ extension OrderDetailVc : UITableViewDelegate{
 //MARK: - Extension Table view Data Source
 extension OrderDetailVc : UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        if pushType == 1{
+        if pushType == 1 && StatusData?.rejected_at == nil{
             return 3
         }
         else
@@ -126,6 +130,12 @@ extension OrderDetailVc : UITableViewDataSource{
             return cell
         }
         else if indexPath.row == 1 {
+        
+            if StatusData?.rejected_at == nil {
+                
+            
+                
+            
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
                 fatalError("wrong")
             }
@@ -170,6 +180,14 @@ extension OrderDetailVc : UITableViewDataSource{
 
             return cell
         }
+            else{
+                guard let cell = tableView.dequeueReusableCell(withIdentifier: "RejectionCell", for: indexPath) as? RejectionCell else {
+                    fatalError("wrong")
+                }
+                return cell
+            }
+        }
+        
         else{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
                 fatalError("wrong")

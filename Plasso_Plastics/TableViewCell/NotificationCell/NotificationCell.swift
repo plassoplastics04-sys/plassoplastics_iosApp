@@ -9,6 +9,7 @@ import UIKit
 
 class NotificationCell: UITableViewCell {
 
+    @IBOutlet weak var BootomView: UIView!
     @IBOutlet weak var viewBack: UIView! //card view
     @IBOutlet weak var lblSybmessage: UILabel!
     @IBOutlet weak var lblTime: UILabel!

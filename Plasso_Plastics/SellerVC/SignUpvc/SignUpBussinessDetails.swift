@@ -65,11 +65,11 @@ class SignUpBussinessDetails: UIViewController {
         if validation(){
             AuthenticationViewModel.shared.Signup(comapanyName: txtCompanyName.text, panNo: txtPan.text, gstNo: txtGst.text){ [unowned self] data  in
                 switch data{
-                case .success(let data, let code):
+                case .success(let data, _):
                     let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "Welcomevc") as? Welcomevc
                     self.navigationController?.pushViewController(vc!, animated: true)
                     break
-                case .failure(let error):
+                case .failure(_):
                     break
                 }
             }

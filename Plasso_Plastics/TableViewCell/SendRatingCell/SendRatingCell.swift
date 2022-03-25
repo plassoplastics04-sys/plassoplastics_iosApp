@@ -28,11 +28,8 @@ class SendRatingCell: UITableViewCell {
         QualityView.settings.fillMode = .half
         DeliveryView.settings.fillMode = .half
         otherView.settings.fillMode = .half
-
-        
         mainView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         viewBack.layer.cornerRadius = 12
-
         viewTop.roundUpperBothCorner(cornerRadius: 12)
         viewBottom.roundLowerBothCorner(cornerRadius: 12)
     }
@@ -43,8 +40,9 @@ class SendRatingCell: UITableViewCell {
         // Configure the view for the selected state
     }
     
-    @IBAction func btnSubmit(_ sender: Any) {
-        let abc = QualityView.rating
+    @IBAction func btnSubmit(_ sender: UIButton) {
+        
+       
     }
     
 }

@@ -13,7 +13,7 @@ import SKPhotoBrowser
 class ItemDetailViewController: UIViewController {
     
 //MARK: - Property's
-    var request: BuyerRequestData?
+    var request: ItemDetailBuyer?
     var index : Int?
     var Address : String?
     var details:[UIImage] = []
@@ -79,27 +79,27 @@ extension ItemDetailViewController : UITableViewDataSource{
             }
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
-            cell.lblType.text = request?.scrap_type?.scrap_type_name
-            cell.lblColor.text = request?.scrap_color
-            cell.lblApplication.text = request?.application
-            cell.lblScrapForm.text = request?.scrap_form?.scrap_form_name
+            cell.lblType.text = request?.details?.scrap_type?.scrap_type_name
+            cell.lblColor.text = request?.details?.scrap_color
+            cell.lblApplication.text = request?.details?.application
+            cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
             cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
-            
-            cell.lblSupply.text = request?.supply_type
+
+            cell.lblSupply.text = request?.details?.supply_type
             cell.lblWash.text = WashType
             if washType == 1{
                 cell.lblShort.text = "Moisture"
-                cell.lblShortage.text = request?.moisture
+                cell.lblShortage.text = request?.details?.moisture
             }
             else if washType == 0{
-                
-                cell.lblShortage.text = request?.shortage
+
+                cell.lblShortage.text = request?.details?.shortage
             }
             else{
                 print("")
             }
            
-            cell.lblExpectedPrice.text = request?.expected_price
+            cell.lblExpectedPrice.text = request?.price
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
             return cell
@@ -110,7 +110,7 @@ extension ItemDetailViewController : UITableViewDataSource{
                 fatalError("wrong")
                
             }
-            cell.details = request?.product_images
+            cell.details = request?.request_images
             cell.delegate = self
             cell.imageCollectionCell.reloadData()
             return cell
@@ -121,7 +121,7 @@ extension ItemDetailViewController : UITableViewDataSource{
             }
             cell.quantiyLbl.text = request?.quantity_unit?.unit_name
            // cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
-            //cell.tfLocation.text = Address
+            cell.tfLocation.text = Address
             return cell
         }
     }
@@ -144,7 +144,7 @@ extension ItemDetailViewController{
         switch data{
         case .success(let data , let code):
            request = data
-            washType = request?.wash_type ?? 0
+            washType = request?.details?.wash_type ?? 0
             if washType == 1{
                 WashType = "Washed"
             }
@@ -166,9 +166,9 @@ extension ItemDetailViewController{
 extension ItemDetailViewController : ImageShow{
     func tapOnImage(index:Int?){
         showImage.removeAll()
-        if let counts = request?.product_images?.count{
+        if let counts = request?.request_images?.count{
                 for i in 0...counts - 1{
-                    let photo = SKPhoto.photoWithImageURL(request?.product_images?[index ?? 0].image ?? "")
+                    let photo = SKPhoto.photoWithImageURL(request?.request_images?[index ?? 0].image ?? "")
                     photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
                     showImage.append(photo)
                 }

@@ -113,6 +113,9 @@
 		84B73EF3278EBB3500DBEF3D /* TiemposHeadline-RegularItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84B73EDF278EBA8600DBEF3D /* TiemposHeadline-RegularItalic.otf */; };
 		84B73EF4278EBB3800DBEF3D /* TiemposHeadline-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84B73EE1278EBA8700DBEF3D /* TiemposHeadline-Semibold.otf */; };
 		84B73EF5278EBB3C00DBEF3D /* TiemposHeadline-SemiboldItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84B73EE3278EBA8900DBEF3D /* TiemposHeadline-SemiboldItalic.otf */; };
+		84C91ED527EC3E5200F81840 /* RejectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C91ED327EC3E5200F81840 /* RejectionCell.swift */; };
+		84C91ED627EC3E5200F81840 /* RejectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84C91ED427EC3E5200F81840 /* RejectionCell.xib */; };
+		84C91ED827EC7B3100F81840 /* NotificationBuyerHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C91ED727EC7B3100F81840 /* NotificationBuyerHeader.swift */; };
 		84CD1C3927A3D0F1001B5F0D /* Axiforma-Heavy.woff in Resources */ = {isa = PBXBuildFile; fileRef = 84CD1BE927A3D0A4001B5F0D /* Axiforma-Heavy.woff */; };
 		84CD1C3A27A3D0F1001B5F0D /* Axiforma-Heavy.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 84CD1BEA27A3D0A5001B5F0D /* Axiforma-Heavy.woff2 */; };
 		84CD1C3B27A3D0F1001B5F0D /* Axiforma-Italic.eot in Resources */ = {isa = PBXBuildFile; fileRef = 84CD1BEB27A3D0A6001B5F0D /* Axiforma-Italic.eot */; };
@@ -334,6 +337,9 @@
 		84B73EE7278EBA8D00DBEF3D /* TiemposHeadline-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TiemposHeadline-Regular.otf"; sourceTree = "<group>"; };
 		84B73EE8278EBA8E00DBEF3D /* TiemposHeadline-LightItalic.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TiemposHeadline-LightItalic.otf"; sourceTree = "<group>"; };
 		84B73EE9278EBA8F00DBEF3D /* TiemposHeadline-BlackItalic.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TiemposHeadline-BlackItalic.otf"; sourceTree = "<group>"; };
+		84C91ED327EC3E5200F81840 /* RejectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RejectionCell.swift; sourceTree = "<group>"; };
+		84C91ED427EC3E5200F81840 /* RejectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RejectionCell.xib; sourceTree = "<group>"; };
+		84C91ED727EC7B3100F81840 /* NotificationBuyerHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationBuyerHeader.swift; sourceTree = "<group>"; };
 		84CD1BE927A3D0A4001B5F0D /* Axiforma-Heavy.woff */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Axiforma-Heavy.woff"; sourceTree = "<group>"; };
 		84CD1BEA27A3D0A5001B5F0D /* Axiforma-Heavy.woff2 */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Axiforma-Heavy.woff2"; sourceTree = "<group>"; };
 		84CD1BEB27A3D0A6001B5F0D /* Axiforma-Italic.eot */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Axiforma-Italic.eot"; sourceTree = "<group>"; };
@@ -815,6 +821,15 @@
 			path = Tiempos;
 			sourceTree = "<group>";
 		};
+		84C91ED227EC3A2B00F81840 /* RejectionCell */ = {
+			isa = PBXGroup;
+			children = (
+				84C91ED327EC3E5200F81840 /* RejectionCell.swift */,
+				84C91ED427EC3E5200F81840 /* RejectionCell.xib */,
+			);
+			path = RejectionCell;
+			sourceTree = "<group>";
+		};
 		84DC2A84278F14C30023F450 /* ChatCell */ = {
 			isa = PBXGroup;
 			children = (
@@ -998,9 +1013,11 @@
 				84B18D662796A56300008F20 /* RequestCell */,
 				846C32612795452700922046 /* Item Detail */,
 				846CDD7A2790050000C7D581 /* IndividualChatCell */,
+				84C91ED227EC3A2B00F81840 /* RejectionCell */,
 				84A72992279063AD00289716 /* NotificationCell */,
 				84DC2A84278F14C30023F450 /* ChatCell */,
 				842EB36B27B13AFF0084BCEA /* NotificatioheaderCell.swift */,
+				84C91ED727EC7B3100F81840 /* NotificationBuyerHeader.swift */,
 			);
 			path = TableViewCell;
 			sourceTree = "<group>";
@@ -1222,6 +1239,7 @@
 				84CD1C8127A3D0F1001B5F0D /* Axiforma-BlackItalic.eot in Resources */,
 				84CD1C4427A3D0F1001B5F0D /* Axiforma-Book.eot in Resources */,
 				84B73EF2278EBB3200DBEF3D /* TiemposHeadline-Regular.otf in Resources */,
+				84C91ED627EC3E5200F81840 /* RejectionCell.xib in Resources */,
 				84CD1C5427A3D0F1001B5F0D /* Axiforma-BoldItalic.woff2 in Resources */,
 				84CD1C6E27A3D0F1001B5F0D /* Axiforma-SemiBoldItalic.woff2 in Resources */,
 				84B73EF3278EBB3500DBEF3D /* TiemposHeadline-RegularItalic.otf in Resources */,
@@ -1367,6 +1385,7 @@
 				840C758F27A26A840088F69C /* RequestViewController.swift in Sources */,
 				D4E38C7726EE550500037678 /* SignUpBussinessDetails.swift in Sources */,
 				840C75A127A272110088F69C /* ItemDetailViewController.swift in Sources */,
+				84C91ED527EC3E5200F81840 /* RejectionCell.swift in Sources */,
 				840C2850279836E9008BB48E /* TrackCell.swift in Sources */,
 				842EB36E27B286370084BCEA /* RequiredMaterialVc.swift in Sources */,
 				D43D7D7526F8A7A000204F54 /* IteamCell.swift in Sources */,
@@ -1374,6 +1393,7 @@
 				8499431A27C4B7E5005DAE39 /* UploadCell.swift in Sources */,
 				840C759527A26D4E0088F69C /* IndividualViewController.swift in Sources */,
 				84029DE727BE29DF005C7358 /* UploadImageCell.swift in Sources */,
+				84C91ED827EC7B3100F81840 /* NotificationBuyerHeader.swift in Sources */,
 				845D202127BFAC7000914DB6 /* MapVC.swift in Sources */,
 				84A729912790637600289716 /* NotificationVC.swift in Sources */,
 				840C758D27A26A340088F69C /* HomeViewController.swift in Sources */,

@@ -43,6 +43,7 @@ class ProfileVC: UIViewController {
     //MARK: - Action's
     @IBAction func btnEditProfile(_ sender: Any) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "EditProfileViewController") as! EditProfileViewController
+        vc.Details = Details
           self.navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -55,6 +56,7 @@ class ProfileVC: UIViewController {
             break
         case 1:
             let vc = storyboard?.instantiateViewController(withIdentifier: "ContactUsViewController") as! ContactUsViewController
+                vc.Details = Details
                 navigationController?.pushViewController(vc, animated: true)
             break
         case 2:
@@ -86,7 +88,7 @@ class ProfileVC: UIViewController {
     @IBAction func btnLogout(_ sender: Any) {
         clearUserDefaluts()
         let story = UIStoryboard(name: "Main", bundle:nil)
-        let vc = story.instantiateViewController(withIdentifier: "OnboardingVc") as! OnboardingVc
+        let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
         navigationController?.setViewControllers([vc], animated: false)
     }
 }

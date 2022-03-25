@@ -32,6 +32,7 @@ class EditProfileVc: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        txtFldGST.delegate = self
         txtFldPhone.isUserInteractionEnabled = false
         imgView.layer.cornerRadius = 65
       
@@ -95,17 +96,22 @@ extension EditProfileVc{
 extension EditProfileVc{
 func validation() -> Bool{
    
-    guard let scrapType = txtFldname.text, !scrapType.isBlank else{
-        createAlert(title: "Plasso", message: "Select Scrap type")
+    guard let name = txtFldname.text, !name.isBlank else{
+        createAlert(title: "Plasso", message: "Enter Name")
         
         return false
     }
-    guard let color = txtFldEmail.text, !color.isBlank else{
-        createAlert(title: "Plasso", message: "Enter color")
+    guard let email = txtFldEmail.text, !email.isBlank else{
+        createAlert(title: "Plasso", message: "Enter Email")
         return false
     }
-    guard let application = txtFldCompanyName.text, !application.isBlank else{
-        createAlert(title: "Plasso", message: "Select Application")
+    
+    if !txtFldEmail.text!.isValidEmail{
+       createAlert(title: "Plasso", message: "Please Enter valid Email")
+        return false
+    }
+    guard let companyName = txtFldCompanyName.text, !companyName.isBlank else{
+        createAlert(title: "Plasso", message: "Enter Company Name")
         
         return false
     }
@@ -157,3 +163,24 @@ extension EditProfileVc {
              }
         
 }
+
+extension EditProfileVc: UITextFieldDelegate
+{
+func textFieldDidEndEditing(_ textField: UITextField) {
+    if (textField == txtFldGST){
+        if valid(){
+        get_data_from_url()
+        }
+}
+}
+    
+    func valid() -> Bool{
+        guard let Gst = txtFldGST.text, !Gst.isBlank else{
+            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+            return false
+        }
+   return true
+    }
+
+}
+

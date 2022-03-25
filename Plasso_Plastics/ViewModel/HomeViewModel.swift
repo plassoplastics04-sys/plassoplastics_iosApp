@@ -9,10 +9,10 @@ import Foundation
 
 
 struct HomeData: Codable{
-    let products: [BuyerRequestData]?
+   
     let banner: [Banner]?
     let advertisement: [Advertisement]?
-    let buyerRequestData: [BuyerRequestData]?
+    let products: [BuyerRequestData]?
     let rating: [Rating]?
     
 }
@@ -21,21 +21,16 @@ struct Advertisement: Codable{
     
 }
 struct BuyerRequestData: Codable{
-    let id: Int?
-    let scrap_color : String?
-    let application: String?
-    let address : String?
-    let quantity : String?
-    let supply_type : String?
-    let wash_type: Int?
-    let moisture: String?
-    let validity : String?
-    let shortage: String?
+     let id: Int?
+    let quantity : Int?
+//    let price: String?
     let expected_price : String?
-    let product_images : [OrderImage]?
-    let order_images : [OrderImage]?
-    let scrap_type : ScrapType?
-    let scrap_form : ScrapForm?
+    let final_price_seller: String?
+    let validity: String?
+    let  latitude: String?
+    let longitude: String?
+    let details: Details?
+    let request_images : [OrderImage]?
     let quantity_unit : QuantityUnit?
 }
 
@@ -108,7 +103,7 @@ struct status : Codable{
     let latitude, longitude, requested_on, updatedAt: String?
     let scrapFormID: Int?
     let orderType: String?
- 
+    let validity: String?
     let order_image: [SellerProductImage]?
     let request_images: [SellerProductImage]?
     let details : DataDetail?
@@ -162,6 +157,21 @@ struct RequestNow : Codable{
 }
 
 
+struct ItemDetailBuyer : Codable{
+    let id: Int?
+    let quantity : String?
+    let price: String?
+   let expected_price : String?
+   let final_price_seller: String?
+   let validity: String?
+   let  latitude: String?
+   let longitude: String?
+    let details: Details?
+    let request_images : [OrderImage]?
+    let quantity_unit : QuantityUnit?
+}
+
+
 
 class HomeViewModel{
     
@@ -170,6 +180,22 @@ class HomeViewModel{
     func notification(completion: @escaping (NetworkResult<NotificationData>) -> Void){
         
         NetworkManager.instance.request(endPoint: .NotificationSeller,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<NotificationData>) in
+            
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+        
+    }
+    
+    func notificationBuyer(completion: @escaping (NetworkResult<NotificationData>) -> Void){
+        
+        NetworkManager.instance.request(endPoint: .BuyerNotification,method: .get, parameters: nil,showIndicator: true,isBody: false, completion: { (result:NetworkResult<NotificationData>) in
             
             switch result{
             case .success(let data, let code):
@@ -212,8 +238,8 @@ class HomeViewModel{
         let params = ["order_status_type" : type,
                       "scrap_type" : Request.shared.selectedScrapId,
                       "page" : page,
-                      "from_date" : fromDate,
-                      "to_date" : toDate]
+                      "from_date" : Request.shared.FromDate,
+                      "to_date" : Request.shared.FromDate]
         as [String:Any]
         
         NetworkManager.instance.request(endPoint: .StatusSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<statusBuyer>) in
@@ -359,11 +385,11 @@ class HomeViewModel{
     
     
     
-    func BuyerItemDetail(orderDetail: Int?, completion: @escaping (NetworkResult<BuyerRequestData>) -> Void)
+    func BuyerItemDetail(orderDetail: Int?, completion: @escaping (NetworkResult<ItemDetailBuyer>) -> Void)
     {
-        let params = ["product_id": orderDetail] as [String:Any]
+        let params = ["request_id": orderDetail] as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .BuyerItemDetail, parameters: params, showIndicator: true, completion: { (result:NetworkResult<BuyerRequestData>) in
+        NetworkManager.instance.request(endPoint: .BuyerItemDetail, parameters: params, showIndicator: true, completion: { (result:NetworkResult<ItemDetailBuyer>) in
             
             switch result {
             case .success(let data, let code):
@@ -396,6 +422,21 @@ class HomeViewModel{
         })
     }
     
+    func ViewAllBuyer(page:Int?, completion: @escaping (NetworkResult<ViewAll>) -> Void){
+        let params = ["latitude" :  Request.shared.latitude ?? 0.0,
+                      "longitude" : Request.shared.longitude ?? 0.0,
+                      "page" : page] as [String:Any]
+        NetworkManager.instance.request(endPoint: .ViewAllBuyer, parameters: params, showIndicator: true, completion: { (result:NetworkResult<ViewAll>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
     
+}
 }
 

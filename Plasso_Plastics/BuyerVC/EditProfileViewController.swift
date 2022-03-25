@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import Alamofire
 import IBAnimatable
 
 class EditProfileViewController: UIViewController {
@@ -22,15 +23,26 @@ class EditProfileViewController: UIViewController {
     @IBOutlet weak var imgView: UIImageView!
     @IBOutlet weak var viewTopBack: UIView!
     
+    var Details : profiledetail?
+    private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
     
+    var Cname = String()
+    var pan = String()
+    var Getimage : UIImage?
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         initSetup()
+        setValue()
+        tfGst.delegate = self
+        tfNumber.isUserInteractionEnabled = false
         // Do any additional setup after loading the view.
     }
     
 
     @IBAction func btnAddimage(_ sender: Any) {
+        imagePicker.present(from:view)
     }
     
     @IBAction func btnBack(_ sender: Any) {
@@ -38,28 +50,150 @@ class EditProfileViewController: UIViewController {
     }
     
     @IBAction func btnSaveChanges(_ sender: Any) {
+        if validation(){
+        editApi()
+        
+        }
     }
 }
 
 extension EditProfileViewController{
     func initSetup(){
-        tfName.layer.borderWidth = 1
-        tfComapnyName.layer.borderWidth = 1
-        tfEmail.layer.borderWidth = 1
-        tfPan.layer.borderWidth = 1
-        tfGst.layer.borderWidth = 1
+       
         tfName.layer.cornerRadius = 12
         tfComapnyName.layer.cornerRadius = 12
         tfEmail.layer.cornerRadius = 12
         tfPan.layer.cornerRadius = 12
         tfGst.layer.cornerRadius = 12
-        
-        tfName.layer.borderColor = UIColor.init(red: 112/255, green: 112/255, blue: 112/255, alpha: 0.44).cgColor
-        tfComapnyName.layer.borderColor = UIColor.init(red: 112/255, green: 112/255, blue: 112/255, alpha: 0.44).cgColor
-        tfPan.layer.borderColor = UIColor.init(red: 112/255, green: 112/255, blue: 112/255, alpha: 0.44).cgColor
-        tfEmail.layer.borderColor = UIColor.init(red: 112/255, green: 112/255, blue: 112/255, alpha: 0.44).cgColor
-        tfGst.layer.borderColor = UIColor.init(red: 112/255, green: 112/255, blue: 112/255, alpha: 0.44).cgColor
-        
+        imgView.layer.cornerRadius = 65
         
     }
+    func setValue(){
+        tfName.text = Details?.name
+        tfNumber.text = String(Details?.mobile_no ?? 0)
+        tfEmail.text = Details?.email
+        tfComapnyName.text = Details?.company_name
+        tfPan.text = Details?.pan_no
+        tfGst.text = Details?.gst_no
+        imgView.kf.setImage(with: URL(string: "\(Details?.image ?? "")"), placeholder: nil, options: nil)
+    }
+    }
+    
+
+
+
+extension EditProfileViewController: ImagePickerDelegate{
+    func didSelect(image: UIImage?) {
+        self.imgView.image = image
+        Getimage = image
+        
+    }
+
 }
+extension EditProfileViewController{
+    func editApi(){
+        ProfileViewModel.shared.editProfileBuyer(name: tfName.text, email: tfEmail.text, number: tfNumber.text, gstno: tfGst.text, panno: tfPan.text, companyName: tfComapnyName.text, profile: Getimage){
+            [unowned self] data in
+            switch data{
+            case .success(let order , let code):
+               popup()
+                break
+            case .failure(_):
+                break
+            }
+            
+        }
+    }
+}
+
+extension EditProfileViewController{
+func validation() -> Bool{
+   
+    guard let name = tfName.text, !name.isBlank else{
+        createAlert(title: "Plasso", message: "Enter Name")
+        
+        return false
+    }
+    guard let email = tfEmail.text, !email.isBlank else{
+        createAlert(title: "Plasso", message: "Enter Email")
+        return false
+    }
+    if !tfEmail.text!.isValidEmail{
+       createAlert(title: "Plasso", message: "Please Enter valid Email")
+        return false
+    }
+    guard let companyName = tfComapnyName.text, !companyName.isBlank else{
+        createAlert(title: "Plasso", message: "Enter Company Name")
+        
+        return false
+    }
+    if(tfGst.text == ""){
+        return true
+    }
+    else{
+        if (tfPan.text != pan){
+            createAlert(title: "Plasso", message: "Enter Valid Pan")
+            return false
+        }
+        else if(tfComapnyName.text != Cname) {
+            createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
+            return false
+
+        }
+        else{
+            return true
+        }
+    }
+}
+}
+
+extension EditProfileViewController {
+    func get_data_from_url()
+     {
+         let urlString = "https://appyflow.in/api/verifyGST?gstNo=\(tfGst.text ?? "")&key_secret=Wyw3af2fKHUtbfFBziOyv4XZIVR2"
+             Alamofire.request(urlString, method: .get, parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
+
+                 print(resposeData.result.value as Any)
+                 
+                 if let responseDict : NSDictionary = resposeData.result.value as? NSDictionary{
+                     
+                     let error = responseDict.value(forKey: "error") ?? 0
+                     let message = responseDict.value(forKey: "message") ?? ""
+                        let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
+                         print("contentInfo:---->",contentInfo)
+                         let contentDict = contentInfo
+                        // print(contentInfo?["lgnm"])
+                         self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                         self.pan = contentInfo?["panNo"] as? String ?? ""
+                     
+                     if error as? Int == 1{
+                         self.createAlert(title: "Plasso", message: message as! String)
+                     }
+                     
+                 }
+                 }
+             }
+        
+}
+
+
+extension EditProfileViewController: UITextFieldDelegate
+{
+func textFieldDidEndEditing(_ textField: UITextField) {
+    if (textField == tfGst){
+        if valid(){
+        get_data_from_url()
+        }
+}
+}
+    
+    func valid() -> Bool{
+        guard let Gst = tfGst.text, !Gst.isBlank else{
+            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+            return false
+        }
+   return true
+    }
+
+}
+

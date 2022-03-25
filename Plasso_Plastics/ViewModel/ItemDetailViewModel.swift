@@ -10,16 +10,16 @@ import UIKit
 
 struct RequestDetail : Codable{
     let id: Int?
-    
     let quantity: String?
     let quantity_unit_id: Int?
     let price: String?
     let expected_price: String?
     let final_price_buyer: String?
     let final_price_seller: String?
+    let rejected_at : String?
     let requestStatus : Requeststatus?
-    let order_image: [SellerProductImage]?
     let request_images: [SellerProductImage]?
+    let order_image: [SellerProductImage]?
     let details : Details?
     let quantity_unit: Quantity?
 }
@@ -52,6 +52,23 @@ class ItemDetailViewModel{
     private init(){}
     
     func RequestDetail(type: Int?, id: Int?,completion: @escaping (NetworkResult<RequestDetail>) -> Void){
+        
+        let params = ["order_status_type" : type,
+                      "request_id": id ]
+        as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .SellerRequestDetail, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestDetail>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
+    func RequestDetailBuyer(type: Int?, id: Int?,completion: @escaping (NetworkResult<RequestDetail>) -> Void){
         
         let params = ["order_status_type" : type,
                       "request_id": id ]

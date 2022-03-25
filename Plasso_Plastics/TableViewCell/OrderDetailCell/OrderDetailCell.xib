@@ -114,33 +114,45 @@
                                             <constraint firstAttribute="height" constant="1" id="QIR-dW-mZf"/>
                                         </constraints>
                                     </view>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Valid till 20 Aug 2021" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Zt-DO-Ax3">
-                                        <rect key="frame" x="107.5" y="128" width="110.5" height="13"/>
-                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="11"/>
-                                        <color key="textColor" red="0.50588235294117645" green="0.50588235294117645" blue="0.50588235294117645" alpha="1" colorSpace="calibratedRGB"/>
-                                        <nil key="highlightedColor"/>
-                                        <size key="shadowOffset" width="0.0" height="0.0"/>
-                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nAl-2y-WOK">
+                                        <rect key="frame" x="0.0" y="116" width="325" height="35"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Valid till 20 Aug 2021" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Zt-DO-Ax3">
+                                                <rect key="frame" x="107.5" y="12" width="110.5" height="11"/>
+                                                <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="11"/>
+                                                <color key="textColor" red="0.50588235294117645" green="0.50588235294117645" blue="0.50588235294117645" alpha="1" colorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                                <size key="shadowOffset" width="0.0" height="0.0"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                        <constraints>
+                                            <constraint firstItem="5Zt-DO-Ax3" firstAttribute="centerX" secondItem="nAl-2y-WOK" secondAttribute="centerX" id="a4f-FI-fmz"/>
+                                            <constraint firstAttribute="height" constant="35" id="eBq-kZ-zbt"/>
+                                            <constraint firstItem="5Zt-DO-Ax3" firstAttribute="centerY" secondItem="nAl-2y-WOK" secondAttribute="centerY" id="riQ-qQ-h3A"/>
+                                        </constraints>
+                                    </view>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="clR-cA-m94" firstAttribute="top" secondItem="aa4-aE-w88" secondAttribute="top" constant="10" id="02K-R3-n6J"/>
+                                    <constraint firstItem="nAl-2y-WOK" firstAttribute="leading" secondItem="aa4-aE-w88" secondAttribute="leading" id="17z-4u-BjJ"/>
+                                    <constraint firstItem="nAl-2y-WOK" firstAttribute="top" secondItem="4sT-mU-lFa" secondAttribute="bottom" id="7fE-fq-xT0"/>
                                     <constraint firstItem="MVp-Aq-15Y" firstAttribute="leading" secondItem="IEK-Ii-UhS" secondAttribute="leading" id="Cw0-1y-xCd"/>
                                     <constraint firstAttribute="trailing" secondItem="4sT-mU-lFa" secondAttribute="trailing" id="F7c-DU-PBy"/>
                                     <constraint firstItem="MVp-Aq-15Y" firstAttribute="top" secondItem="aa4-aE-w88" secondAttribute="top" constant="20" id="HmU-gn-M3i"/>
-                                    <constraint firstAttribute="bottom" secondItem="5Zt-DO-Ax3" secondAttribute="bottom" constant="10" id="Inb-pp-ygi"/>
+                                    <constraint firstAttribute="trailing" secondItem="nAl-2y-WOK" secondAttribute="trailing" id="I4Y-II-b4P"/>
                                     <constraint firstItem="9ix-CO-D2W" firstAttribute="top" secondItem="dix-u4-snI" secondAttribute="bottom" constant="4" id="TL1-kP-oSz"/>
                                     <constraint firstItem="dix-u4-snI" firstAttribute="leading" secondItem="9ix-CO-D2W" secondAttribute="leading" id="aey-xF-MUv"/>
                                     <constraint firstItem="MVp-Aq-15Y" firstAttribute="leading" secondItem="clR-cA-m94" secondAttribute="trailing" constant="5" id="bru-RD-Nf3"/>
+                                    <constraint firstAttribute="bottom" secondItem="nAl-2y-WOK" secondAttribute="bottom" id="egE-Cp-ekb"/>
                                     <constraint firstItem="IEK-Ii-UhS" firstAttribute="leading" secondItem="dix-u4-snI" secondAttribute="leading" id="fbu-Bh-vE8"/>
                                     <constraint firstItem="4sT-mU-lFa" firstAttribute="top" secondItem="clR-cA-m94" secondAttribute="bottom" constant="10" id="hV6-Ec-Aql"/>
                                     <constraint firstItem="IEK-Ii-UhS" firstAttribute="top" secondItem="MVp-Aq-15Y" secondAttribute="bottom" constant="4" id="lT4-4d-zdy"/>
                                     <constraint firstItem="IEK-Ii-UhS" firstAttribute="trailing" secondItem="dix-u4-snI" secondAttribute="trailing" id="lrZ-aV-VIp"/>
                                     <constraint firstItem="9ix-CO-D2W" firstAttribute="trailing" secondItem="dix-u4-snI" secondAttribute="trailing" id="mI9-SM-YHV"/>
-                                    <constraint firstItem="5Zt-DO-Ax3" firstAttribute="centerX" secondItem="aa4-aE-w88" secondAttribute="centerX" id="omY-qm-4DV"/>
                                     <constraint firstItem="4sT-mU-lFa" firstAttribute="leading" secondItem="aa4-aE-w88" secondAttribute="leading" id="pIV-5e-a30"/>
                                     <constraint firstItem="clR-cA-m94" firstAttribute="leading" secondItem="aa4-aE-w88" secondAttribute="leading" constant="15" id="svK-09-iCk"/>
-                                    <constraint firstItem="5Zt-DO-Ax3" firstAttribute="top" secondItem="4sT-mU-lFa" secondAttribute="bottom" constant="12" id="tAp-LL-DKd"/>
                                     <constraint firstItem="MVp-Aq-15Y" firstAttribute="trailing" secondItem="IEK-Ii-UhS" secondAttribute="trailing" id="uva-xj-kQk"/>
                                     <constraint firstItem="dix-u4-snI" firstAttribute="top" secondItem="IEK-Ii-UhS" secondAttribute="bottom" constant="15" id="wGT-6P-pdO"/>
                                 </constraints>
@@ -164,6 +176,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="heightViewBottom" destination="eBq-kZ-zbt" id="jqM-gD-K3u"/>
                 <outlet property="img" destination="clR-cA-m94" id="6MF-OC-vxG"/>
                 <outlet property="lblAmount" destination="l4v-hB-LbS" id="xi6-CG-b8X"/>
                 <outlet property="lblDate" destination="B5F-YV-oG8" id="GE6-xI-Z6R"/>
@@ -172,6 +185,8 @@
                 <outlet property="lblweight" destination="BAG-Nc-77Z" id="wYe-bt-Psy"/>
                 <outlet property="mainView" destination="kKb-Em-0yA" id="qsT-f3-2Cb"/>
                 <outlet property="viewBack" destination="aa4-aE-w88" id="OQ6-fh-u0V"/>
+                <outlet property="viewBackValid" destination="nAl-2y-WOK" id="93o-af-MEv"/>
+                <outlet property="viewbottom" destination="4sT-mU-lFa" id="kj4-7y-CEP"/>
             </connections>
             <point key="canvasLocation" x="168.84057971014494" y="133.59375"/>
         </tableViewCell>

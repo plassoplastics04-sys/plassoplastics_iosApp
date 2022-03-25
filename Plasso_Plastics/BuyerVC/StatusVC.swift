@@ -13,25 +13,43 @@ class StatusVC: UIViewController {
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var segments: CustomSegmentedControl!
     
+    
+    
     var selectedSegment = Int()
     var title_text = String()
     var requestType = 1
     var pageCount = 1
     var statusarray = [status]()
- //   var reversedNames = [status]()
     var testData : statusBuyer?
     var isLoadingList : Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
-        hitApi()
+     
     }
-    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        Request.shared.selectedScrapId.removeAll()
+        Request.shared.selectedScrap.removeAll()
+        Request.shared.FromDate = ""
+        Request.shared.toDate = ""
+        statusarray.removeAll()
+      //  reversedNames.removeAll()
+        pageCount = 1
+        hitApi()
+        
+
+    }
 
    
     @IBAction func btnFilter(_ sender: Any) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterViewController") as! FilterViewController
+        vc.callBack = {
+            self.statusarray.removeAll()
+            self.pageCount = 1
+            self.hitApi()
+        }
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }
@@ -41,6 +59,10 @@ class StatusVC: UIViewController {
         {
             requestType = 1
             pageCount = 1
+            Request.shared.selectedScrapId.removeAll()
+            Request.shared.selectedScrap.removeAll()
+            Request.shared.FromDate = ""
+            Request.shared.toDate = ""
             statusarray.removeAll()
            // reversedNames.removeAll()
             hitApi()
@@ -52,8 +74,12 @@ class StatusVC: UIViewController {
            
             requestType = 2
             pageCount = 1
+            Request.shared.selectedScrapId.removeAll()
+            Request.shared.selectedScrap.removeAll()
+            Request.shared.FromDate = ""
+            Request.shared.toDate = ""
             statusarray.removeAll()
-          //  reversedNames.removeAll()
+          //reversedNames.removeAll()
             hitApi()
             self.segments.selectedSegmentTintColor = #colorLiteral(red: 0.9647058824, green: 0.9647058824, blue: 0.9843137255, alpha: 1)
         }
@@ -86,6 +112,19 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
        cell.viewBack.layer.cornerRadius = 16.0
         cell.viewBack.dropShadows()
         cell.contentView.backgroundColor = .clear
+        if statusarray[indexPath.row].validity == ""{
+            cell.viewBackValid.isHidden = true
+            cell.heightViewBottom.constant = 0.1
+            cell.viewbottom.isHidden = true
+        } else {
+            
+            cell.viewBackValid.isHidden = false
+            cell.viewbottom.isHidden = false
+            cell.heightViewBottom.constant = 35
+            
+            cell.lblValidDate.text = statusarray[indexPath.row].validity
+            
+        }
         cell.lblweight.text = statusarray[indexPath.row].quantity ?? ""
         cell.lblAmount.text = statusarray[indexPath.row].price
          cell.lblType.text = statusarray[indexPath.row].details?.scrap_type?.scrap_type_name
@@ -96,6 +135,7 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
             cell.img.image = UIImage(named: "Mask Group 20")
         }
         return cell
+        
     }
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return  UITableView.automaticDimension
@@ -104,6 +144,8 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = ( self.storyboard?.instantiateViewController(withIdentifier: "RequestDetailViewController") as? RequestDetailViewController)!
         vc.hidesBottomBarWhenPushed = true
+        vc.Id = statusarray[indexPath.row].id ?? 0
+        vc.type =  requestType
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
     }
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
@@ -133,8 +175,8 @@ extension StatusVC{
                     for i in 0...count - 1{
                         self.statusarray.append((data?.data?[i])!)
                     }
-                   // statusarray = Array(reversedNames.reversed())
                 }
+                isLoadingList = false
                 tblView.reloadData()
                 break
             case .failure(_):

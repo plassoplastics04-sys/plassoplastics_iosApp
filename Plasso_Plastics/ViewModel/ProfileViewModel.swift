@@ -59,12 +59,12 @@ class ProfileViewModel{
                       "company_name" : companyName,
                       "pan_no" : panno,
                       "mobile_no": number,
-                      "gst_no" : gstno] as [String:Any]
+                      "gst_no" : gstno]
         if let image = profile{
                    imagesArray.append(image)
                }
         
-        NetworkManager.instance.multipart(endpoint: .editProfileSeller, parameters: params, images: imagesArray, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+        NetworkManager.instance.multipart(endpoint: .editProfileSeller, parameters: params as [String : Any] , images: imagesArray, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
             switch result{
                 
             case .success(let data, let code):
@@ -91,4 +91,31 @@ class ProfileViewModel{
         })
     }
     
+    func editProfileBuyer(name: String?, email: String?,number: String?, gstno:String?, panno: String?, companyName: String?,profile:UIImage?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
+        
+        var imagesArray = [UIImage]()
+        let params = ["name" : name,
+                      "email" : email,
+                      "company_name" : companyName,
+                      "pan_no" : panno,
+                      "mobile_no": number,
+                      "gst_no" : gstno]
+        if let image = profile{
+                   imagesArray.append(image)
+               }
+        
+        NetworkManager.instance.multipart(endpoint: .BuyerEditProfile, parameters: params as [String : Any], images: imagesArray, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+            switch result{
+                
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                
+                break
+            }
+        })
+    
+    
+    
+}
 }

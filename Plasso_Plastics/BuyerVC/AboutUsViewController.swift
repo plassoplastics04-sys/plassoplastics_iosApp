@@ -59,7 +59,7 @@ extension AboutUsViewController{
         AuthenticationViewModel.shared.AboutUs(Type: 2, Content_type: setValue){
             [unowned self] data in
             switch data{
-            case .success(let data , let code):
+            case .success(let data , _):
                 SetData = data
                 DataSet()
                 break
@@ -72,6 +72,6 @@ extension AboutUsViewController{
     
 func DataSet(){
         webView.loadHTMLString(SetData?.content ?? "", baseURL: nil)
-        lblDate.text  = "\("Last update on") \(SetData?.updated_on ?? "")" ?? ""
+    lblDate.text  = "\("Last update on") \(SetData?.updated_on ?? "")"
     }
 }

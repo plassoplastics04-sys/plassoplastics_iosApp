@@ -17,7 +17,9 @@ class OrderDetailCell: UITableViewCell {
     @IBOutlet weak var lblDate: UILabel!
     @IBOutlet weak var lblweight: UILabel!
     @IBOutlet weak var lblValidDate: UILabel!
-    
+    @IBOutlet weak var viewbottom: UIView!
+    @IBOutlet weak var viewBackValid: UIView!
+    @IBOutlet weak var heightViewBottom: NSLayoutConstraint!
     
     
     
@@ -25,6 +27,7 @@ class OrderDetailCell: UITableViewCell {
         super.awakeFromNib()
         mainView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         img.layer.cornerRadius = 8
+        viewBackValid.roundLowerBothCorner(cornerRadius: 12)
         // Initialization code
     }
 

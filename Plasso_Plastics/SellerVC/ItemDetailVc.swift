@@ -71,63 +71,63 @@ extension ItemDetailVc : UITableViewDataSource{
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-        if indexPath.row == 0
-        {
+//        if indexPath.row == 0
+//        {
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
                 fatalError("wrong")
             }
-            cell.lblType.text = request?.scrap_type?.scrap_type_name
-            cell.lblColor.text = request?.scrap_color
-            cell.lblApplication.text = request?.application
-            cell.lblScrapForm.text = request?.scrap_form?.scrap_form_name
-            cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
-            
-            cell.lblSupply.text = request?.supply_type
-            cell.lblWash.text = WashType
-            if washType == 1{
-                cell.lblShort.text = "Moisture"
-                cell.lblShortage.text = request?.moisture
-            }
-            else if washType == 0{
-                cell.lblShortage.text = request?.shortage
-            }
-            else{
-                print("")
-            }
-            cell.lblExpectedPrice.text = request?.expected_price
-            cell.StackFinalPrice.isHidden = true
-            cell.StackYourPrice.isHidden = true
+//            cell.lblType.text = request?.details?.scrap_type?.scrap_type_name
+//            cell.lblColor.text = request?.details?.scrap_color
+//            cell.lblApplication.text = request?.details?.application
+//            cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
+//            cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
+//
+//            cell.lblSupply.text = request?.details?.supply_type
+//            cell.lblWash.text = WashType
+//            if washType == 1{
+//                cell.lblShort.text = "Moisture"
+//                cell.lblShortage.text = request?.details?.moisture
+//            }
+//            else if washType == 0{
+//                cell.lblShortage.text = request?.details?.shortage
+//            }
+//            else{
+//                print("")
+//            }
+//            cell.lblExpectedPrice.text = request?.expected_price
+//            cell.StackFinalPrice.isHidden = true
+//            cell.StackYourPrice.isHidden = true
+//            return cell
+//        }
+//        else if indexPath.row == 1
+//        {
+//            guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
+//                fatalError("wrong")
+//            }
+//            cell.delegate = self
+//            cell.details = request?.request_images
+//            cell.imageCollectionCell.reloadData()
+//
+//            return cell
+//        }
+//        else if indexPath.row == 2{
+//            guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
+//                fatalError("wrong")
+//            }
+//            cell.quantiyLbl.text = request?.quantity_unit?.unit_name
+//            cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
+//            cell.tfLocation.text = Address
+//            return cell
+//        }
+//        else{
+//            guard let cell = tableView.dequeueReusableCell(withIdentifier: "UploadImageCell", for: indexPath) as? UploadImageCell else {
+//                fatalError("wrong")
+//            }
+//            cell.imgArray = details
+//
             return cell
         }
-        else if indexPath.row == 1
-        {
-            guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
-                fatalError("wrong")
-            }
-            cell.delegate = self
-            cell.details = request?.order_images
-            cell.imageCollectionCell.reloadData()
-         
-            return cell
-        }
-        else if indexPath.row == 2{
-            guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
-                fatalError("wrong")
-            }
-            cell.quantiyLbl.text = request?.quantity_unit?.unit_name
-            cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
-            cell.tfLocation.text = Address
-            return cell
-        }
-        else{
-            guard let cell = tableView.dequeueReusableCell(withIdentifier: "UploadImageCell", for: indexPath) as? UploadImageCell else {
-                fatalError("wrong")
-            }
-            cell.imgArray = details
-           
-            return cell
-        }
-    }
+    
     
 @objc func AddLocation(){
     let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
@@ -135,6 +135,7 @@ extension ItemDetailVc : UITableViewDataSource{
     self.navigationController?.pushViewController(vc, animated: true)
     }
 }
+
 
 
 extension ItemDetailVc{
@@ -145,7 +146,7 @@ extension ItemDetailVc{
             switch data{
             case .success(let data , let code):
                request = data
-                washType = request?.wash_type
+              //  washType = request?.details?.wash_type
                 if washType == 1{
                     WashType = "Washed"
                 }else {
@@ -260,18 +261,18 @@ extension ItemDetailVc: CallBack{
     }
 }
 
-extension ItemDetailVc : ImageShow{
-    func tapOnImage(index:Int?){
-        showImage.removeAll()
-        if let counts = request?.order_images?.count{
-                for i in 0...counts - 1{
-                    let photo = SKPhoto.photoWithImageURL(request?.order_images?[index ?? 0].image ?? "")
-                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
-                    showImage.append(photo)
-                }
-            }
-            let browser = SKPhotoBrowser(photos: showImage)
-            browser.initializePageIndex(index ?? 0)
-            present(browser, animated: true, completion: {})
-    }
-}
+//extension ItemDetailVc : ImageShow{
+//    func tapOnImage(index:Int?){
+//        showImage.removeAll()
+//        if let counts = request?.request_images?.count{
+//                for i in 0...counts - 1{
+//                    let photo = SKPhoto.photoWithImageURL(request?.request_images?[index ?? 0].image ?? "")
+//                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+//                    showImage.append(photo)
+//                }
+//            }
+//            let browser = SKPhotoBrowser(photos: showImage)
+//            browser.initializePageIndex(index ?? 0)
+//            present(browser, animated: true, completion: {})
+//    }
+//}

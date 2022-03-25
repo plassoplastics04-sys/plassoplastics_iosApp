@@ -13,6 +13,7 @@ import DropDown
 class FilterVc: UIViewController, UITextFieldDelegate {
 
     //MARK: = Outlet's
+    @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var tfScrapType: AnimatableTextField!
     @IBOutlet weak var tfFromDate: AnimatableTextField!
     @IBOutlet weak var tfTodate: AnimatableTextField!
@@ -39,6 +40,7 @@ class FilterVc: UIViewController, UITextFieldDelegate {
         dropDown()
         createDatePicker()
         toDatePicker()
+        viewBack.roundUpperBothCorner(cornerRadius: 30)
         tfTodate.delegate = self
         tfFromDate.text = Request.shared.FromDate
         tfTodate.text =  Request.shared.toDate
@@ -163,7 +165,7 @@ func createDatePicker()
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
-        formatter.dateFormat = "dd/MM/YY"
+        formatter.dateFormat = "dd MMM yyyy"
         formatter.locale = Locale(identifier: "en")
         print(datePicker.date)
         let dateString = formatter.string(from: datePicker.date)
@@ -177,7 +179,7 @@ func createDatePicker()
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
-        formatter.dateFormat = "dd/MM/YY"
+        formatter.dateFormat = "dd MMM yyyy"
         formatter.locale = Locale(identifier: "en")
         print(datePicker.date)
         let toDate = formatter.string(from: datePicker.date)

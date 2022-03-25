@@ -9,15 +9,20 @@ import UIKit
 
 class ViewAllVC: UIViewController {
     
-    var DataArray = [BuyerRequestData]()
+  
 
     @IBOutlet weak var AllCollectionView: UICollectionView!
     @IBOutlet weak var viewBack: UIView!
+    
+    var DataArray = [BuyerRequestData]()
+    var testData : ViewAll?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        hitapi()
         AllCollectionView.delegate = self
         AllCollectionView.dataSource = self
-        // Do any additional setup after loading the view.
+        AllCollectionView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
     }
     
 
@@ -37,22 +42,21 @@ extension ViewAllVC : UICollectionViewDelegate , UICollectionViewDataSource, UIC
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "ViewAllCell", for: indexPath) as? ViewAllCell else{
             fatalError("wrong")
             }
-//        cell.lblColor.text = DataArray[indexPath.row].scrap_color
-//        cell.lblQuantity.text = DataArray[indexPath.row].quantity
-//        cell.lblType.text = DataArray[indexPath.row].scrap_type?.scrap_type_name
-//        cell.imgView.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].order_images?[0].image ?? "")"), placeholder: nil, options: nil)
-//
+        cell.lblColor.text = DataArray[indexPath.row].details?.scrap_color
+        cell.lblQuantity.text = String(DataArray[indexPath.row].quantity ?? 0)
+        cell.lblType.text = DataArray[indexPath.row].details? .scrap_type?.scrap_type_name
+        cell.imgView.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         return cell
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
        let size = (collectionView.frame.size.width - 20) / 2
        let height = (collectionView.frame.size.height)
-       return CGSize(width: size, height: 226)
+       return CGSize(width: size, height: 250)
    }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
-        return 10
+        return 20
     }
     
     
@@ -66,6 +70,34 @@ extension ViewAllVC : UICollectionViewDelegate , UICollectionViewDataSource, UIC
 
    }
 }
+
+
+extension ViewAllVC{
+    
+    func hitapi(){
+        HomeViewModel.shared.ViewAllBuyer(page: 1){
+            [unowned self] data in
+            switch data{
+            case .success(let data , _):
+                testData = data
+                
+                if let count = data?.data?.count , count > 0{
+                    for i in 0...count - 1{
+                    self.DataArray.append((data?.data?[i])!)
+                    }
+                }
+              //  isLoadingList = false
+                AllCollectionView.reloadData()
+                break
+            case .failure(_):
+                break
+            }
+        }
+        }
+    }
+
+
+
 
 
 

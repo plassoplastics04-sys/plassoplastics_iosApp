@@ -31,6 +31,10 @@ struct postRequest : Codable{
     
 }
 
+struct Ratings : Codable{
+    
+}
+
 class RequestViewModel{
     
     
@@ -147,5 +151,25 @@ class RequestViewModel{
                 break
             }
         })
+    }
+    
+    func Rating(id :Int?, scrap :Int?, Quantity :Int?, delivery :Int?, other :Int?, query :String? ,completion: @escaping (NetworkResult<Ratings>) -> Void){
+        let params = ["transaction" : scrap,
+                      "quality_of_order" : Quantity,
+                      "delivery" : delivery,
+                      "others" : other,
+                      "review" : query,
+                      "request_id" : id
+                     ] as [String:Any]
+    
+        NetworkManager.instance.request(endPoint: .Rating,  parameters: params,  showIndicator: true, completion: {  (result:NetworkResult<Ratings>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+            case .failure( _):
+                break
+            }
+        })
+        
     }
 }

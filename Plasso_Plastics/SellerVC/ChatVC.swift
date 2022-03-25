@@ -23,11 +23,17 @@ class ChatVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        hitApi()
+       
         lblMsg.isHidden = true
         imgmsg.isHidden = true
         // Do any additional setup after loading the view.
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        details.removeAll()
+        hitApi()
+    }
+    
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }

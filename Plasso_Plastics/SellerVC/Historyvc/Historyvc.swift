@@ -27,15 +27,18 @@ class Historyvc: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
-        hitApi()
+        HistoryArray.removeAll()
+        //hitApi()
 //        Request.shared.selectedScrapId.removeAll()
 //        Request.shared.selectedScrap.removeAll()
-//        Request.shared.FromDate = ""
-//        Request.shared.toDate = ""
+        Request.shared.FromDate = ""
+        Request.shared.toDate = ""
        
     }
     override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(false)
+        super.viewWillAppear(true)
+      HistoryArray.removeAll()
+        hitApi()
         Request.shared.selectedScrapId.removeAll()
         Request.shared.selectedScrap.removeAll()
         Request.shared.FromDate = ""
@@ -143,7 +146,6 @@ extension Historyvc {
             case .success(let data , let code):
                 testData = data
                // HistoryArray.removeAll()
-                //reversed.removeAll()
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
                         self.HistoryArray.append((data?.data?[i])!)

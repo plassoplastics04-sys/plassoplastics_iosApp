@@ -41,7 +41,7 @@ class IndividualChatVC: UIViewController {
     
     @IBAction func btnBack(_ sender: Any) {
         popup()
-        hitApi()
+       
     }
     func scrollToBottom()
         {

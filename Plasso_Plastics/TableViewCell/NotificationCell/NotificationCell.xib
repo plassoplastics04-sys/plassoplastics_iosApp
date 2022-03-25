@@ -61,17 +61,27 @@
                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64570829884105962" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="meJ-PD-Wwr">
+                                        <rect key="frame" x="66" y="99" width="307" height="1"/>
+                                        <color key="backgroundColor" red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="0.5" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="1" id="uL4-iO-9oU"/>
+                                        </constraints>
+                                    </view>
                                 </subviews>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
                                     <constraint firstItem="HSs-6y-zKh" firstAttribute="top" secondItem="H7X-8h-nej" secondAttribute="top" constant="17" id="0fg-aa-q9x"/>
+                                    <constraint firstAttribute="trailing" secondItem="meJ-PD-Wwr" secondAttribute="trailing" id="PLB-Pa-HAe"/>
                                     <constraint firstItem="HSs-6y-zKh" firstAttribute="leading" secondItem="H7X-8h-nej" secondAttribute="leading" constant="6" id="Vr8-zf-2eL"/>
                                     <constraint firstItem="X1w-Ri-5hT" firstAttribute="top" secondItem="KeG-v5-alp" secondAttribute="bottom" constant="12" id="WQy-Hd-0IZ"/>
                                     <constraint firstItem="KeG-v5-alp" firstAttribute="leading" secondItem="HSs-6y-zKh" secondAttribute="trailing" constant="6" id="XNq-UB-pTs"/>
+                                    <constraint firstAttribute="bottom" secondItem="meJ-PD-Wwr" secondAttribute="bottom" id="ecG-uD-cPD"/>
                                     <constraint firstItem="KeG-v5-alp" firstAttribute="top" secondItem="HSs-6y-zKh" secondAttribute="top" constant="10" id="ixK-po-8VZ"/>
                                     <constraint firstAttribute="trailing" secondItem="KeG-v5-alp" secondAttribute="trailing" constant="36" id="q0B-zh-XUF"/>
                                     <constraint firstAttribute="bottom" secondItem="X1w-Ri-5hT" secondAttribute="bottom" constant="16" id="tIU-zX-RTO"/>
                                     <constraint firstItem="X1w-Ri-5hT" firstAttribute="leading" secondItem="KeG-v5-alp" secondAttribute="leading" id="vsr-9d-9ho"/>
+                                    <constraint firstItem="meJ-PD-Wwr" firstAttribute="leading" secondItem="KeG-v5-alp" secondAttribute="leading" id="wRa-Jc-jMv"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -93,6 +103,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="BootomView" destination="meJ-PD-Wwr" id="1wB-IJ-oWy"/>
                 <outlet property="lblMessage" destination="6Yb-vs-qPd" id="yKm-Jk-rTO"/>
                 <outlet property="lblTime" destination="X1w-Ri-5hT" id="vSw-16-pxu"/>
                 <outlet property="viewBack" destination="H7X-8h-nej" id="NgI-Lu-Vfe"/>
