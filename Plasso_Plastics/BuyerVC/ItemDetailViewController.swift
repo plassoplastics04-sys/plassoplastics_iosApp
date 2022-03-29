@@ -23,6 +23,7 @@ class ItemDetailViewController: UIViewController {
     var Quantity : String?
     var price: String?
     var showImage = [SKPhoto]()
+    var callMain:(()->())?
     
 //MARK: - Outlet's
     @IBOutlet weak var viewTopBack: UIView!
@@ -41,6 +42,11 @@ class ItemDetailViewController: UIViewController {
 //MARK: - Action's
     @IBAction func btnBack(_ sender: Any) {
         popup()
+    }
+    
+    @IBAction func btnRequestNow(_ sender: Any) {
+        self.callMain?()
+  
     }
     
 }
@@ -119,20 +125,25 @@ extension ItemDetailViewController : UITableViewDataSource{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
                 fatalError("wrong")
             }
+            self.callMain = {
+//                print("checking")
+                if self.validation(price: cell.lblPrice.text , Quantity: cell.lblQuantity.text, locationText: cell.tfLocation.text){
+                    self.ApiHit()
+                }
+                
+            }
             cell.quantiyLbl.text = request?.quantity_unit?.unit_name
-           // cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
+           cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
             cell.tfLocation.text = Address
             return cell
         }
     }
     
-//    @objc func AddLocation(){
-//        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
-//        vc.delegate = self
-//        self.navigationController?.pushViewController(vc, animated: true)
-//        }
-    
-    
+    @objc func AddLocation(){
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
+        vc.delegate = self
+        self.navigationController?.pushViewController(vc, animated: true)
+        }
 }
 
 //MARK: - Extension Api
@@ -159,6 +170,60 @@ extension ItemDetailViewController{
         }
         
     }
+    }
+    func ApiHit(){
+    HomeViewModel.shared.RequestnowBuyer(orderid: String(index ?? 0)){
+        [unowned self] data in
+        
+        
+        switch data{
+            
+            case .success(let data , let code):
+        if code == 200{
+        let alertView = UIAlertController(title: "Plasso", message:"Request Sent Successfully", preferredStyle: .alert)
+        let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+            self.popup()
+      
+        })
+        alertView.addAction(action)
+        self.present(alertView, animated: true, completion: nil)
+        }
+        else if code == 400 {
+            let alertView = UIAlertController(title: "Plasso", message: "Already respond on this order", preferredStyle: .alert)
+            let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                self.popup()
+          
+            })
+            alertView.addAction(action)
+            self.present(alertView, animated: true, completion: nil)
+        }
+            break
+        case .failure(_):
+            break
+    }
+}
+}
+    func validation(price:String?,Quantity:String?,locationText:String?) -> Bool{
+        guard let priceText = price, !priceText.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter price")
+            return false
+        }
+        guard let QuantityText = Quantity, !QuantityText.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter Quantity")
+            return false
+        }
+        guard let location = locationText, !location.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter Location")
+            return false
+        }
+        return true
+    }
+}
+extension ItemDetailViewController: DataSet{
+    func sendData(myData: String) {
+        Address = myData
+        tbleView.reloadData()
+        
     }
 }
 

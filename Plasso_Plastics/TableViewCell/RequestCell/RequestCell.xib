@@ -32,7 +32,7 @@
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Mask Group 20-1" translatesAutoresizingMaskIntoConstraints="NO" id="aW2-Xw-cXQ">
                                         <rect key="frame" x="15" y="10" width="95" height="95"/>
                                         <constraints>
-                                            <constraint firstAttribute="height" constant="95" id="I2W-E1-UOq"/>
+                                            <constraint firstAttribute="height" constant="95" id="GfZ-QM-FV5"/>
                                             <constraint firstAttribute="width" constant="95" id="XOZ-El-u4K"/>
                                         </constraints>
                                     </imageView>

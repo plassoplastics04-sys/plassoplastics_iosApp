@@ -16,7 +16,7 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewTop: UIView!
     
-    var request: BuyerRequestData?
+    var request: ItemDetailBuyer?
     var index : Int?
     var Address : String?
     var details:[UIImage] = []
@@ -26,11 +26,13 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     var Quantity : String?
     var price: String?
     var showImage = [SKPhoto]()
+    var callMain:(()->())?
     
     override func viewDidLoad() {
         super.viewDidLoad()
           initSetup()
           hitApi()
+          NotificationCenter.default.addObserver(self, selector: #selector(onReceiveData(_ :)),name: Notification.Name("AddImage"), object: nil)
  
     }
     
@@ -42,7 +44,10 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     }
     
     @IBAction func BtnRequest(_ sender: Any) {
-        ApiHit()
+        
+        self.callMain?()
+            //ApiHit()
+      
     }
 }
 
@@ -66,69 +71,76 @@ extension ItemDetailVc : UITableViewDelegate{
 }
 extension ItemDetailVc : UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
+        return 4
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
-//        if indexPath.row == 0
-//        {
+        if indexPath.row == 0
+        {
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
                 fatalError("wrong")
             }
-//            cell.lblType.text = request?.details?.scrap_type?.scrap_type_name
-//            cell.lblColor.text = request?.details?.scrap_color
-//            cell.lblApplication.text = request?.details?.application
-//            cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
-//            cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
-//
-//            cell.lblSupply.text = request?.details?.supply_type
-//            cell.lblWash.text = WashType
-//            if washType == 1{
-//                cell.lblShort.text = "Moisture"
-//                cell.lblShortage.text = request?.details?.moisture
-//            }
-//            else if washType == 0{
-//                cell.lblShortage.text = request?.details?.shortage
-//            }
-//            else{
-//                print("")
-//            }
-//            cell.lblExpectedPrice.text = request?.expected_price
-//            cell.StackFinalPrice.isHidden = true
-//            cell.StackYourPrice.isHidden = true
-//            return cell
-//        }
-//        else if indexPath.row == 1
-//        {
-//            guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
-//                fatalError("wrong")
-//            }
-//            cell.delegate = self
-//            cell.details = request?.request_images
-//            cell.imageCollectionCell.reloadData()
-//
-//            return cell
-//        }
-//        else if indexPath.row == 2{
-//            guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
-//                fatalError("wrong")
-//            }
-//            cell.quantiyLbl.text = request?.quantity_unit?.unit_name
-//            cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
-//            cell.tfLocation.text = Address
-//            return cell
-//        }
-//        else{
-//            guard let cell = tableView.dequeueReusableCell(withIdentifier: "UploadImageCell", for: indexPath) as? UploadImageCell else {
-//                fatalError("wrong")
-//            }
-//            cell.imgArray = details
-//
+            cell.lblType.text = request?.details?.scrap_type?.scrap_type_name
+            cell.lblColor.text = request?.details?.scrap_color
+            cell.lblApplication.text = request?.details?.application
+            cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
+            cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
+
+            cell.lblSupply.text = request?.details?.supply_type
+            cell.lblWash.text = WashType
+            if washType == 1{
+                cell.lblShort.text = "Moisture"
+                cell.lblShortage.text = request?.details?.moisture
+            }
+            else if washType == 0{
+                cell.lblShortage.text = request?.details?.shortage
+            }
+            else{
+                print("")
+            }
+            cell.lblExpectedPrice.text =  "\("₹") \(request?.price ?? "")"
+            cell.StackFinalPrice.isHidden = true
+            cell.StackYourPrice.isHidden = true
             return cell
         }
-    
-    
+        else if indexPath.row == 1
+        {
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
+                fatalError("wrong")
+            }
+            cell.delegate = self
+            cell.details = request?.request_images
+            cell.imageCollectionCell.reloadData()
+
+            return cell
+        }
+        else if indexPath.row == 2{
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
+                fatalError("wrong")
+            }
+            
+                self.callMain = {
+                    print("checking")
+                    if self.validation(price: cell.lblPrice.text , Quantity: cell.lblQuantity.text, locationText: cell.tfLocation.text){
+                        self.ApiHit()
+                    }
+                    
+                }
+            
+            cell.quantiyLbl.text = request?.quantity_unit?.unit_name
+            cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
+            cell.tfLocation.text = Address
+            return cell
+        }
+        else{
+            guard let cell = tableView.dequeueReusableCell(withIdentifier: "UploadImageCell", for: indexPath) as? UploadImageCell else {
+                fatalError("wrong")
+            }
+            cell.imgArray = details
+              return cell
+        }
+    }
 @objc func AddLocation(){
     let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
     vc.delegate = self
@@ -146,7 +158,7 @@ extension ItemDetailVc{
             switch data{
             case .success(let data , let code):
                request = data
-              //  washType = request?.details?.wash_type
+                washType = request?.details?.wash_type
                 if washType == 1{
                     WashType = "Washed"
                 }else {
@@ -161,17 +173,51 @@ extension ItemDetailVc{
         }
     }
     func ApiHit(){
-        HomeViewModel.shared.Requestnow(orderid: String(index ?? 0)){
+        HomeViewModel.shared.Requestnow(orderid: String(index ?? 0), image: details ){
             [unowned self] data in
             switch data{
             case .success(let data , let code):
-                createAlert(title: "Plasso", message: "Request SuccessFully Sent")
+                if code == 200{
+                let alertView = UIAlertController(title: "Plasso", message:"Request  Sent Successully", preferredStyle: .alert)
+                let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                    self.popup()
+              
+                })
+                alertView.addAction(action)
+                self.present(alertView, animated: true, completion: nil)
+                }
+                else if code == 400 {
+                    let alertView = UIAlertController(title: "Plasso", message: "Already respond on this order", preferredStyle: .alert)
+                    let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                        self.popup()
+                  
+                    })
+                    alertView.addAction(action)
+                    self.present(alertView, animated: true, completion: nil)
+                }
+               // createAlert(title: "Plasso", message: "Request SuccessFully Sent")
                 break
             case .failure(_):
                 break
             }
             }
         }
+    
+    func validation(price:String?,Quantity:String?,locationText:String?) -> Bool{
+        guard let priceText = price, !priceText.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter price")
+            return false
+        }
+        guard let QuantityText = Quantity, !QuantityText.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter Quantity")
+            return false
+        }
+        guard let location = locationText, !location.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter Location")
+            return false
+        }
+        return true
+    }
 }
 
 //MARK: - Extension Image Picker
@@ -184,7 +230,7 @@ extension ItemDetailVc {
                 imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
                 imagePicker.settings.selection.max = 5
         imagePicker.settings.theme.selectionStyle = .numbered
-                imagePicker.settings.selection.unselectOnReachingMax = true
+                imagePicker.settings.selection.unselectOnReachingMax = false
 
                 self.presentImagePicker(imagePicker, select: { (asset) in
                     print("Selected: \(asset)")
@@ -211,10 +257,7 @@ extension ItemDetailVc {
 }
 extension ItemDetailVc:ImagePickerDelegate{
     func convertAssetToImages() -> Void {
-
         if SelectedAssets.count != 0{
-
-
             for i in 0..<SelectedAssets.count{
 
                 let manager = PHImageManager.default()
@@ -261,18 +304,18 @@ extension ItemDetailVc: CallBack{
     }
 }
 
-//extension ItemDetailVc : ImageShow{
-//    func tapOnImage(index:Int?){
-//        showImage.removeAll()
-//        if let counts = request?.request_images?.count{
-//                for i in 0...counts - 1{
-//                    let photo = SKPhoto.photoWithImageURL(request?.request_images?[index ?? 0].image ?? "")
-//                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
-//                    showImage.append(photo)
-//                }
-//            }
-//            let browser = SKPhotoBrowser(photos: showImage)
-//            browser.initializePageIndex(index ?? 0)
-//            present(browser, animated: true, completion: {})
-//    }
-//}
+extension ItemDetailVc : ImageShow{
+    func tapOnImage(index:Int?){
+        showImage.removeAll()
+        if let counts = request?.request_images?.count{
+                for i in 0...counts - 1{
+                    let photo = SKPhoto.photoWithImageURL(request?.request_images?[index ?? 0].image ?? "")
+                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+                    showImage.append(photo)
+                }
+            }
+            let browser = SKPhotoBrowser(photos: showImage)
+            browser.initializePageIndex(index ?? 0)
+            present(browser, animated: true, completion: {})
+    }
+}

@@ -35,7 +35,7 @@ class EditProfileViewController: UIViewController {
         
         initSetup()
         setValue()
-        tfGst.delegate = self
+      //  tfGst.delegate = self
         tfNumber.isUserInteractionEnabled = false
         // Do any additional setup after loading the view.
     }
@@ -127,23 +127,24 @@ func validation() -> Bool{
         
         return false
     }
-    if(tfGst.text == ""){
-        return true
-    }
-    else{
-        if (tfPan.text != pan){
-            createAlert(title: "Plasso", message: "Enter Valid Pan")
-            return false
-        }
-        else if(tfComapnyName.text != Cname) {
-            createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
-            return false
-
-        }
-        else{
-            return true
-        }
-    }
+//    if(tfGst.text == ""){
+//        return true
+//    }
+//    else{
+//        if (tfPan.text != pan){
+//            createAlert(title: "Plasso", message: "Enter Valid Pan")
+//            return false
+//        }
+//        else if(tfComapnyName.text != Cname) {
+//            createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
+//            return false
+//
+//        }
+//        else{
+//            return true
+//        }
+//    }
+    return true
 }
 }
 
@@ -177,23 +178,23 @@ extension EditProfileViewController {
 }
 
 
-extension EditProfileViewController: UITextFieldDelegate
-{
-func textFieldDidEndEditing(_ textField: UITextField) {
-    if (textField == tfGst){
-        if valid(){
-        get_data_from_url()
-        }
-}
-}
-    
-    func valid() -> Bool{
-        guard let Gst = tfGst.text, !Gst.isBlank else{
-            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
-            return false
-        }
-   return true
-    }
-
-}
+//extension EditProfileViewController: UITextFieldDelegate
+//{
+//func textFieldDidEndEditing(_ textField: UITextField) {
+//    if (textField == tfGst){
+//        if valid(){
+//        get_data_from_url()
+//        }
+//}
+//}
+//
+//    func valid() -> Bool{
+//        guard let Gst = tfGst.text, !Gst.isBlank else{
+//            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+//            return false
+//        }
+//   return true
+//    }
+//
+//}
 

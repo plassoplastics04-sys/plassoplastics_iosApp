@@ -327,7 +327,7 @@ struct NetworkManager {
                         case 200:
                             completion?(.success(response.data, 200))
                         case 400:
-                            showSnackBar(message: response.msg)
+                            completion?(.success(response.data, 400))
                         default:
                             showSnackBar(message: response.msg)
                         }

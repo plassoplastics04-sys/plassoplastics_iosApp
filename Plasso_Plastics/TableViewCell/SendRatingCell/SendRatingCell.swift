@@ -21,6 +21,7 @@ class SendRatingCell: UITableViewCell {
     @IBOutlet weak var otherView: CosmosView!
     @IBOutlet weak var tvWriteReview: AnimatableTextView!
     
+    var callBack:(()->())?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -41,8 +42,7 @@ class SendRatingCell: UITableViewCell {
     }
     
     @IBAction func btnSubmit(_ sender: UIButton) {
-        
-       
+        self.callBack?()
     }
     
 }

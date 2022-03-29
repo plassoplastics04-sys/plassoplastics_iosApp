@@ -39,5 +39,9 @@ class QuantityCell: UITableViewCell, UITextFieldDelegate {
     
     
     @IBAction func btnAddLocation(_ sender: Any) {
+        
     }
 }
+
+
+

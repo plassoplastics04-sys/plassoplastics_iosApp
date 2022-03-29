@@ -25,12 +25,11 @@ class Homevc: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        LocationManager.shared.startUpdating()
+        LocationManager.shared.stopUpdatingLocation()
       //  viewDashed.addDashedBorder(remove: false)
         setui()
         DeviceToken()
     }
-    
     override func viewWillAppear(_ animated: Bool) {
         hitApi()
     }
@@ -78,11 +77,11 @@ class Homevc: UIViewController {
 }
 
 
-
+//MARK: - Table View Delegate And Data source
 extension Homevc: UITableViewDelegate,UITableViewDataSource
 {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 1
+        return 3
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -110,8 +109,6 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
             }
             cell.AdCollectionView.reloadData()
             return cell
-            
-            
         }
         
         else if indexPath.section == 1
@@ -125,7 +122,6 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         }
         else
         {
-            
             let cell = self.tbl_home.dequeueReusableCell(withIdentifier: "RatingTableCell") as! RatingTableCell
             cell.heightViewTop.constant = 0.1
             cell.ViewBack.backgroundColor = .clear
@@ -170,7 +166,13 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 1
         {
-            return 20
+            if requestArray.count == 0{
+                return 1
+        }
+            else {
+                return 20
+        }
+        
         }
         else if section == 2
         {
@@ -185,7 +187,10 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         if indexPath.section == 1
         {
             
-            if requestArray.count <= 2{
+           if requestArray.count == 0{
+                return 0
+            }
+            else if requestArray.count <= 2{
                 return 216
             }
             else if requestArray.count > 2{
@@ -217,16 +222,16 @@ extension Homevc{
                         self.bannerArray.append((data?.banner?[i])!)
                     }
                 }
-                if let count = data?.products?.count ,count > 0{
+                if let count = data?.buyerRequestData?.count ,count > 0{
                     for i in 0...count - 1{
-                        self.requestArray.append((data?.products?[i])!)
+                        self.requestArray.append((data?.buyerRequestData?[i])!)
                     }
                 }
-//                if let count = data?.rating?.count ,count > 0{
-//                    for i in 0...count - 1{
-//                        self.ratingArray.append((data?.rating?[i])!)
-//                    }
-//                }
+                if let count = data?.rating?.count ,count > 0{
+                    for i in 0...count - 1{
+                        self.ratingArray.append((data?.rating?[i])!)
+                    }
+                }
                 tbl_home.reloadData()
                 break
             case .failure(_):

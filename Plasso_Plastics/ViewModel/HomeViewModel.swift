@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 
 struct HomeData: Codable{
@@ -13,6 +14,7 @@ struct HomeData: Codable{
     let banner: [Banner]?
     let advertisement: [Advertisement]?
     let products: [BuyerRequestData]?
+    let buyerRequestData: [BuyerRequestData]?
     let rating: [Rating]?
     
 }
@@ -106,7 +108,7 @@ struct status : Codable{
     let validity: String?
     let order_image: [SellerProductImage]?
     let request_images: [SellerProductImage]?
-    let details : DataDetail?
+    let details: DataDetail?
     let scrap_type: Scrap?
     let quantity_unit: Quantity?
 }
@@ -254,11 +256,11 @@ class HomeViewModel{
         
     }
     
-    func ItemDetail(orderDetail: Int?, completion: @escaping (NetworkResult<BuyerRequestData>) -> Void)
+    func ItemDetail(orderDetail: Int?, completion: @escaping (NetworkResult<ItemDetailBuyer>) -> Void)
     {
-        let params = ["order_id": orderDetail] as [String:Any]
+        let params = ["request_id": orderDetail] as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .ItemDetailSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<BuyerRequestData>) in
+        NetworkManager.instance.request(endPoint: .ItemDetailSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<ItemDetailBuyer>) in
             
             switch result {
             case .success(let data, let code):
@@ -298,17 +300,17 @@ class HomeViewModel{
         })
     }
     
-    func Requestnow(orderid:String?, completion: @escaping (NetworkResult<RequestNow>) -> Void){
+    
+    func Requestnow(orderid:String?,image:[UIImage]?, completion: @escaping (NetworkResult<RequestNow>) -> Void){
         let params = ["seller_id":"1",
-                      "order_id": orderid,
+                      "request_id": orderid,
                       "quantity": Request.shared.quantity,
                       "price": Request.shared.price,
                       "latitude": String(Request.shared.latitude ?? 0.0),
                       "longitude" : String(Request.shared.longitude ?? 0.0),
-                      "address": Request.shared.address ]
-        as [String : Any]
+                      "address": Request.shared.address] as [String : Any]
         
-        NetworkManager.instance.multipart(endpoint: .RequestNow, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestNow>) in
+        NetworkManager.instance.multipart(endpoint: .RequestNow, parameters: params,images: image, showIndicator: true, completion: { (result:NetworkResult<RequestNow>) in
             
             switch result {
             case .success(let data, let code):
@@ -322,8 +324,7 @@ class HomeViewModel{
     }
     
     func HomeBuyer(completion: @escaping (NetworkResult<HomeData>) -> Void){
-        
-        let params = ["latitude" :  Request.shared.latitude ?? 0.0,
+                let params = ["latitude" :  Request.shared.latitude ?? 0.0,
                       "longitude" : Request.shared.longitude ?? 0.0
         ]
         as [String:Any]
@@ -438,5 +439,28 @@ class HomeViewModel{
         })
     
 }
+    
+    
+    func RequestnowBuyer(orderid:String?, completion: @escaping (NetworkResult<RequestNow>) -> Void){
+        
+        let params = ["request_id": orderid,
+                      "quantity": Request.shared.quantity,
+                      "price": Request.shared.price,
+                      "latitude": String(Request.shared.latitude ?? 0.0),
+                      "longitude" : String(Request.shared.longitude ?? 0.0),
+                      "address": Request.shared.address] as [String : Any]
+        
+        NetworkManager.instance.multipart(endpoint: .RequestNowBuyer, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestNow>) in
+            
+            switch result {
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                break
+            }
+        })
+        
+    }
 }
 

@@ -11,9 +11,12 @@ class HomeView: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-       initSetup()
+       
         LocationManager.shared.startUpdating()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
+            initSetup()
     }
+        
     
 func initSetup(){
     
@@ -40,4 +43,4 @@ func initSetup(){
     }
 }
 }
-
+}

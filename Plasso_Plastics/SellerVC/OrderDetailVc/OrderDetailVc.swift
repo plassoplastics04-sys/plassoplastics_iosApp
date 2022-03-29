@@ -7,6 +7,7 @@
 
 import UIKit
 import Accelerate
+import CloudKit
 
 class OrderDetailVc: UIViewController {
     
@@ -97,7 +98,6 @@ extension OrderDetailVc : UITableViewDataSource{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
                 fatalError("wrong")
             }
-         
             cell.lblType.text = StatusData?.details?.scrap_type?.scrap_type_name
             cell.lblColor.text = StatusData?.details?.scrap_color
             cell.lblApplication.text = StatusData?.details?.application
@@ -132,10 +132,6 @@ extension OrderDetailVc : UITableViewDataSource{
         else if indexPath.row == 1 {
         
             if StatusData?.rejected_at == nil {
-                
-            
-                
-            
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
                 fatalError("wrong")
             }
@@ -192,6 +188,21 @@ extension OrderDetailVc : UITableViewDataSource{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
                 fatalError("wrong")
             }
+            
+            cell.callBack = {
+                ItemDetailViewModel.shared.SendRatingSeller(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
+                    [unowned self] data in
+                    switch data{
+                    case .success(_ , _):
+                        self.hitApi()
+                       //tvlOrder.reloadData()
+                       break
+                   case .failure(_):
+                       break
+                }
+                }
+            }
+            
             cell.selectionStyle = .none
             
             return cell

@@ -16,26 +16,27 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="ImageCell" customModule="Plasso_Plastics" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="155" height="100"/>
+            <rect key="frame" x="0.0" y="0.0" width="155" height="102"/>
             <autoresizingMask key="autoresizingMask"/>
             <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                <rect key="frame" x="0.0" y="0.0" width="155" height="100"/>
+                <rect key="frame" x="0.0" y="0.0" width="155" height="102"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VJS-dV-Ena">
-                        <rect key="frame" x="0.0" y="0.0" width="155" height="100"/>
+                        <rect key="frame" x="0.0" y="0.0" width="155" height="102"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="37n-nK-mxF">
                                 <rect key="frame" x="10" y="10" width="135" height="82"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Uploadimage" translatesAutoresizingMaskIntoConstraints="NO" id="uxw-cp-eig">
-                                        <rect key="frame" x="52.5" y="18" width="30" height="23"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Uploadimage" translatesAutoresizingMaskIntoConstraints="NO" id="uxw-cp-eig">
+                                        <rect key="frame" x="52.5" y="22" width="30" height="23"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="23" id="hzw-z8-hZx"/>
+                                            <constraint firstAttribute="width" constant="30" id="kaD-5q-QKC"/>
+                                        </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Add Photos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-CV-3sT">
-                                        <rect key="frame" x="30.5" y="51" width="74" height="13"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="13" id="af2-fs-Ysw"/>
-                                        </constraints>
+                                        <rect key="frame" x="30.5" y="50" width="74" height="13"/>
                                         <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -51,25 +52,26 @@
                                 </subviews>
                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <constraints>
-                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="centerX" secondItem="uxw-cp-eig" secondAttribute="centerX" id="1Zw-3P-KgG"/>
-                                    <constraint firstItem="uxw-cp-eig" firstAttribute="top" secondItem="37n-nK-mxF" secondAttribute="top" constant="18" id="2bU-h0-qjU"/>
-                                    <constraint firstItem="GTe-fz-Hsp" firstAttribute="top" secondItem="37n-nK-mxF" secondAttribute="top" id="FHZ-mg-LBx"/>
-                                    <constraint firstAttribute="trailing" secondItem="GTe-fz-Hsp" secondAttribute="trailing" id="HVz-rW-X1Q"/>
-                                    <constraint firstItem="GTe-fz-Hsp" firstAttribute="leading" secondItem="37n-nK-mxF" secondAttribute="leading" id="Jbt-Ab-wRT"/>
-                                    <constraint firstAttribute="height" constant="82" id="Koc-7R-KAL"/>
-                                    <constraint firstAttribute="bottom" secondItem="GTe-fz-Hsp" secondAttribute="bottom" id="PQF-1H-UKR"/>
-                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="top" secondItem="uxw-cp-eig" secondAttribute="bottom" constant="10" id="QGE-Lf-uaL"/>
-                                    <constraint firstItem="uxw-cp-eig" firstAttribute="centerX" secondItem="37n-nK-mxF" secondAttribute="centerX" id="Xli-Pc-e1O"/>
-                                    <constraint firstAttribute="width" constant="135" id="dZq-4u-Whz"/>
+                                    <constraint firstAttribute="bottom" secondItem="GTe-fz-Hsp" secondAttribute="bottom" id="9mp-LU-YDj"/>
+                                    <constraint firstAttribute="height" constant="82" id="DAR-KW-mUH"/>
+                                    <constraint firstAttribute="trailing" secondItem="GTe-fz-Hsp" secondAttribute="trailing" id="EaH-aY-BjJ"/>
+                                    <constraint firstAttribute="width" constant="135" id="Esd-jx-hPr"/>
+                                    <constraint firstItem="uxw-cp-eig" firstAttribute="leading" secondItem="37n-nK-mxF" secondAttribute="leading" constant="52.5" id="REp-zN-dxz"/>
+                                    <constraint firstItem="uxw-cp-eig" firstAttribute="top" secondItem="37n-nK-mxF" secondAttribute="top" constant="22" id="Ry5-UX-wGj"/>
+                                    <constraint firstItem="GTe-fz-Hsp" firstAttribute="top" secondItem="37n-nK-mxF" secondAttribute="top" id="UZA-2R-6cB"/>
+                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="top" secondItem="uxw-cp-eig" secondAttribute="bottom" constant="5" id="Uq8-pd-B3J"/>
+                                    <constraint firstItem="GTe-fz-Hsp" firstAttribute="leading" secondItem="37n-nK-mxF" secondAttribute="leading" id="Vft-ae-Ctr"/>
+                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="centerX" secondItem="uxw-cp-eig" secondAttribute="centerX" id="YrW-87-VwT"/>
+                                    <constraint firstItem="fcN-CV-3sT" firstAttribute="leading" secondItem="37n-nK-mxF" secondAttribute="leading" constant="30.5" id="xwt-RE-rFY"/>
                                 </constraints>
                             </view>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
-                            <constraint firstAttribute="bottom" secondItem="37n-nK-mxF" secondAttribute="bottom" constant="8" id="Onm-Fq-0io"/>
-                            <constraint firstAttribute="trailing" secondItem="37n-nK-mxF" secondAttribute="trailing" constant="10" id="VlH-GJ-S1M"/>
-                            <constraint firstItem="37n-nK-mxF" firstAttribute="leading" secondItem="VJS-dV-Ena" secondAttribute="leading" constant="10" id="dOS-Ds-3ZO"/>
-                            <constraint firstItem="37n-nK-mxF" firstAttribute="top" secondItem="VJS-dV-Ena" secondAttribute="top" constant="10" id="i4z-n2-bdo"/>
+                            <constraint firstItem="37n-nK-mxF" firstAttribute="top" secondItem="VJS-dV-Ena" secondAttribute="top" constant="10" id="Rsa-AA-DKb"/>
+                            <constraint firstAttribute="bottom" secondItem="37n-nK-mxF" secondAttribute="bottom" constant="10" id="f83-eE-Cd0"/>
+                            <constraint firstItem="37n-nK-mxF" firstAttribute="leading" secondItem="VJS-dV-Ena" secondAttribute="leading" constant="10" id="slc-fO-4XK"/>
+                            <constraint firstAttribute="trailing" secondItem="37n-nK-mxF" secondAttribute="trailing" constant="10" id="vhD-sP-7rk"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -81,7 +83,7 @@
                 <constraint firstItem="VJS-dV-Ena" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="onn-8z-4MY"/>
                 <constraint firstAttribute="bottom" secondItem="VJS-dV-Ena" secondAttribute="bottom" id="uFv-TQ-Jey"/>
             </constraints>
-            <size key="customSize" width="155" height="100"/>
+            <size key="customSize" width="155" height="102"/>
             <connections>
                 <outlet property="UiView" destination="37n-nK-mxF" id="3Gk-7X-Iid"/>
             </connections>

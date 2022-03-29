@@ -73,15 +73,15 @@ extension SetUpProfile1VC: UISearchTextFieldDelegate
     
     func validation() -> Bool{
         guard let name = tfName.text, !name.isBlank else{
-            //createAlert(title: AppName, message: kAlertFullName)
+            createAlert(title: "Plasso", message: "Please Enter Name")
             return false
         }
         guard let email = tfEmail.text, !email.isBlank else{
-            //createAlert(title: AppName, message: kAlertEmail)
+            createAlert(title: "Plasso", message:"Please Enter Email")
             return false
         }
         if !tfEmail.text!.isValidEmail{
-           // createAlert(title: AppName, message: kAlertValidEmail)
+            createAlert(title: "Plasso", message: "Please Enter Valid Email")
             return false
         }
       

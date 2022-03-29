@@ -162,8 +162,8 @@ extension MapgetVC :GMSAutocompleteViewControllerDelegate
         self.dismiss(animated: true, completion: {
             self.address_txt.text = LocationManager.shared.currentCity
             Request.shared.longitude = place.coordinate.longitude
-            
             Request.shared.latitude = place.coordinate.latitude
+            Request.shared.address = LocationManager.shared.currentCity
 //            let storyboard: UIStoryboard = UIStoryboard(name: "Login", bundle: nil)
 ////            let viewController = storyboard.instantiateViewController(withIdentifier: "ConfirmLocationVC") as! ConfirmLocationVC
 //            viewController.lat = self.lat

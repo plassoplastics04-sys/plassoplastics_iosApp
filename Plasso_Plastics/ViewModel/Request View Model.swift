@@ -54,7 +54,6 @@ class RequestViewModel{
                 break
             }
         })
-        
     }
     
     func application(completion: @escaping (NetworkResult<[Application]>) -> Void){
@@ -110,11 +109,10 @@ class RequestViewModel{
                       "additional_information" : Additional,
                       "latitude" : String(Request.shared.latitude ?? 0.0),
                       "longitude" : String(Request.shared.longitude ?? 0.0),
-                      "supply_type" : supplyType,
-                     
-        ] as [String:Any]
+                      "supply_type" : supplyType]
         
-        NetworkManager.instance.multipart(endpoint: .PostRequest, image: nil, parameters: params, fileUrl: nil, images: image, showIndicator: true, completion: {  (result:NetworkResult<postRequest>) in
+        NetworkManager.instance.multipart(endpoint: .PostRequest, image: nil, parameters: params as [String : Any], fileUrl: nil, images: image, showIndicator: true, completion: {  (result:NetworkResult<postRequest>) in
+            
             switch result{
             case .success(let data, let code):
                 completion(.success(data ,code))
@@ -139,11 +137,9 @@ class RequestViewModel{
                       "additional_information" : Additional,
                       "latitude" : String(Request.shared.latitude ?? 0.0),
                       "longitude" : String(Request.shared.longitude ?? 0.0),
-                      "supply_type" : supplyType,
-                     
-        ] as [String:Any]
+                      "supply_type" : supplyType]
         
-        NetworkManager.instance.multipart(endpoint: .BuyerPostRequest, image: nil, parameters: params, fileUrl: nil, images: image, showIndicator: true, completion: {  (result:NetworkResult<postRequest>) in
+        NetworkManager.instance.multipart(endpoint: .BuyerPostRequest, image: nil, parameters: params as [String : Any], fileUrl: nil, images: image, showIndicator: true, completion: {  (result:NetworkResult<postRequest>) in
             switch result{
             case .success(let data, let code):
                 completion(.success(data ,code))
@@ -153,23 +149,4 @@ class RequestViewModel{
         })
     }
     
-    func Rating(id :Int?, scrap :Int?, Quantity :Int?, delivery :Int?, other :Int?, query :String? ,completion: @escaping (NetworkResult<Ratings>) -> Void){
-        let params = ["transaction" : scrap,
-                      "quality_of_order" : Quantity,
-                      "delivery" : delivery,
-                      "others" : other,
-                      "review" : query,
-                      "request_id" : id
-                     ] as [String:Any]
-    
-        NetworkManager.instance.request(endPoint: .Rating,  parameters: params,  showIndicator: true, completion: {  (result:NetworkResult<Ratings>) in
-            switch result{
-            case .success(let data, let code):
-                completion(.success(data ,code))
-            case .failure( _):
-                break
-            }
-        })
-        
-    }
 }

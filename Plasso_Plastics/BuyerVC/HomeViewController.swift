@@ -6,8 +6,12 @@
 //
 
 import UIKit
+import SKPhotoBrowser
+import AVKit
 
 class HomeViewController: UIViewController {
+    
+    
 
     
     
@@ -15,6 +19,7 @@ class HomeViewController: UIViewController {
     var bannerArray = [Banner]()
     var requestArray = [BuyerRequestData]()
     var ratingArray = [Rating]()
+    var showImage = [SKPhoto]()
     
     @IBOutlet weak var lblAddress: UILabel!
     @IBOutlet var viewbottom: UIView!
@@ -24,8 +29,17 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        LocationManager.shared.stopUpdatingLocation()
         apiHit()
-        LocationManager.shared.startUpdating()
+    }
+    override func viewWillDisappear(_ animated: Bool) {
+        requestArray.removeAll()
+        ratingArray.removeAll()
+        bannerArray.removeAll()
+        super.viewWillDisappear(true)
     }
     
     @IBAction func btnViewAll(_ sender: Any) {
@@ -34,6 +48,10 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func btnLocation(_ sender: Any) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
+        vc.delegate = self
+        vc.hidesBottomBarWhenPushed = true
+          self.navigationController?.pushViewController(vc, animated: true)
         
     }
     
@@ -83,6 +101,10 @@ extension HomeViewController: UITableViewDelegate,UITableViewDataSource
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "HomeTopcell", for: indexPath) as? HomeTopcell else {
                 fatalError("wrong")
             }
+            if let name:String = MyUserDefaults.instance.get(key: .name){
+                cell.labelNamw.text = "Hi" + " " + name + ","
+            }
+            cell.delegate = self
             cell.selectionStyle = .none
             cell.arrayBnaner = bannerArray
             cell.AdCollectionView.reloadData()
@@ -175,7 +197,6 @@ extension HomeViewController{
             {
             case .success(let data , let code):
 //                   self.homefeed = data
-               print(data?.products)
                       if let count = data?.banner?.count , count > 0{
                          for i in 0...count - 1{
                         self.bannerArray.append((data?.banner?[i])!)
@@ -200,3 +221,44 @@ extension HomeViewController{
             
         }
     }
+
+extension HomeViewController: DataSet
+{
+    func sendData(myData: String) {
+        lblAddress.text = myData
+}
+}
+
+
+extension HomeViewController : images{
+    func tapOnImage(index: Int?) {
+        showImage.removeAll()
+        if bannerArray[index ?? 0].file_type == 1{
+         let counts = bannerArray.count
+                for i in 0...counts - 1 {
+                    let photo = SKPhoto.photoWithImageURL(bannerArray[index ?? 0].file ?? "")
+                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+                    showImage.append(photo)
+                }
+            
+            let browser = SKPhotoBrowser(photos: showImage)
+            browser.initializePageIndex(index ?? 0)
+            present(browser, animated: true, completion: {})
+
+        }
+        else if bannerArray[index ?? 0].file_type == 2{
+            guard let url = URL(string: bannerArray[index ?? 0].file ?? "")else {return}
+            let player = AVPlayer(url: url)
+            let playerController = AVPlayerViewController()
+            playerController.player = player
+            // playerController.allowsPictureInPicturePlayback = true
+            playerController.player?.play()
+            self.present(playerController, animated: true, completion: nil)
+        }
+        }
+    
+    
+    
+    
+    
+}

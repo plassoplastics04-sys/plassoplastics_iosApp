@@ -50,7 +50,7 @@
                                         <color key="value" red="0.0" green="0.0" blue="0.0" alpha="0.70025341720000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                     </userDefinedRuntimeAttribute>
                                     <userDefinedRuntimeAttribute type="number" keyPath="paddingRight">
-                                        <real key="value" value="35"/>
+                                        <real key="value" value="45"/>
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                             </textField>
@@ -61,7 +61,7 @@
                                     <constraint firstAttribute="height" constant="50" id="T3U-Nh-8Oe"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                         <real key="value" value="12"/>
@@ -86,7 +86,7 @@
                                     <constraint firstAttribute="height" constant="50" id="MEO-v9-vui"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
                                         <real key="value" value="12"/>
@@ -176,7 +176,7 @@
             <size key="intrinsicContentSize" width="104.5" height="18.5"/>
         </designable>
         <designable name="zlc-O1-mOl">
-            <size key="intrinsicContentSize" width="105.5" height="18.5"/>
+            <size key="intrinsicContentSize" width="115.5" height="18.5"/>
         </designable>
     </designables>
     <resources>

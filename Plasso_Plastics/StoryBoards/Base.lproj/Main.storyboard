@@ -3260,6 +3260,9 @@
                                     <userDefinedRuntimeAttribute type="color" keyPath="placeholderColor">
                                         <color key="value" red="0.0" green="0.0" blue="0.0" alpha="0.70025341716033729" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                     </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="paddingRight">
+                                        <real key="value" value="45"/>
+                                    </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="na6-sk-Wcw" customClass="AnimatableButton" customModule="IBAnimatable">
@@ -6305,7 +6308,7 @@
             <size key="intrinsicContentSize" width="19" height="18.666666666666668"/>
         </designable>
         <designable name="fFh-HR-wAX">
-            <size key="intrinsicContentSize" width="70.666666666666671" height="18.666666666666668"/>
+            <size key="intrinsicContentSize" width="115.33333333333333" height="18.666666666666668"/>
         </designable>
         <designable name="fWx-JW-JUK">
             <size key="intrinsicContentSize" width="163.66666666666666" height="18.666666666666668"/>
@@ -8581,19 +8584,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//7W1//8DAxQUCQn//w0N//9FRSIiERE0NLa2Xl4dHQUF
-Tk7//zs7+Pj//+/v3t5mZkBAJyf//7y8bGz//3x8b29VVRkZzs7Jyf///////+joLy///+Hh//93d0lJ
-///X1zg4fn7z88bG+/vR0ba2/v7U1P///////wcH//9iYlJS7Oza2isr5eXDw8DAdHR/f///WVm1tXx8
-//9+fv//vr7//8nJ///d3X9/9/fU1H9/5+f//+zs8/P//8vLHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//7a2//8DAxQUCQn//w0N//9FRSIiERE0NLe3Xl4dHQUF
+Tk7//zs7+fn///Dw399mZkBAJyf//729bGz//3x8b29VVRkZz8/Kyv///////+npLy///+Li//93d0lJ
+///Y2Dg4fn709MfH/PzS0re3///V1f///////wcH//9iYlJS7e3b2ysr5ubExMHBdHR/f///WVm2tnx8
+//9+fv//v7///8rK///e3n9/+PjV1X9/6Oj//+3t9PT//8zMHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC1tf//
-ICD//7a2vb24uP//urr//8/PwsK7u8nJ5eXZ2cDAt7fT0///y8v/////+/v19dzczc3ExP//6Oje3v//
-5OTf39XVv7/v7+3t////////+PjGxv//9vb//+Li0dH///LyysooKP397Oz///DwNTX///Hx////////
-t7fa2tra1NT6+vT0xcX4+Ovr6enh4SMj///X1zQ0MjL//zMz//9DQ9DQUVHn521tLi7ExGBgLCx5efHx
-trbi4vHx2dlxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC2tv//
+ICD//7e3vr65uf//u7v//9DQw8O8vMrK5uba2sHBuLjU1P//zMz//////Pz29t3dzs7Fxf//6enf3///
+5eXg4NbWwMDw8O7u////////+fnHx///9/f//+Pj0tL///Pzy8soKP7+7e3///HxNTX///Ly////////
+uLjb29vb1dX7+/X1xsb5+ezs6uri4iMj///Y2DQ0MjL//zMz//9DQ9HRUVHo6G1tLi7FxWBgLCx5efLy
+t7fj4/Ly2tpxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

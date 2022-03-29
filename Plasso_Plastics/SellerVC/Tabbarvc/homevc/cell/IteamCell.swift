@@ -37,16 +37,15 @@ extension IteamCell: UICollectionViewDelegate,UICollectionViewDataSource,UIColle
         
         
         if MyUserDefaults.instance.get(key: .userType) == 1 {
-//        cell.quntitiylbl.text = "\(requestArry?[indexPath.row].quantity ?? "") \(requestArry?[indexPath.row].quantity_unit?.unit_name ?? "")"
-//            cell.colorshow.text = requestArry?[indexPath.row].details?.scrap_color
-//            cell.typeLbl.text = requestArry?[indexPath.row].details?.scrap_type?.scrap_type_nam
-     //   cell.imgcollection.kf.setImage(with: URL(string: "\(requestArry?[indexPath.row]order_images?[0].image ?? "")"), placeholder: nil, options: nil)
+        cell.quntitiylbl.text = "\(requestArry?[indexPath.row].quantity ?? 0) \(requestArry?[indexPath.row].quantity_unit?.unit_name ?? "")"
+            cell.colorshow.text = requestArry?[indexPath.row].details?.scrap_color
+            cell.typeLbl.text = requestArry?[indexPath.row].details?.scrap_type?.scrap_type_name
+        cell.imgcollection.kf.setImage(with: URL(string: "\(requestArry?[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
        
         }
         else if MyUserDefaults.instance.get(key: .userType) == 2 {
             cell.quntitiylbl.text = "\(requestArry?[indexPath.row].quantity ?? 0) \(requestArry?[indexPath.row].quantity_unit?.unit_name ?? "")"
             cell.colorshow.text = requestArry?[indexPath.row].details?.scrap_color
-            print( requestArry?[indexPath.row].details?.scrap_type?.scrap_type_name)
             cell.viewDate.roundLowerBothCorner(cornerRadius: 12)
             cell.lblDate.text = "\("valid till") \(requestArry?[indexPath.row].validity ?? "")"
            // cell.lblTupe.isHidden = true
@@ -74,7 +73,7 @@ extension IteamCell: UICollectionViewDelegate,UICollectionViewDataSource,UIColle
         if MyUserDefaults.instance.get(key: .userType) == 1 {
         let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ItemDetailVc") as? ItemDetailVc)!
         vc.hidesBottomBarWhenPushed = true
-      //  vc.index = requestArry?[indexPath.row].id
+        vc.index = requestArry?[indexPath.row].id
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
         }
         else if MyUserDefaults.instance.get(key: .userType) == 2 {

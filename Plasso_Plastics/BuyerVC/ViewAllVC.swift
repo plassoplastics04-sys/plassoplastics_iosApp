@@ -45,7 +45,9 @@ extension ViewAllVC : UICollectionViewDelegate , UICollectionViewDataSource, UIC
         cell.lblColor.text = DataArray[indexPath.row].details?.scrap_color
         cell.lblQuantity.text = String(DataArray[indexPath.row].quantity ?? 0)
         cell.lblType.text = DataArray[indexPath.row].details? .scrap_type?.scrap_type_name
+        cell.viewDate.text = "\("valid till") \(DataArray[indexPath.row].validity ?? "")"
         cell.imgView.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
+        
         return cell
     }
     
@@ -63,10 +65,9 @@ extension ViewAllVC : UICollectionViewDelegate , UICollectionViewDataSource, UIC
     
    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
 
-//       let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ItemDetailVc") as? ItemDetailVc)!
-//       vc.index = DataArray[indexPath.row].id
-//       vc.hidesBottomBarWhenPushed = true
-//       UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
+       let vc = self.storyboard?.instantiateViewController(withIdentifier: "ItemDetailViewController") as! ItemDetailViewController
+       vc.index = DataArray[indexPath.row].id
+       UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 
    }
 }

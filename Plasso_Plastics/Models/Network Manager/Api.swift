@@ -20,6 +20,7 @@ enum Api {
     case ViewAllSeller
     case StatusSeller
     case SellerRequestDetail
+    case RatingSeller
     case ItemDetailSeller
     case TypeOfScrap
     case Application
@@ -46,10 +47,12 @@ enum Api {
     case ChatListBuyer
     case ChatDetailBuyer
     case SendMessageBuyer
+    case RequestNowBuyer
     case Call
     case ContactUs
+    case BuyerContactUs
     case DeviceToken
-    case Rating
+
     
     var value:String{
         switch self {
@@ -64,6 +67,7 @@ enum Api {
         case .ViewAllSeller: return "api/seller/view-all-item"
         case .StatusSeller: return "api/seller/product/status"
         case .SellerRequestDetail: return "api/seller/product/status-details"
+        case .RatingSeller: return  "api/seller/rating-review"
         case .ItemDetailSeller: return "api/seller/item-details"
         case .TypeOfScrap: return "api/scrap-type"
         case .Application: return "api/application"
@@ -89,11 +93,13 @@ enum Api {
         case .ChatListBuyer: return "api/user/chat/list"
         case .ChatDetailBuyer: return "api/user/chat/details"
         case .SendMessageBuyer: return "api/user/chat/send-message"
+        case .RequestNowBuyer: return "api/user/request-now"
         case .Call: return "api/help-support"
         case .ContactUs: return "api/seller/contact-us"
         case .DeviceToken: return "api/seller/device-token"
+        case .BuyerContactUs: return "api/user/contact-us"
         case .BuyerPostRequest: return "api/user/custom-add-request"
-        case .Rating: return "api/seller/rating-review"
+            
         }
     }
 }

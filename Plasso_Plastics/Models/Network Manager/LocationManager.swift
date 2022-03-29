@@ -113,7 +113,7 @@ class LocationManager: NSObject,CLLocationManagerDelegate {
                 
             case .authorizedAlways, .authorizedWhenInUse:
                 
-                
+
                 break//self.getUserCurrentCity()
                 
             case .notDetermined:
@@ -141,8 +141,7 @@ func getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D)
                      pincode = pinCode
                     city = City
                     state = State
-                    
-                    print(City)
+
                     var str = String()
                     for i in line{
                         str = str + i

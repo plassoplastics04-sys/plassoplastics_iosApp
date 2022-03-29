@@ -108,8 +108,8 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "OrderDetailCell", for: indexPath) as? OrderDetailCell else {
             fatalError("wrong")
         }
-       cell.selectionStyle = .none
-       cell.viewBack.layer.cornerRadius = 16.0
+        cell.selectionStyle = .none
+        cell.viewBack.layer.cornerRadius = 16.0
         cell.viewBack.dropShadows()
         cell.contentView.backgroundColor = .clear
         if statusarray[indexPath.row].validity == ""{
@@ -168,14 +168,13 @@ extension StatusVC{
             [unowned self] data in
            
             switch data{
-                
-                
             case .success(let data , let code):
-                if let count = data?.data?.count , count > 0{
-                    for i in 0...count - 1{
-                        self.statusarray.append((data?.data?[i])!)
-                    }
+                   if let count = data?.data?.count , count > 0{
+                          for i in 0...count - 1
+                {
+                          self.statusarray.append((data?.data?[i])!)
                 }
+            }
                 isLoadingList = false
                 tblView.reloadData()
                 break

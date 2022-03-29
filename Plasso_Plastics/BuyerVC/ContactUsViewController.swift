@@ -28,10 +28,16 @@ class ContactUsViewController: UIViewController {
     
 
     @IBAction func btnSubmit(_ sender: Any) {
-        
+        if validation(){
+        Api()
+        }
+
     }
     
-
+    @IBAction func btnBack(_ sender: Any) {
+        popup()
+    }
+    
 }
 
 
@@ -45,6 +51,23 @@ extension ContactUsViewController{
         tfMail.isUserInteractionEnabled = false
         tfName.isUserInteractionEnabled = false
         tfNumber.isUserInteractionEnabled = false
+    }
+    func Api(){
+        AuthenticationViewModel.shared.ContactUsBuyer(Query: txtViewQuery.text){
+            [unowned self] data in
+            switch data{
+            case .success(let order , let code):
+                let alertView = UIAlertController(title: "Plasso", message: "Your query submitted successfully !", preferredStyle: .alert)
+                let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                    self.popup()
+                })
+                alertView.addAction(action)
+                self.present(alertView, animated: true, completion: nil)
+                break
+            case .failure(_):
+                break
+            }
+        }
     }
 }
 

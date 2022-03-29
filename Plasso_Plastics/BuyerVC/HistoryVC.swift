@@ -81,7 +81,7 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = ( self.storyboard?.instantiateViewController(withIdentifier: "RequestDetailViewController") as? RequestDetailViewController)!
-        vc.hidesBottomBarWhenPushed = true
+        vc.Id = historyArray[indexPath.row].id ?? 0
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 
     }

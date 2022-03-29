@@ -203,6 +203,25 @@ class AuthenticationViewModel{
             }
         })
     }
+        func ContactUsBuyer(Query: String?, completion: @escaping (NetworkResult<callModel>) -> Void ){
+            
+            let params = [
+                "query": Query,
+                "call_opted" : 0]
+                 as [String:Any]
+            
+            
+            NetworkManager.instance.request(endPoint: .BuyerContactUs,parameters: params, showIndicator: true, completion: { (result:NetworkResult<callModel>) in
+                switch result{
+                case .success(let data, let code):
+                    completion(.success(data ,code))
+                    
+                case .failure( _):
+                    
+                    break
+                }
+            })
+    }
     func DeviceToken(completion: @escaping (NetworkResult<callModel>) -> Void ){
         
         let token:String = UserDefaults.standard.string(forKey: "fcmToken") ?? ""
