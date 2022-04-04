@@ -22,8 +22,8 @@ class Welcomevc: UIViewController {
         mainview.dropShadows()
         headerview.layer.cornerRadius = 16
         btnStart.layer.cornerRadius = 12
-        lblbottom.setLineHeight(lineHeight: 2)
-        lbltop.setLineHeight(lineHeight: 2)
+//        lblbottom.setLineHeight(lineHeight: 2)
+//        lbltop.setLineHeight(lineHeight: 2)
         btnStart.setTitleColor(#colorLiteral(red: 0.9999960065, green: 1, blue: 1, alpha: 1), for: .normal)
     }
     

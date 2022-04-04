@@ -100,6 +100,7 @@ extension SetUpProfile1VC: UITextFieldDelegate{
                       let alphabet = allowedCharacterSet.isSuperset(of: typedCharacterSet)
                       if alphabet == false{
                          createAlert(title: "Plasso", message: "Name should not contain special characters & number")
+                          
                       }
                       return alphabet
 

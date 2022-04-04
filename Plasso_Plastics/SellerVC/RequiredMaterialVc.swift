@@ -72,7 +72,7 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
     
    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
        let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "ItemDetailVc") as? ItemDetailVc)!
-     //  vc.index = DataArray[indexPath.row].id
+       vc.index = DataArray[indexPath.row].id
        vc.hidesBottomBarWhenPushed = true
        UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 

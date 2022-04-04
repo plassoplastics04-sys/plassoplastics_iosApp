@@ -9,6 +9,9 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
+        <array key="Axiforma-Medium.ttf">
+            <string>Axiforma-Medium</string>
+        </array>
         <array key="Metropolis-Medium.otf">
             <string>Metropolis-Medium</string>
         </array>
@@ -24,13 +27,13 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6mg-7T-Cvi">
-                        <rect key="frame" x="0.0" y="0.0" width="337" height="384"/>
+                        <rect key="frame" x="0.0" y="0.0" width="337" height="416"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5Uh-ri-OH0">
-                                <rect key="frame" x="20" y="15" width="297" height="364"/>
+                                <rect key="frame" x="20" y="15" width="297" height="396"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="Htv-Qm-0bS">
-                                        <rect key="frame" x="15" y="15" width="267" height="334"/>
+                                        <rect key="frame" x="15" y="15" width="267" height="366"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="sZC-q1-kbl">
                                                 <rect key="frame" x="0.0" y="0.0" width="267" height="14"/>
@@ -40,7 +43,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="yrA-mp-PmB"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -49,7 +52,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="ZZN-E0-ghZ"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -63,7 +66,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="rhf-hb-eId"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -72,7 +75,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="gKU-6B-YvK"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -86,7 +89,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="im7-kX-Rr9"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -95,7 +98,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="hLU-6A-gaR"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -109,7 +112,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="OpD-BS-aML"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -118,7 +121,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="t6r-Wx-iLh"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -132,7 +135,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="rSz-GX-lfu"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -141,7 +144,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="XcK-cB-mkK"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -155,7 +158,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="5Ij-Sa-s7o"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -164,7 +167,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="1rz-nv-M6M"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -178,7 +181,7 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="NOa-Zv-SRf"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -187,21 +190,44 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="qbm-M2-6Wo"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="QQf-Am-SDJ">
+                                                <rect key="frame" x="0.0" y="224" width="267" height="14"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Validity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="S7c-ee-vlk">
+                                                        <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="14" id="b3b-do-jKf"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
+                                                        <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="100.00 TON" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rco-Sb-pGX">
+                                                        <rect key="frame" x="133.5" y="0.0" width="133.5" height="14"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="14" id="EAv-WG-FxH"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="nMD-GD-Btc">
-                                                <rect key="frame" x="0.0" y="224" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="256" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Quantity Required" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wbc-fy-RCP">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="876-aY-eap"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -210,21 +236,21 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="Q1V-ry-cJq"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="gbs-Hv-8eA">
-                                                <rect key="frame" x="0.0" y="256" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="288" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Expected Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J9w-FE-lHv">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="v2c-oI-GTG"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -233,21 +259,21 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="KxH-KG-DMZ"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="gkr-xe-wZX">
-                                                <rect key="frame" x="0.0" y="288" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="320" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ff3-ZJ-VcQ">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="2Nj-oq-hNo"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -256,14 +282,14 @@
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="14" id="Bh0-Ti-M99"/>
                                                         </constraints>
-                                                        <fontDescription key="fontDescription" name="Metropolis-Medium" family="Metropolis" pointSize="13"/>
+                                                        <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="3Cq-td-kVg">
-                                                <rect key="frame" x="0.0" y="320" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="352" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Final Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wme-wZ-smZ">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -318,6 +344,7 @@
                 <outlet property="StackExpectedPricce" destination="gbs-Hv-8eA" id="GJO-2g-EF0"/>
                 <outlet property="StackFinalPrice" destination="3Cq-td-kVg" id="hO6-9S-di5"/>
                 <outlet property="StackYourPrice" destination="gkr-xe-wZX" id="ZOk-EF-Vtg"/>
+                <outlet property="StatckValidity" destination="QQf-Am-SDJ" id="PRz-wN-KF5"/>
                 <outlet property="lblApplication" destination="Bro-Rc-ElZ" id="o7E-W2-Jfg"/>
                 <outlet property="lblColor" destination="Vnn-S0-VmP" id="S2k-ib-Cm7"/>
                 <outlet property="lblExpectedPrice" destination="5Xd-s0-oNe" id="vej-0f-Nm6"/>
@@ -328,6 +355,7 @@
                 <outlet property="lblShortage" destination="jvw-gm-unY" id="e82-bF-LHT"/>
                 <outlet property="lblSupply" destination="rSN-Mf-Nfe" id="xAq-rn-smQ"/>
                 <outlet property="lblType" destination="9LP-dt-QPD" id="UKU-Mu-jPK"/>
+                <outlet property="lblVality" destination="Rco-Sb-pGX" id="RoY-ZD-ydo"/>
                 <outlet property="lblWash" destination="mh5-p3-yxk" id="Ayx-Ml-vow"/>
                 <outlet property="lblYourPrice" destination="xRx-mZ-kE7" id="g2y-TU-MDD"/>
                 <outlet property="mainView" destination="6mg-7T-Cvi" id="kol-Cm-ugo"/>

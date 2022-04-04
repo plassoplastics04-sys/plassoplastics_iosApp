@@ -9,10 +9,10 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
-        <array key="Kastelov - Axiforma Bold.otf">
+        <array key="Axiforma-Bold.ttf">
             <string>Axiforma-Bold</string>
         </array>
-        <array key="Kastelov - Axiforma SemiBold.otf">
+        <array key="Axiforma-SemiBold.ttf">
             <string>Axiforma-SemiBold</string>
         </array>
     </customFonts>
@@ -29,14 +29,14 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rzg-sf-onG">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="299"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Best Place to Sell Plastic Scrap!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nVQ-AW-Twf">
-                                <rect key="frame" x="15" y="47" width="310" height="56"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="The Best Place to Buy Plastic Scrap!" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nVQ-AW-Twf">
+                                <rect key="frame" x="15" y="55" width="310" height="48"/>
                                 <fontDescription key="fontDescription" name="Axiforma-Bold" family="Axiforma" pointSize="24"/>
                                 <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.89465291609999997" colorSpace="custom" customColorSpace="sRGB"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Hi Abhishek," textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QlO-5F-Aft">
-                                <rect key="frame" x="15" y="12" width="310" height="20"/>
+                                <rect key="frame" x="15" y="12" width="310" height="17"/>
                                 <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="17"/>
                                 <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                 <nil key="highlightedColor"/>
@@ -58,6 +58,7 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="nVQ-AW-Twf" firstAttribute="leading" secondItem="QlO-5F-Aft" secondAttribute="leading" id="5ca-Fw-8LJ"/>
+                            <constraint firstItem="nVQ-AW-Twf" firstAttribute="top" secondItem="QlO-5F-Aft" secondAttribute="bottom" constant="26" id="NLr-da-saP"/>
                             <constraint firstAttribute="trailing" secondItem="nVQ-AW-Twf" secondAttribute="trailing" constant="50" id="UM0-U9-L9D"/>
                             <constraint firstAttribute="bottom" secondItem="nuY-CF-rpV" secondAttribute="bottom" constant="20" id="Zr1-0u-i2x"/>
                             <constraint firstAttribute="trailing" secondItem="nuY-CF-rpV" secondAttribute="trailing" constant="20" id="c2H-Vn-Qvv"/>
@@ -66,7 +67,6 @@
                             <constraint firstItem="nuY-CF-rpV" firstAttribute="leading" secondItem="Rzg-sf-onG" secondAttribute="leading" constant="20" id="h6d-72-bVw"/>
                             <constraint firstItem="nuY-CF-rpV" firstAttribute="top" secondItem="nVQ-AW-Twf" secondAttribute="bottom" constant="20" id="oI9-ts-hFA"/>
                             <constraint firstItem="QlO-5F-Aft" firstAttribute="top" secondItem="Rzg-sf-onG" secondAttribute="top" constant="12" id="rSN-v5-LQi"/>
-                            <constraint firstItem="nVQ-AW-Twf" firstAttribute="top" secondItem="QlO-5F-Aft" secondAttribute="bottom" constant="15" id="uXc-01-dma"/>
                         </constraints>
                     </view>
                 </subviews>
@@ -81,7 +81,7 @@
             <connections>
                 <outlet property="AdCollectionView" destination="nuY-CF-rpV" id="NjY-vc-Nrj"/>
                 <outlet property="labelNamw" destination="QlO-5F-Aft" id="aQw-VN-ud3"/>
-                <outlet property="lblName" destination="nVQ-AW-Twf" id="Xz1-uV-kGt"/>
+                <outlet property="lblHead" destination="nVQ-AW-Twf" id="iYB-Qo-3id"/>
             </connections>
             <point key="canvasLocation" x="176.08695652173915" y="159.04017857142856"/>
         </tableViewCell>

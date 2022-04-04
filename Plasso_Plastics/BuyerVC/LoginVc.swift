@@ -85,6 +85,12 @@ func validation ()-> Bool
         createAlert(title: "plasso", message: "Please Enter Number")
         return false
         }
+        guard let number = tfNumber.text, Int(number.count) >= 10 else
+        {
+            createAlert(title: "plasso", message: "Enter Valid Number")
+            return false
+        }
+        
   return true
 }
 }

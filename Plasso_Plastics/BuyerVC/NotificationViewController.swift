@@ -10,9 +10,11 @@ import UIKit
 class NotificationViewController: UIViewController {
 
     
-    var details = ["1", "2", "3", "4", "5", "6", "7"]
+  
     var Details : NotificationData?
     var notificatioArray = [Notifications]()
+    var  Dates : [String] = []
+    let datePicker = UIDatePicker()
     
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var UiView: UIView!
@@ -106,7 +108,36 @@ extension NotificationViewController : UITableViewDataSource{
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let cell = tableView.dequeueReusableCell(withIdentifier: "NotificationBuyerHeader")  as? NotificationBuyerHeader
         
-        cell?.lblRecent.text = Details?.notification?[section].date
+        
+        
+        
+        let dateFormatterGet = DateFormatter()
+                dateFormatterGet.dateFormat = "MM-dd-yyyy"
+        datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
+                 // Convert Date to String
+                 let current_date_get =  dateFormatterGet.string(from: datePicker.minimumDate!)
+        print(current_date_get)
+        let date_get =  self.getFormattedDate(strDate: (Details?.notification?[section].date)!, currentFomat: "dd MMM yyyy", expectedFromat: "MM-dd-yyyy")
+        let today = Date()
+        let format = DateFormatter()
+        let modifiedDate = Calendar.current.date(byAdding: .day, value: -1, to: today)!
+        format.dateFormat = "yyyy-MM-dd HH:mm:ss Z"
+        let finalDate = format.string(from: modifiedDate)
+
+        let newDate = self.getFormattedDate(strDate: finalDate, currentFomat: "yyyy-MM-dd HH:mm:ss Z", expectedFromat: "MM-dd-yyyy")
+        print(modifiedDate)
+        
+        if current_date_get == date_get {
+            cell?.lblRecent.text = "Recent"
+        }
+        
+        else if date_get == newDate {
+            cell?.lblRecent.text = "Yesterday"
+        }
+        else{
+            cell?.lblRecent.text = Details?.notification?[section].date
+            
+        }
         return cell
     }
     
@@ -142,4 +173,15 @@ extension NotificationViewController{
     }
 }
         
+
+extension NotificationViewController{
+func getFormattedDate(strDate: String , currentFomat:String, expectedFromat: String) -> String{
+    let dateFormatterGet = DateFormatter()
+    dateFormatterGet.dateFormat = currentFomat
+
+    let date : Date = dateFormatterGet.date(from: strDate) ?? Date()
+    dateFormatterGet.dateFormat = expectedFromat
+    return dateFormatterGet.string(from: date)
+}
+}
 

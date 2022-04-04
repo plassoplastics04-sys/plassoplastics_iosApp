@@ -9,17 +9,20 @@ import UIKit
 
 class NotificationVC: UIViewController {
 
-    
-   
-    var Details : NotificationData?
-    var notificatioArray = [Notifications]()
-    
-
-
-  //  var details = ["1", "2", "3", "4", "5", "6"]
+//MARK: - Outlet's
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewBack: UIView!
-    override func viewDidLoad() {
+    
+//MARK: - Property's
+    var Details : NotificationData?
+    var notificatioArray = [Notifications]()
+    var  Dates : [String] = []
+    let datePicker = UIDatePicker()
+    
+    
+    override func viewDidLoad()
+  
+    {
         super.viewDidLoad()
         hitApi()
         initSetup()
@@ -34,7 +37,7 @@ class NotificationVC: UIViewController {
 
 }
 
-
+//MARK: - Extension
 extension NotificationVC{
     func initSetup(){
         tblView.delegate = self
@@ -98,17 +101,41 @@ extension NotificationVC : UITableViewDataSource{
 
         cell.lblTime.text = notificatioArray[indexPath.section].list?[indexPath.row].time
         cell.selectionStyle = .none
-        
-        
         return cell
     }
-    
-   
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         let cell = tableView.dequeueReusableCell(withIdentifier: "NotificatioheaderCell")  as? NotificatioheaderCell
         
-        cell?.lblHeader.text = Details?.notification?[section].date
+        let dateFormatterGet = DateFormatter()
+                dateFormatterGet.dateFormat = "MM-dd-yyyy"
+        datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
+                 // Convert Date to String
+                 let current_date_get =  dateFormatterGet.string(from: datePicker.minimumDate!)
+        print(current_date_get)
+        let date_get =  self.getFormattedDate(strDate: (Details?.notification?[section].date)!, currentFomat: "dd MMM yyyy", expectedFromat: "MM-dd-yyyy")
+        let today = Date()
+        let format = DateFormatter()
+        let modifiedDate = Calendar.current.date(byAdding: .day, value: -1, to: today)!
+        format.dateFormat = "yyyy-MM-dd HH:mm:ss Z"
+        let finalDate = format.string(from: modifiedDate)
+
+        let newDate = self.getFormattedDate(strDate: finalDate, currentFomat: "yyyy-MM-dd HH:mm:ss Z", expectedFromat: "MM-dd-yyyy")
+        print(modifiedDate)
+        
+        if current_date_get == date_get {
+            cell?.lblHeader.text = "Recent"
+        }
+        
+        else if date_get == newDate {
+            cell?.lblHeader.text = "Yesterday"
+        }
+        else{
+            cell?.lblHeader.text = Details?.notification?[section].date
+            
+        }
+
+        
         return cell
     }
     
@@ -143,5 +170,17 @@ extension NotificationVC{
     }
         
         
+}
+}
+
+extension NotificationVC{
+func getFormattedDate(strDate: String , currentFomat:String, expectedFromat: String) -> String{
+    let dateFormatterGet = DateFormatter()
+    dateFormatterGet.dateFormat = currentFomat
+
+    let date : Date = dateFormatterGet.date(from: strDate) ?? Date()
+
+    dateFormatterGet.dateFormat = expectedFromat
+    return dateFormatterGet.string(from: date)
 }
 }

@@ -14,6 +14,7 @@ class Historyvc: UIViewController {
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var imgHistory: UIImageView!
     @IBOutlet weak var lblHistory: UILabel!
+    @IBOutlet weak var FilterBtn: UIButton!
     
 
 // MARK: - Property's
@@ -21,6 +22,7 @@ class Historyvc: UIViewController {
   //  var reversed = [status]()
     var testData : statusBuyer?
     var pageCount = 1
+    var type = 0
     var isLoadingList : Bool = false
 
     
@@ -112,6 +114,7 @@ extension Historyvc: UITableViewDelegate,UITableViewDataSource
         vc.hidesBottomBarWhenPushed = true
         vc.Id = HistoryArray[indexPath.row].id ?? 0
         vc.pushType = 1
+        vc.type = 3
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
     }
     
@@ -149,12 +152,14 @@ extension Historyvc {
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
                         self.HistoryArray.append((data?.data?[i])!)
+                        type = 1
                     }
                     //HistoryArray = Array(reversed.reversed())
                 }
                 isLoadingList = false
                 tvlHistory.reloadData()
                 check()
+                hide()
                 break
             case .failure(_):
                 break
@@ -171,6 +176,14 @@ extension Historyvc {
             imgHistory.isHidden = true
             lblHistory.isHidden = true
             setui()
+        }
+    }
+    func hide(){
+        if type == 1{
+            FilterBtn.isHidden = false
+        }
+        else{
+            FilterBtn.isHidden = true
         }
     }
 }

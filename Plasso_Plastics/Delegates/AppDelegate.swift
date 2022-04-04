@@ -110,17 +110,9 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         print("working")
         //Push Notification
-        
         let info = notification.request.content.userInfo
-        // get Action key by hashable value
         let type = info[AnyHashable("type")] as? String
         let msg = info[AnyHashable("message")] as? String
-        
-        
-        // info[AnyHashable("message")] = ""
-        
-        // content.body = info[AnyHashable("message")].html2String
-    
         completionHandler([.sound,.badge,.alert])
     }
     

@@ -57,6 +57,7 @@ extension RequestDetailViewController{
         tblView.register(UINib(nibName: "RejectionCell", bundle: nil),forCellReuseIdentifier: "RejectionCell")
         tblView.register(UINib(nibName: "SendRatingCell", bundle: nil),forCellReuseIdentifier: "SendRatingCell")
         tblView.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
+        tblView.register(UINib(nibName: "RatingTableCell", bundle: nil),forCellReuseIdentifier: "RatingTableCell")
         
     }
 }
@@ -111,6 +112,7 @@ extension RequestDetailViewController : UITableViewDataSource{
                 cell.StackExpectedPricce.isHidden = false
                 cell.lblExpectedPrice.text = "\("₹") \(StatusData?.final_price_buyer ?? ""  )"
             }
+            cell.StatckValidity.isHidden = true
             cell.StackFinalPrice.isHidden = true
         return cell
         }
@@ -169,12 +171,45 @@ extension RequestDetailViewController : UITableViewDataSource{
             }
         }
         else{
+            if StatusData?.buyer_rating == nil{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
                 fatalError("wrong")
+            }
+            
+            cell.callBack = {
+                ItemDetailViewModel.shared.SendRatingSeller(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
+                    [unowned self] data in
+                    switch data{
+                    case .success(_ , _):
+                        self.hitApi()
+                       break
+                   case .failure(_):
+                       break
+                }
+                }
             }
             cell.selectionStyle = .none
             return cell
         }
+            else{
+                guard let cell = tableView.dequeueReusableCell(withIdentifier: "RatingTableCell", for: indexPath) as? RatingTableCell else {
+                   
+                    fatalError("wrong")
+                }
+                cell.ViewBack.layer.cornerRadius = 12
+                cell.ViewTopBack.roundUpperBothCorner(cornerRadius: 12)
+               
+                cell.lblName.text = StatusData?.buyer_rating?.user?.name
+                cell.lblComment.text = StatusData?.buyer_rating?.review
+                cell.lblImage.kf.setImage(with: URL(string: "\(StatusData?.buyer_rating?.user?.image ?? "")"), placeholder: nil, options: nil)
+                cell.ViewStar.settings.fillMode = .precise
+                cell.ViewStar.rating = Double(StatusData?.buyer_rating?.rating ?? "0") ?? 0.0
+                cell.ViewStar.isUserInteractionEnabled = false
+                cell.selectionStyle = .none
+                return cell
+            }
+        }
+            
     }
 }
 

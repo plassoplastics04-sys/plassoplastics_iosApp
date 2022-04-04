@@ -88,7 +88,7 @@ extension Getstartedvc: UITextFieldDelegate
             createAlert(title: "plasso", message: "Enter Valid Number")
             return false
         }
-        guard let number = txtmobile.text, Int(number.count) >= 9 else
+        guard let number = txtmobile.text, Int(number.count) >= 10 else
         {
             createAlert(title: "plasso", message: "Enter Valid Number")
             return false

@@ -19,7 +19,7 @@ class HomeTopcell: UITableViewCell {
     }
     @IBOutlet weak var AdCollectionView: UICollectionView!
     @IBOutlet weak var labelNamw: UILabel!
-    @IBOutlet weak var lblName: UILabel! 
+    @IBOutlet weak var lblHead: UILabel! 
     
     override func awakeFromNib() {
         super.awakeFromNib()

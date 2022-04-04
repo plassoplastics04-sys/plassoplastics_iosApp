@@ -99,6 +99,8 @@ struct status : Codable{
     let moisture, shortage: String?
     let price: String?
     let expected_price: String?
+    let final_price_seller: String?
+     let final_price_buyer: String?
     let remaining_amount: String?
     let additional_information: String?
     let status, product_status, payment_status: Int?
@@ -165,6 +167,7 @@ struct ItemDetailBuyer : Codable{
     let price: String?
    let expected_price : String?
    let final_price_seller: String?
+    let final_price_buyer: String?
    let validity: String?
    let  latitude: String?
    let longitude: String?

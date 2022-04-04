@@ -106,6 +106,7 @@ extension ItemDetailViewController : UITableViewDataSource{
             }
            
             cell.lblExpectedPrice.text = request?.price
+            cell.StatckValidity.isHidden = true
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
             return cell

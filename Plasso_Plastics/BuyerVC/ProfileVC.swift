@@ -86,10 +86,19 @@ class ProfileVC: UIViewController {
     }
     
     @IBAction func btnLogout(_ sender: Any) {
-        clearUserDefaluts()
-        let story = UIStoryboard(name: "Main", bundle:nil)
-        let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
-        navigationController?.setViewControllers([vc], animated: false)
+        let leavingAlert = UIAlertController(title: "Plasso", message: "Are you sure want to Logout?", preferredStyle: .alert)
+        let saveAction = UIAlertAction(title: "Yes", style: .default, handler: { (alert) in
+            
+            self.clearUserDefaluts()
+            let story = UIStoryboard(name: "Main", bundle:nil)
+            let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
+            self.navigationController?.setViewControllers([vc], animated: false)
+        })
+        leavingAlert.addAction(saveAction)
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: { (alert) in
+         })
+        leavingAlert.addAction(cancelAction)
+        present(leavingAlert, animated: true, completion: nil)
     }
 }
 

@@ -100,7 +100,7 @@ class OtpVC: UIViewController {
 //        if validation(){
 //            verifyOtp()
 //        }
-        var otp = "\(firstTxt.text!)\(secondTxt.text!)\(thirdtxt.text!)\(fourthtxt.text!)"
+        let otp = "\(firstTxt.text!)\(secondTxt.text!)\(thirdtxt.text!)\(fourthtxt.text!)"
         
         if otp == "1234"{
              Chnge()
@@ -207,7 +207,7 @@ extension OtpVC{
         let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
             //KRProgressHUD.dismiss()
             if (error != nil) {
-                print(error)
+                print(error ?? "")
             }
             else
             {
@@ -276,7 +276,7 @@ extension OtpVC{
     
     func Chnge(){
         
-        AuthenticationViewModel.shared.login(user_type: "1", mobile_no: Int(mobtxt ?? "")){ [unowned self] data  in
+        AuthenticationViewModel.shared.login(user_type: "1", mobile_no: Int(mobtxt)){ [unowned self] data  in
             switch data{
             case .success(let data, let code):
                 if (code == 400)
@@ -291,7 +291,7 @@ extension OtpVC{
                     self.navigationController?.pushViewController(vc, animated: true)
                 }
                 break
-            case .failure(let error):
+            case .failure(_):
                 break
             }
             

@@ -65,7 +65,7 @@ class SignUpBussinessDetails: UIViewController {
         if validation(){
             AuthenticationViewModel.shared.Signup(comapanyName: txtCompanyName.text, panNo: txtPan.text, gstNo: txtGst.text){ [unowned self] data  in
                 switch data{
-                case .success(let data, _):
+                case .success(_, _):
                     let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "Welcomevc") as? Welcomevc
                     self.navigationController?.pushViewController(vc!, animated: true)
                     break
@@ -158,7 +158,7 @@ extension SignUpBussinessDetails {
                      let error = responseDict.value(forKey: "error") ?? 0
                      let message = responseDict.value(forKey: "message") ?? ""
                         let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
-                         print("contentInfo:---->",contentInfo)
+                     print("contentInfo:---->",contentInfo ?? "")
                          let contentDict = contentInfo
                         // print(contentInfo?["lgnm"])
                          self.Cname = contentInfo?["tradeNam"] as? String ?? ""

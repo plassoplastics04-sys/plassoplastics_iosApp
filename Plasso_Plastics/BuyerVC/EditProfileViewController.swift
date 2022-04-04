@@ -7,6 +7,7 @@
 
 import UIKit
 import Alamofire
+import Photos
 import IBAnimatable
 
 class EditProfileViewController: UIViewController {
@@ -42,7 +43,17 @@ class EditProfileViewController: UIViewController {
     
 
     @IBAction func btnAddimage(_ sender: Any) {
-        imagePicker.present(from:view)
+        let status = PHPhotoLibrary.authorizationStatus()
+        switch status {
+        case .notDetermined:
+            createAlert(title: "Permission Denied", message: "Please Provide Permission")
+        case .denied, .restricted:
+          createAlert(title: "Permission Denied", message: "Please Provide Permission")
+        case .authorized:
+            imagePicker.present(from:view)        @unknown default:
+           fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
+        }
+        //imagePicker.present(from:view)
     }
     
     @IBAction func btnBack(_ sender: Any) {

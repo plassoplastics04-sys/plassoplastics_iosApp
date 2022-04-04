@@ -20,10 +20,18 @@ struct RequestDetail : Codable{
     let requestStatus : Requeststatus?
     let request_images: [SellerProductImage]?
     let order_image: [SellerProductImage]?
+    let seller_rating: Rating?
+    let buyer_rating: Rating?
     let details : Details?
     let quantity_unit: Quantity?
 }
 
+//struct UserRatings : Codable{
+//    let id:Int?
+//    //let rating: String?
+//   // let review: String?
+//
+//}
 struct Requeststatus: Codable{
     let placed: String?
     let progress: String?
@@ -77,7 +85,7 @@ class ItemDetailViewModel{
                       "request_id": id ]
         as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .SellerRequestDetail, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestDetail>) in
+        NetworkManager.instance.request(endPoint: .BuyerRequestDetail, parameters: params, showIndicator: true, completion: { (result:NetworkResult<RequestDetail>) in
             switch result{
             case .success(let data, let code):
                 completion(.success(data ,code))
@@ -99,6 +107,29 @@ class ItemDetailViewModel{
                    "review": Review ] as [String:Any]
         
         NetworkManager.instance.request(endPoint: .RatingSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<SellerRating>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+
+        
+        
+    }
+    func SendRatingBuyer( request_id: Int?,transaction: Double?, quality_of_order: Double?, delivery: Double?, others: Double?, Review: String?,completion: @escaping (NetworkResult<SellerRating>) -> Void) {
+        
+    let params = [ "request_id":request_id,//required
+                   "transaction":transaction,
+                   "quality_of_order":quality_of_order,
+                   "delivery":delivery,
+                   "others":others,
+                   "review": Review ] as [String:Any]
+        
+        NetworkManager.instance.request(endPoint: .BuyerRating, parameters: params, showIndicator: true, completion: { (result:NetworkResult<SellerRating>) in
             switch result{
             case .success(let data, let code):
                 completion(.success(data ,code))

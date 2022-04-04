@@ -72,7 +72,7 @@ extension OrderDetailVc{
         tvlOrder.register(UINib(nibName: "RejectionCell", bundle: nil),forCellReuseIdentifier: "RejectionCell")
         tvlOrder.register(UINib(nibName: "SendRatingCell", bundle: nil),forCellReuseIdentifier: "SendRatingCell")
         tvlOrder.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
-        
+        tvlOrder.register(UINib(nibName: "RatingTableCell", bundle: nil),forCellReuseIdentifier: "RatingTableCell")
     }
 }
 //MARK: - Extension Table view Delegate
@@ -124,7 +124,7 @@ extension OrderDetailVc : UITableViewDataSource{
                 cell.StackExpectedPricce.isHidden = false
                 cell.lblExpectedPrice.text = "\("₹") \(StatusData?.final_price_buyer ?? ""  )"
             }
-    
+            cell.StatckValidity.isHidden = true
             cell.StackFinalPrice.isHidden = true
             cell.selectionStyle = .none
             return cell
@@ -185,27 +185,44 @@ extension OrderDetailVc : UITableViewDataSource{
         }
         
         else{
+               if StatusData?.seller_rating == nil{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
                 fatalError("wrong")
             }
             
             cell.callBack = {
-                ItemDetailViewModel.shared.SendRatingSeller(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
+                ItemDetailViewModel.shared.SendRatingBuyer(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
                     [unowned self] data in
                     switch data{
                     case .success(_ , _):
                         self.hitApi()
-                       //tvlOrder.reloadData()
                        break
                    case .failure(_):
                        break
                 }
                 }
             }
-            
             cell.selectionStyle = .none
-            
             return cell
+            }
+            else {
+                guard let cell = tableView.dequeueReusableCell(withIdentifier: "RatingTableCell", for: indexPath) as? RatingTableCell else {
+                    fatalError("wrong")
+                }
+               
+                cell.ViewBack.layer.cornerRadius = 12
+                
+                //cell.ViewbottomBack.dropShadow()
+                cell.lblName.text = StatusData?.seller_rating?.user?.name
+                cell.lblComment.text = StatusData?.seller_rating?.review
+                cell.lblImage.kf.setImage(with: URL(string: "\(StatusData?.seller_rating?.user?.image ?? "")"), placeholder: nil, options: nil)
+                cell.ViewStar.settings.fillMode = .precise
+                cell.ViewStar.rating = Double(StatusData?.seller_rating?.rating ?? "0") ?? 0.0
+                cell.ViewStar.isUserInteractionEnabled = false
+                cell.selectionStyle = .none
+                return cell
+            }
+            
         }
         
     }

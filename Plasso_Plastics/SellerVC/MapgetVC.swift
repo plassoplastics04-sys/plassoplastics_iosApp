@@ -22,6 +22,8 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
     var city = ""
     var lat = Double()
     var long =  Double()
+    var lat1 = Double()
+    var long1 =  Double()
     var delegate : CallBack?
     var darkMarkerIndex = 0
     let locationManager = CLLocationManager()
@@ -161,15 +163,16 @@ extension MapgetVC :GMSAutocompleteViewControllerDelegate
        
         self.dismiss(animated: true, completion: {
             self.address_txt.text = LocationManager.shared.currentCity
+            self.lat1 = place.coordinate.latitude
+            self.long1 = place.coordinate.longitude
             Request.shared.longitude = place.coordinate.longitude
             Request.shared.latitude = place.coordinate.latitude
             Request.shared.address = LocationManager.shared.currentCity
-//            let storyboard: UIStoryboard = UIStoryboard(name: "Login", bundle: nil)
-////            let viewController = storyboard.instantiateViewController(withIdentifier: "ConfirmLocationVC") as! ConfirmLocationVC
-//            viewController.lat = self.lat
-//            viewController.long = self.long
-//            self.navigationController?.pushViewController(viewController, animated: true)
-        
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
+                let coordinate = CLLocationCoordinate2D(latitude: self.lat1, longitude: self.long1)
+                self.mapview.camera = GMSCameraPosition(target: coordinate, zoom: 15, bearing: 0, viewingAngle: 0)
+            }
+
         })
         
        

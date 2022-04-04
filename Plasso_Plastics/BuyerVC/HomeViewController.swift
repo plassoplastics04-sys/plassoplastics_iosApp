@@ -146,10 +146,20 @@ extension HomeViewController: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         
         if section == 1{
+            if requestArray.count == 0{
+            return nil
+        }
+            else {
             return viewHeaderTop
         }
+        }
         else if section == 2{
+            if ratingArray.count == 0{
+            return nil
+        }
+            else {
             return viewbottom
+        }
         }
         else{
             return nil
@@ -158,7 +168,12 @@ extension HomeViewController: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 1
         {
-            return 20
+            if requestArray.count == 0{
+                return 1
+        }
+            else {
+                return 20
+        }
         }
         else if section == 2
         {
@@ -172,7 +187,10 @@ extension HomeViewController: UITableViewDelegate,UITableViewDataSource
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         if indexPath.section == 1
         {
-            if requestArray.count <= 2{
+            if requestArray.count == 0{
+                 return 0
+             }
+           else if requestArray.count <= 2{
             return 250
             }
             else if requestArray.count > 2{

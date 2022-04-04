@@ -9,25 +9,48 @@ import UIKit
 
 class HistoryVC: UIViewController {
 
+    @IBOutlet weak var FileterBtn: UIButton!
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewTop: UIView!
     @IBOutlet weak var imgHistory: UIImageView!
     @IBOutlet weak var lblHistory: UILabel!
     
     var historyArray = [status]()
- //   var reversedNames = [status]()
     var testData : statusBuyer?
+    var pageCount = 1
+    var isLoadingList : Bool = false
+    var type = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
-         hitApi()
-       
-        
+        historyArray.removeAll()
+         //hitApi()
+//        Request.shared.selectedScrapId.removeAll()
+//        Request.shared.selectedScrap.removeAll()
+        Request.shared.FromDate = ""
+        Request.shared.toDate = ""
         // Do any additional setup after loading the view.
     }
+    
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        historyArray.removeAll()
+        hitApi()
+        Request.shared.selectedScrapId.removeAll()
+        Request.shared.selectedScrap.removeAll()
+        Request.shared.FromDate = ""
+        Request.shared.toDate = ""
+    }
+    
     @IBAction func btnFilter(_ sender: Any) {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterViewController") as! FilterViewController
+        vc.callBack = {
+            self.historyArray.removeAll()
+            self.pageCount = 1
+            self.hitApi()
+        }
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }
@@ -35,6 +58,7 @@ class HistoryVC: UIViewController {
 }
 
 extension HistoryVC {
+    
     func setui()
     {
         viewTop.dropShadow()
@@ -43,7 +67,6 @@ extension HistoryVC {
         tblView.isUserInteractionEnabled = true
         self.tblView.dataSource = self
         tblView.register(UINib(nibName: "OrderDetailCell", bundle: nil),forCellReuseIdentifier: "OrderDetailCell")
-        
     }
     
 }
@@ -65,7 +88,8 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
         cell.lblweight.text = historyArray[indexPath.row].quantity ?? ""
         cell.lblAmount.text = historyArray[indexPath.row].price
          cell.lblType.text = historyArray[indexPath.row].details?.scrap_type?.scrap_type_name
-        cell.lblDate.text = historyArray[indexPath.row].requested_on
+         cell.lblDate.text = historyArray[indexPath.row].requested_on
+        cell.lblValidDate.text = historyArray[indexPath.row].validity
         if (historyArray[indexPath.row].request_images?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(historyArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{
@@ -81,30 +105,41 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = ( self.storyboard?.instantiateViewController(withIdentifier: "RequestDetailViewController") as? RequestDetailViewController)!
+        vc.pushType = 1
         vc.Id = historyArray[indexPath.row].id ?? 0
+        vc.type = 3
         UIApplication.topViewController()?.navigationController?.pushViewController(vc, animated: true)
 
     }
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let offset = scrollView.contentOffset.y
+        let contenHeight = scrollView.contentSize.height
+        if offset > contenHeight - scrollView.frame.height && testData?.total ?? 0 > historyArray.count{
+            if !isLoadingList{
+            self.isLoadingList = true
+            pageCount = pageCount + 1
+            hitApi()
+        }
+    }
+}
 }
 
 
 extension HistoryVC {
     func hitApi(){
-        HomeViewModel.shared.buyerStatus(type: 3, page: 1, fromDate: "", toDate: ""){
+        HomeViewModel.shared.buyerStatus(type: 3, page: pageCount, fromDate: "", toDate: ""){
             [unowned self] data in
-           
             switch data{
-                
-                
             case .success(let data , let code):
                 if let count = data?.data?.count , count > 0{
                     for i in 0...count - 1{
                         self.historyArray.append((data?.data?[i])!)
+                        type = 1
                     }
-                   // statusarray = Array(reversedNames.reversed())
                 }
-             
+             isLoadingList = false
                 tblView.reloadData()
+                hide()
                 check()
                 break
             case .failure(_):
@@ -119,9 +154,18 @@ extension HistoryVC {
             tblView.isHidden = true
         }
         else{
+            tblView.isHidden = false
             imgHistory.isHidden = true
             lblHistory.isHidden = true
             setui()
+        }
+    }
+    func hide(){
+        if type == 1{
+            FileterBtn.isHidden = false
+        }
+        else{
+            FileterBtn.isHidden = true
         }
     }
 }

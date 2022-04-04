@@ -57,6 +57,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     var SelectedAssets = [PHAsset]()
     var washStatus = Int()
     var supplyType = Int()
+    var imagPickUp : UIImagePickerController!
     var clear = 0
     
     //MARK: - DropDown functions
@@ -124,7 +125,18 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     }
     
     @IBAction func btnAddImages(_ sender: Any) {
-        addImage()
+        let status = PHPhotoLibrary.authorizationStatus()
+             switch status {
+             case .notDetermined:
+                 createAlert(title: "Permission Denied", message: "Please Provide Permission")
+             case .denied, .restricted:
+               createAlert(title: "Permission Denied", message: "Please Provide Permission")
+             case .authorized:
+               addImageButton()
+             @unknown default:
+                fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
+             }
+            // addImage()
     }
     @IBAction func btnPost(_ sender: Any) {
         if validation(){
@@ -138,6 +150,8 @@ extension RequestViewController {
     func initSetup(){
         imgCollectionview.delegate = self
         imgCollectionview.dataSource = self
+        tvInfo.delegate = self
+        TFSelectWash.delegate = self
         ViewDashed.addDashedBorder(remove: false)
         
     }
@@ -355,6 +369,47 @@ extension RequestViewController{
 
 //MARK: - Add Image
 extension RequestViewController {
+    func addImageButton(){
+            
+            let ActionSheet = UIAlertController(title: nil, message: "Select Images", preferredStyle: .actionSheet)
+            
+            let cameraPhoto = UIAlertAction(title: "Camera", style: .default, handler: {
+                (alert: UIAlertAction) -> Void in
+                if UIImagePickerController.isSourceTypeAvailable(UIImagePickerController.SourceType.camera){
+                    self.imagPickUp.mediaTypes = ["public.image"]
+                    self.imagPickUp.sourceType = UIImagePickerController.SourceType.camera;
+                    self.present(self.imagPickUp, animated: true, completion: nil)
+                }
+                else
+                {
+                    UIAlertController(title: "iOSDevCenter", message: "No Camera available.", preferredStyle: .alert).show(self, sender: nil)
+                }
+                
+            })
+            
+             let PhotoLibrary = UIAlertAction(title: "Photo Library", style: .default, handler: {
+                (alert: UIAlertAction) -> Void in
+                 self.addImage()
+
+            })
+            let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: {
+                (alert: UIAlertAction) -> Void in
+            })
+            ActionSheet.addAction(cameraPhoto)
+            ActionSheet.addAction(PhotoLibrary)
+            ActionSheet.addAction(cancelAction)
+            
+            if UIDevice.current.userInterfaceIdiom == .pad{
+                let presentC : UIPopoverPresentationController  = ActionSheet.popoverPresentationController!
+                presentC.sourceView = self.view
+                presentC.sourceRect = self.view.bounds
+                self.present(ActionSheet, animated: true, completion: nil)
+            }
+            else{
+                self.present(ActionSheet, animated: true, completion: nil)
+            }
+
+        }
     func addImage()  {
         let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
         var evenAssets = [PHAsset]()
@@ -483,10 +538,10 @@ extension RequestViewController: UITextFieldDelegate
             createAlert(title: "Plasso", message: "Enter Location")
             return false
         }
-        if details.count == 0{
-            createAlert(title: "Plasso", message: "Add image")
-            return false
-        }
+//        if details.count == 0{
+//            createAlert(title: "Plasso", message: "Add image")
+//            return false
+//        }
         
         if (tfWashStatus.text == "Washed"){
             guard let selectW = TFSelectWash.text, !selectW.isBlank else{
@@ -502,6 +557,24 @@ extension RequestViewController: UITextFieldDelegate
         }
             return true
         }
+    
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        let data = TFSelectWash.text ?? ""
+        if Int(data) ?? 0 > 50
+        {
+            let alertView = UIAlertController(title: "plasso", message: "Cannot Enter More Than 50", preferredStyle: .alert)
+            let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                self.TFSelectWash.becomeFirstResponder()
+          
+            })
+            alertView.addAction(action)
+            self.present(alertView, animated: true, completion: nil)
+            
+            
+           // createAlert(title: "Plasso", message: " Cannot Enter More Than 50")
+           //
+        }
+    }
     }
 
 

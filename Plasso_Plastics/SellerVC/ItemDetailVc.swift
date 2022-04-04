@@ -86,7 +86,6 @@ extension ItemDetailVc : UITableViewDataSource{
             cell.lblApplication.text = request?.details?.application
             cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
             cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
-
             cell.lblSupply.text = request?.details?.supply_type
             cell.lblWash.text = WashType
             if washType == 1{
@@ -99,7 +98,8 @@ extension ItemDetailVc : UITableViewDataSource{
             else{
                 print("")
             }
-            cell.lblExpectedPrice.text =  "\("₹") \(request?.price ?? "")"
+            cell.lblExpectedPrice.text =  "\("₹") \(request?.final_price_buyer ?? "")"
+            cell.StatckValidity.isHidden = true
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
             return cell
@@ -216,8 +216,13 @@ extension ItemDetailVc{
             createAlert(title: "Plasso", message: "Please Enter Location")
             return false
         }
+        if details.count == 0{
+            createAlert(title: "Plasso", message: "Add image")
+            return false
+        }
         return true
     }
+   
 }
 
 //MARK: - Extension Image Picker

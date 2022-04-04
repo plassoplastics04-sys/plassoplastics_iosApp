@@ -10,6 +10,7 @@ import IBAnimatable
 import DropDown
 import AVFoundation
 import AVKit
+import Photos
 import DBAttachmentPickerController
 import BSImagePicker
 
@@ -65,6 +66,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     var washStatus = Int()
     var supplyType = Int()
     var clear = 0
+    var imagPickUp : UIImagePickerController!
     
     
     //MARK: - DropDown functions
@@ -86,12 +88,9 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
         super.viewWillAppear(true)
         typeOfScrap()
         initSetup()
-//        if clear == 0 {
-            //scrlVie.scrollToTop()
             heightTf.constant = 0
             heightviewWashStatus.constant = 58
             TFSelectWash.isHidden = true
-       // }
     }
     
     
@@ -126,7 +125,19 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     }
     //MARK: - Action's
     @IBAction func AddImageBtn(_ sender: Any) {
-        addImage()
+        let status = PHPhotoLibrary.authorizationStatus()
+             switch status {
+             case .notDetermined:
+                 createAlert(title: "Permission Denied", message: "Please Provide Permission")
+             case .denied, .restricted:
+               createAlert(title: "Permission Denied", message: "Please Provide Permission")
+             case .authorized:
+                addImageButton()
+             @unknown default:
+                fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
+             }
+            
+       // addImage()
     }
     @IBAction func btnTypeOfScrap(_ sender: Any) {
         dropScrapType.dataSource = ScrapTypeArray
@@ -175,6 +186,7 @@ extension Requestvc {
         imgCollectionview.delegate = self
         imgCollectionview.dataSource = self
         tvInfo.delegate = self
+        TFSelectWash.delegate = self
         ViewDashed.addDashedBorder(remove: false)
         
     }
@@ -401,6 +413,52 @@ extension Requestvc: CallBack{
 
 //MARK: - Add Image
 extension Requestvc {
+    func addImageButton(){
+            
+            let ActionSheet = UIAlertController(title: nil, message: "Select Images", preferredStyle: .actionSheet)
+            
+            let cameraPhoto = UIAlertAction(title: "Camera", style: .default, handler: {
+                (alert: UIAlertAction) -> Void in
+                if UIImagePickerController.isSourceTypeAvailable(UIImagePickerController.SourceType.camera){
+                    self.imagPickUp.mediaTypes = ["public.image"]
+                    self.imagPickUp.sourceType = UIImagePickerController.SourceType.camera;
+                    self.present(self.imagPickUp, animated: true, completion: nil)
+                }
+                else
+                {
+                    UIAlertController(title: "iOSDevCenter", message: "No Camera available.", preferredStyle: .alert).show(self, sender: nil)
+                }
+                
+            })
+            
+             let PhotoLibrary = UIAlertAction(title: "Photo Library", style: .default, handler: {
+                (alert: UIAlertAction) -> Void in
+                 self.addImage()
+
+            })
+            let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: {
+                (alert: UIAlertAction) -> Void in
+            })
+            ActionSheet.addAction(cameraPhoto)
+            ActionSheet.addAction(PhotoLibrary)
+            ActionSheet.addAction(cancelAction)
+            
+            if UIDevice.current.userInterfaceIdiom == .pad{
+                let presentC : UIPopoverPresentationController  = ActionSheet.popoverPresentationController!
+                presentC.sourceView = self.view
+                presentC.sourceRect = self.view.bounds
+                self.present(ActionSheet, animated: true, completion: nil)
+            }
+            else{
+                self.present(ActionSheet, animated: true, completion: nil)
+            }
+
+        }
+    
+    
+    
+    
+    
     func addImage()  {
         let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
         var evenAssets = [PHAsset]()
@@ -409,6 +467,8 @@ extension Requestvc {
         imagePicker.settings.selection.max = 5
         imagePicker.settings.theme.selectionStyle = .numbered
         imagePicker.settings.selection.unselectOnReachingMax = false
+        
+        
         
         self.presentImagePicker(imagePicker, select: { (asset) in
             print("Selected: \(asset)")
@@ -425,9 +485,7 @@ extension Requestvc {
             for i in 0..<assets.count
             {
                 self.SelectedAssets.append(assets[i])
-                
             }
-            
             self.convertAssetToImages()
             
         })
@@ -445,25 +503,16 @@ extension Requestvc:ImagePickerDelegate{
                 let option = PHImageRequestOptions()
                 var thumbnail = UIImage()
                 option.isSynchronous = true
-                
-                
                 manager.requestImage(for: SelectedAssets[i], targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info)->Void in
                     thumbnail = result!
-                    
                 })
-                
                 let data = thumbnail.jpegData(compressionQuality: 0.7)
                 let newImage = UIImage(data: data!)
-                
-                
                 self.details.append(newImage! as UIImage)
-                
             }
-            
         }
         
         if self.SelectedAssets.count > 0{
-            
             self.imgCollectionview.reloadData()
         }
     }
@@ -549,6 +598,23 @@ extension Requestvc: UITextFieldDelegate
         }
             return true
         }
+    
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        let data = TFSelectWash.text ?? ""
+        if Double(data) ?? 0 > 50.000000 {
+            let alertView = UIAlertController(title: "plasso", message: "Cannot Enter More Than 50", preferredStyle: .alert)
+            let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                self.TFSelectWash.becomeFirstResponder()
+          
+            })
+            alertView.addAction(action)
+            self.present(alertView, animated: true, completion: nil)
+            
+//            createAlert(title: "Plasso", message: " Cannot Enter More Than 50")
+//            TFSelectWash.becomeFirstResponder()
+        }
+    }
+              
     }
     
     
@@ -563,14 +629,17 @@ extension Requestvc: UITextFieldDelegate
 
 extension Requestvc: UITextViewDelegate
 {
+    
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         let maxLength = 300
         let currentString: NSString = (textView.text ?? "") as NSString
         let newString: NSString = currentString.replacingCharacters(in: range, with: text) as NSString
-        
-       //currentString.replacingCharacters(in: range, with: string) as NSString
         return newString.length <= maxLength
 }
+    
+    
+    
+    
 }
 
 
@@ -581,6 +650,10 @@ extension Requestvc : MyProtocol{
         self.imgCollectionview.reloadData()
     }
 }
+
+
+
+
     
     
     

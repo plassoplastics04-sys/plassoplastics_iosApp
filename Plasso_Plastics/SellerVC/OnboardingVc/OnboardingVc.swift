@@ -7,6 +7,7 @@
 
 import UIKit
 import JXPageControl
+import Photos
 
 
 class OnboardingVc: UIViewController {
@@ -55,10 +56,15 @@ class OnboardingVc: UIViewController {
         self.clvSpalsh.isPagingEnabled = true
         self.setui()
         
+        
+        PHPhotoLibrary.requestAuthorization({status in
+            
+        })
 //        pgControl.transform = CGAffineTransform(scaleX: 1.8, y: 1.8)
     }
     private func setui()
     {
+        
        // self.eclipis.currentPage = imgArray.count
     }
     

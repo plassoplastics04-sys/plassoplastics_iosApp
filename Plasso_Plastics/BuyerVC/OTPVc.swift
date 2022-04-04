@@ -28,7 +28,7 @@ class OTPVc: UIViewController {
     var textotp = ""
     var txtPin = Int()
     var timer:Timer?
-    var timeLeft = 30
+    var timeLeft = 60
     var MobileNumber = String()
     var code = Int()
     
@@ -37,6 +37,7 @@ class OTPVc: UIViewController {
         super.viewDidLoad()
         Border()
         initSetup()
+        setupTimer()
         OtpSend()
         lblNumber.text = MobileNumber
         
@@ -60,7 +61,14 @@ class OTPVc: UIViewController {
 //        if validation(){
 //            verifyOtp()
 //        }
-       Chnge()
+        
+        let otp = "\(tf1.text!)\(tf2.text!)\(tf3.text!)\(tf4.text!)"
+        
+        if otp == "1234"{
+             Chnge()
+        } else {
+            createAlert(title: "Plasso " , message: "Enter Otp")
+        }
     }
     
     @IBAction func chngeBtn(_ sender: Any) {
@@ -69,6 +77,10 @@ class OTPVc: UIViewController {
     
     
     @IBAction func btnResend(_ sender: Any) {
+        timeLeft = 60
+        btnResend.isHidden = true
+        lblResend.isHidden = false
+        setupTimer()
         OtpSend()
     }
     
@@ -84,12 +96,13 @@ extension OTPVc{
     }
     @objc func onTimerFires() {
         timeLeft -= 1
-        lblResend.text = "\(timeLeft) Resend code in"
+        lblResend.text = " Resend code in \(timeLeft)"
         if timeLeft <= 0 {
             btnResend.isEnabled = true
             btnResend.setTitle("Resend OTP", for: .normal)
             btnResend.setTitleColor(#colorLiteral(red: 0.2745098174, green: 0.4862745106, blue: 0.1411764771, alpha: 1), for: .normal)
             lblResend.isHidden = true
+            btnResend.isHidden = false
             timer?.invalidate()
             timer = nil
         }

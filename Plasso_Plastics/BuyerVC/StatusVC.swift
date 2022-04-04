@@ -12,6 +12,7 @@ class StatusVC: UIViewController {
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var segments: CustomSegmentedControl!
+    @IBOutlet weak var FilterBtn: UIButton!
     
     
     
@@ -19,6 +20,7 @@ class StatusVC: UIViewController {
     var title_text = String()
     var requestType = 1
     var pageCount = 1
+    var type = 0
     var statusarray = [status]()
     var testData : statusBuyer?
     var isLoadingList : Bool = false
@@ -59,6 +61,7 @@ class StatusVC: UIViewController {
         {
             requestType = 1
             pageCount = 1
+            type = 0
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
             Request.shared.FromDate = ""
@@ -74,6 +77,7 @@ class StatusVC: UIViewController {
            
             requestType = 2
             pageCount = 1
+            type = 0
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
             Request.shared.FromDate = ""
@@ -173,15 +177,26 @@ extension StatusVC{
                           for i in 0...count - 1
                 {
                           self.statusarray.append((data?.data?[i])!)
+                              type = 1
                 }
             }
                 isLoadingList = false
+                hide()
                 tblView.reloadData()
                 break
             case .failure(_):
                 break
             }
             
+        }
+    }
+    
+    func hide(){
+        if type == 1{
+            FilterBtn.isHidden = false
+        }
+        else{
+            FilterBtn.isHidden = true
         }
     }
 }

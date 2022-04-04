@@ -36,8 +36,8 @@ extension StartedVC{
         mainView.dropShadows()
         viewHeader.layer.cornerRadius = 16
         StartBtn.layer.cornerRadius = 12
-        lbl1.setLineHeight(lineHeight: 2)
-        lbl2.setLineHeight(lineHeight: 2)
+//        lbl1.setLineHeight(lineHeight: 2)
+//        lbl2.setLineHeight(lineHeight: 2)
         StartBtn.setTitleColor(#colorLiteral(red: 0.9999960065, green: 1, blue: 1, alpha: 1), for: .normal)
     }
 }

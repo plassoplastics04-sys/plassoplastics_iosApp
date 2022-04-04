@@ -42,7 +42,13 @@ class SendRatingCell: UITableViewCell {
     }
     
     @IBAction func btnSubmit(_ sender: UIButton) {
+    
         self.callBack?()
     }
     
+    
+    
+    
 }
+
+

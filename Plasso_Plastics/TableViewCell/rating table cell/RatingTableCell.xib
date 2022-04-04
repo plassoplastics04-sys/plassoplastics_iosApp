@@ -9,14 +9,14 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <customFonts key="customFonts">
+        <array key="Axiforma-Bold.ttf">
+            <string>Axiforma-Bold</string>
+        </array>
         <array key="Axiforma-Regular.ttf">
             <string>Axiforma-Regular</string>
         </array>
         <array key="Axiforma-SemiBold.ttf">
             <string>Axiforma-SemiBold</string>
-        </array>
-        <array key="Metropolis-SemiBold.otf">
-            <string>Metropolis-SemiBold</string>
         </array>
     </customFonts>
     <objects>
@@ -46,32 +46,19 @@
                                                 </constraints>
                                             </view>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You rated" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nlB-Of-YMM">
-                                                <rect key="frame" x="15" y="15" width="55.5" height="15.5"/>
-                                                <fontDescription key="fontDescription" name="Metropolis-SemiBold" family="Metropolis" pointSize="13"/>
+                                                <rect key="frame" x="15" y="12" width="79" height="16"/>
+                                                <fontDescription key="fontDescription" name="Axiforma-Bold" family="Axiforma" pointSize="16"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="fill" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="beH-bJ-S9s">
-                                                <rect key="frame" x="303" y="16.5" width="55" height="13"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" constant="55" id="4Vz-bf-5CS"/>
-                                                    <constraint firstAttribute="height" constant="13" id="KZg-xL-c0a"/>
-                                                </constraints>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="plain" title="Edit">
-                                                    <fontDescription key="titleFontDescription" name="Metropolis-SemiBold" family="Metropolis" pointSize="13"/>
-                                                </buttonConfiguration>
-                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <constraints>
                                             <constraint firstItem="IYu-5h-jxX" firstAttribute="leading" secondItem="nKd-kY-Jxg" secondAttribute="leading" id="0tP-lx-CfV"/>
                                             <constraint firstAttribute="trailing" secondItem="IYu-5h-jxX" secondAttribute="trailing" id="Qdc-Le-WLy"/>
-                                            <constraint firstItem="beH-bJ-S9s" firstAttribute="centerY" secondItem="nlB-Of-YMM" secondAttribute="centerY" id="RLW-1o-fh4"/>
-                                            <constraint firstAttribute="trailing" secondItem="beH-bJ-S9s" secondAttribute="trailing" constant="15" id="TWu-cR-ZCk"/>
                                             <constraint firstAttribute="bottom" secondItem="IYu-5h-jxX" secondAttribute="bottom" id="hn0-gT-mQm"/>
                                             <constraint firstItem="nlB-Of-YMM" firstAttribute="leading" secondItem="nKd-kY-Jxg" secondAttribute="leading" constant="15" id="lmA-oa-33D"/>
-                                            <constraint firstItem="nlB-Of-YMM" firstAttribute="top" secondItem="nKd-kY-Jxg" secondAttribute="top" constant="15" id="qLI-Dw-wNK"/>
+                                            <constraint firstItem="nlB-Of-YMM" firstAttribute="top" secondItem="nKd-kY-Jxg" secondAttribute="top" constant="12" id="qLI-Dw-wNK"/>
                                             <constraint firstAttribute="height" constant="40" id="qoY-uf-7jc"/>
                                         </constraints>
                                     </view>

@@ -104,6 +104,7 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
             cell.delegate = self
             cell.selectionStyle = .none
             cell.arrayBnaner = self.bannerArray
+            cell.lblHead.text = "The Best Place to Sell Plastic Scrap!"
             if let name:String = MyUserDefaults.instance.get(key: .name){
                 cell.labelNamw.text = "Hi" + " " + name + ","
             }
@@ -214,7 +215,7 @@ extension Homevc{
             print(data)
             
             switch data{
-            case .success(let data , let code):
+            case .success(let data , _):
                 self.homefeed = data
                // print(data?.buyerRequestData)
                 if let count = data?.banner?.count , count > 0{
@@ -243,12 +244,12 @@ extension Homevc{
     func DeviceToken(){
         AuthenticationViewModel.shared.DeviceToken(){
             [unowned self] data in
-            switch data{
-            case .success(let data , let code):
-                break
-            case .failure(_):
-                break
-            }
+//            switch data{
+//            case .success(_ , _):
+//                break
+//            case .failure(_):
+//                break
+//            }
         }
     }
 }

@@ -79,11 +79,23 @@ class Profilevc: UIViewController {
     
     
     @IBAction func btnLogOut(_ sender: Any) {
-       
-            clearUserDefaluts()
+        
+        
+        
+        let leavingAlert = UIAlertController(title: "Plasso", message: "Are you sure want to Logout?", preferredStyle: .alert)
+        let saveAction = UIAlertAction(title: "Yes", style: .default, handler: { (alert) in
+            
+            self.clearUserDefaluts()
             let story = UIStoryboard(name: "Main", bundle:nil)
             let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
-            navigationController?.setViewControllers([vc], animated: false)            
+            self.navigationController?.setViewControllers([vc], animated: false)
+        })
+        leavingAlert.addAction(saveAction)
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: { (alert) in
+
+         })
+        leavingAlert.addAction(cancelAction)
+        present(leavingAlert, animated: true, completion: nil)
         }
     }
 
@@ -103,8 +115,8 @@ extension Profilevc{
             data  in
             print(data)
             switch data{
-            case .success(let order , let code):
-                print(order?.id)
+            case .success(let order , _):
+                print(order?.id ?? 0)
                 self.Details = order
                 number = Details?.mobile_no ?? 0
                 dataSet()
@@ -123,7 +135,6 @@ extension Profilevc{
         MyUserDefaults.instance.set(value: "", key: .userType)
         MyUserDefaults.instance.set(value: "", key: .name)
     }
-    
     func dataSet(){
         lblName.text = Details?.name
         lblNumber.text = "+91" + "  " + String(number)

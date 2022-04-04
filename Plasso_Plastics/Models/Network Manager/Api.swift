@@ -51,6 +51,7 @@ enum Api {
     case Call
     case ContactUs
     case BuyerContactUs
+    case BuyerRating
     case DeviceToken
 
     
@@ -99,7 +100,7 @@ enum Api {
         case .DeviceToken: return "api/seller/device-token"
         case .BuyerContactUs: return "api/user/contact-us"
         case .BuyerPostRequest: return "api/user/custom-add-request"
-            
+        case .BuyerRating: return "api/user/rating-review"
         }
     }
 }
