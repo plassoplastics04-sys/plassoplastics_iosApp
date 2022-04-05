@@ -53,6 +53,8 @@ enum Api {
     case BuyerContactUs
     case BuyerRating
     case DeviceToken
+    case AppVersion
+    
 
     
     var value:String{
@@ -101,6 +103,7 @@ enum Api {
         case .BuyerContactUs: return "api/user/contact-us"
         case .BuyerPostRequest: return "api/user/custom-add-request"
         case .BuyerRating: return "api/user/rating-review"
+        case .AppVersion: return "api/app-version"
         }
     }
 }

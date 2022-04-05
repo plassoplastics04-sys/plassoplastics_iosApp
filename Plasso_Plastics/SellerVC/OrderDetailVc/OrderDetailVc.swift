@@ -191,10 +191,15 @@ extension OrderDetailVc : UITableViewDataSource{
             }
             
             cell.callBack = {
-                ItemDetailViewModel.shared.SendRatingBuyer(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
+                ItemDetailViewModel.shared.SendRatingSeller(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
                     [unowned self] data in
                     switch data{
                     case .success(_ , _):
+                        cell.TypeScrapView.rating = 0
+                        cell.QualityView.rating = 0
+                        cell.otherView.rating = 0
+                        cell.DeliveryView.rating = 0
+                        cell.tvWriteReview.text = ""
                         self.hitApi()
                        break
                    case .failure(_):
@@ -211,11 +216,11 @@ extension OrderDetailVc : UITableViewDataSource{
                 }
                
                 cell.ViewBack.layer.cornerRadius = 12
-                
+                cell.ViewTopBack.roundUpperBothCorner(cornerRadius: 12)
                 //cell.ViewbottomBack.dropShadow()
-                cell.lblName.text = StatusData?.seller_rating?.user?.name
+                cell.lblName.text = StatusData?.seller_rating?.seller?.name
                 cell.lblComment.text = StatusData?.seller_rating?.review
-                cell.lblImage.kf.setImage(with: URL(string: "\(StatusData?.seller_rating?.user?.image ?? "")"), placeholder: nil, options: nil)
+                cell.lblImage.kf.setImage(with: URL(string: "\(StatusData?.seller_rating?.seller?.image ?? "")"), placeholder: nil, options: nil)
                 cell.ViewStar.settings.fillMode = .precise
                 cell.ViewStar.rating = Double(StatusData?.seller_rating?.rating ?? "0") ?? 0.0
                 cell.ViewStar.isUserInteractionEnabled = false

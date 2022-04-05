@@ -144,4 +144,27 @@ class ItemDetailViewModel{
         
     }
     
+//    func SendRatingSeller( request_id: Int?,transaction: Double?, quality_of_order: Double?, delivery: Double?, others: Double?, Review: String?,completion: @escaping (NetworkResult<SellerRating>) -> Void) {
+//        
+//    let params = [ "request_id":request_id,//required
+//                   "transaction":transaction,
+//                   "quality_of_order":quality_of_order,
+//                   "delivery":delivery,
+//                   "others":others,
+//                   "review": Review ] as [String:Any]
+//        
+//        NetworkManager.instance.request(endPoint: .RatingSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<SellerRating>) in
+//            switch result{
+//            case .success(let data, let code):
+//                completion(.success(data ,code))
+//                
+//            case .failure( _):
+//                
+//                break
+//            }
+//        })
+//
+//        
+//        
+//    }
 }

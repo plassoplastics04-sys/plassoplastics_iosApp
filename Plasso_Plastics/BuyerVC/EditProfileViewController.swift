@@ -19,7 +19,7 @@ class EditProfileViewController: UIViewController {
     @IBOutlet weak var tfNumber: AnimatableTextField!
     @IBOutlet weak var tfComapnyName: UITextField!
     @IBOutlet weak var tfEmail: UITextField!
-    @IBOutlet weak var tfPan: UITextField!
+//    @IBOutlet weak var tfPan: UITextField!
     @IBOutlet weak var tfGst: UITextField!
     @IBOutlet weak var imgView: UIImageView!
     @IBOutlet weak var viewTopBack: UIView!
@@ -74,7 +74,7 @@ extension EditProfileViewController{
         tfName.layer.cornerRadius = 12
         tfComapnyName.layer.cornerRadius = 12
         tfEmail.layer.cornerRadius = 12
-        tfPan.layer.cornerRadius = 12
+        //tfPan.layer.cornerRadius = 12
         tfGst.layer.cornerRadius = 12
         imgView.layer.cornerRadius = 65
         
@@ -84,7 +84,6 @@ extension EditProfileViewController{
         tfNumber.text = String(Details?.mobile_no ?? 0)
         tfEmail.text = Details?.email
         tfComapnyName.text = Details?.company_name
-        tfPan.text = Details?.pan_no
         tfGst.text = Details?.gst_no
         imgView.kf.setImage(with: URL(string: "\(Details?.image ?? "")"), placeholder: nil, options: nil)
     }
@@ -103,7 +102,7 @@ extension EditProfileViewController: ImagePickerDelegate{
 }
 extension EditProfileViewController{
     func editApi(){
-        ProfileViewModel.shared.editProfileBuyer(name: tfName.text, email: tfEmail.text, number: tfNumber.text, gstno: tfGst.text, panno: tfPan.text, companyName: tfComapnyName.text, profile: Getimage){
+        ProfileViewModel.shared.editProfileBuyer(name: tfName.text, email: tfEmail.text, number: tfNumber.text, gstno: tfGst.text, companyName: tfComapnyName.text, profile: Getimage){
             [unowned self] data in
             switch data{
             case .success(let order , let code):

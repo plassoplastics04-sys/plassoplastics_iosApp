@@ -154,7 +154,6 @@ extension Historyvc {
                         self.HistoryArray.append((data?.data?[i])!)
                         type = 1
                     }
-                    //HistoryArray = Array(reversed.reversed())
                 }
                 isLoadingList = false
                 tvlHistory.reloadData()

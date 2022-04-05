@@ -36,7 +36,6 @@ class SelectUserVc: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
         self.setui()
     }
     private func setui()
@@ -51,6 +50,7 @@ class SelectUserVc: UIViewController {
         self.tblSelected.isScrollEnabled = true
         self.tblSelected.alwaysBounceVertical = false
         self.tblSelected.alwaysBounceHorizontal = false
+        Api()
         
     }
     
@@ -184,3 +184,18 @@ extension SelectUserVc: UITableViewDelegate,UITableViewDataSource
 
 
 
+
+
+extension SelectUserVc{
+    func Api(){
+        AuthenticationViewModel.shared.AppVersion(){
+            [unowned self] data in
+            switch data{
+            case .success(let data , let code):
+                break
+            case .failure(_):
+                break
+            }
+        }
+        }
+    }

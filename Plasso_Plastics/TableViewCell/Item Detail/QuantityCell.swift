@@ -18,6 +18,9 @@ class QuantityCell: UITableViewCell, UITextFieldDelegate {
     @IBOutlet weak var quantiyLbl: UILabel!
     
     
+    var Quantity = 0
+    
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         ViewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
@@ -42,6 +45,4 @@ class QuantityCell: UITableViewCell, UITextFieldDelegate {
         
     }
 }
-
-
 

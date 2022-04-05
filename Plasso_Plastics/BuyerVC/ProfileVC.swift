@@ -140,7 +140,7 @@ extension ProfileVC{
     func dataSet(){
         lblName.text = Details?.name
         lblNumber.text = "+91" + "  " + String(number)
-        lblPanNumber.text = Details?.pan_no
+       // lblPanNumber.text = Details?.pan_no
         lblGst.text = Details?.gst_no
         lblCompanyName.text = Details?.company_name
     }

@@ -89,7 +89,8 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
         cell.lblAmount.text = historyArray[indexPath.row].price
          cell.lblType.text = historyArray[indexPath.row].details?.scrap_type?.scrap_type_name
          cell.lblDate.text = historyArray[indexPath.row].requested_on
-        cell.lblValidDate.text = historyArray[indexPath.row].validity
+        cell.lblValidDate.text = "\("valid till") \(historyArray[indexPath.row].validity ?? "")"
+        
         if (historyArray[indexPath.row].request_images?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(historyArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{

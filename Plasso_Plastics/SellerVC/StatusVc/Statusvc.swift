@@ -14,6 +14,7 @@ class Statusvc: UIViewController {
     @IBOutlet weak var tbl_status: UITableView!
     @IBOutlet weak var segment: CustomSegmentedControl!
     @IBOutlet weak var filterBtn: UIButton!
+    @IBOutlet weak var LblRequet: UILabel!
     
     
     var selectedSegment = Int()
@@ -66,6 +67,7 @@ class Statusvc: UIViewController {
             requestType = 1
             pageCount = 1
             type = 0
+            LblRequet.text = "Requests"
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
             Request.shared.FromDate = ""
@@ -81,6 +83,7 @@ class Statusvc: UIViewController {
             requestType = 2
             pageCount = 1
             type = 0
+            LblRequet.text = "Ongoing Requests"
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
             Request.shared.FromDate = ""
@@ -103,9 +106,9 @@ class Statusvc: UIViewController {
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }
-    
-    
 }
+
+//MARK: - UI Table view Delegate
 extension Statusvc: UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -138,10 +141,10 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return  UITableView.automaticDimension
-        
     }
 
 
+    
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let vc = (AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "OrderDetailVc") as? OrderDetailVc)!
         vc.hidesBottomBarWhenPushed = true
@@ -161,6 +164,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
     }
 }
 }
+
 
 
 extension Statusvc{

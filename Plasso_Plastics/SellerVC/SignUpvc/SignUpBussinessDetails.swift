@@ -11,8 +11,6 @@ class SignUpBussinessDetails: UIViewController {
     @IBOutlet weak var txtLocation: AnimatableTextField!
     @IBOutlet weak var txtGst: AnimatableTextField!
     @IBOutlet weak var txtPan: AnimatableTextField!
-    @IBOutlet weak var imfhoverPan: UIImageView!
-    @IBOutlet weak var imghovergst: UIImageView!
     
     
     var Cname = String()
@@ -29,8 +27,7 @@ class SignUpBussinessDetails: UIViewController {
       
         LocationManager.shared.startUpdating()
         initSetup()
-        imghovergst.isHidden = true
-        imfhoverPan.isHidden = true
+    
     
         //self.setui()
     }
@@ -39,14 +36,14 @@ class SignUpBussinessDetails: UIViewController {
         
     }
     
-    @IBAction func btnGstInfo(_ sender: Any) {
-       createAlert(title: "Plasso", message: "This is not mandatory at the time of enrolment but with in one month you have to supplied this information otherwise you can not trade on this app.")
-        
-    }
+//    @IBAction func btnGstInfo(_ sender: Any) {
+//       createAlert(title: "Plasso", message: "This is not mandatory at the time of enrolment but with in one month you have to supplied this information otherwise you can not trade on this app.")
+//
+//    }
     
-    @IBAction func btnpaninfo(_ sender: Any) {
-       createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
-    }
+//    @IBAction func btnpaninfo(_ sender: Any) {
+//       createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
+//    }
     
     
     @IBAction func back_tap(_ sender: Any)
@@ -83,32 +80,22 @@ extension SignUpBussinessDetails: UITextFieldDelegate
 {
     func validation() -> Bool{
         guard let company = txtCompanyName.text, !company.isBlank else{
-            createAlert(title: "Plasso", message: "Enter Company Name")
+            createAlert(title: "Plasso", message: "Please Enter Company Name")
             
             return false
         }
         guard let location = txtLocation.text, !location.isBlank else{
-            createAlert(title: "Plasso", message: "Enter Location")
+            createAlert(title: "Plasso", message: "Please Enter Location")
             return false
         }
-        if(txtGst.text == ""){
-            return true
+        guard let Gst = txtGst.text, !Gst.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter GST Number")
+            return false
         }
-        else{
-            if (txtPan.text != pan){
-                createAlert(title: "Plasso", message: "Enter Valid Pan")
-                return false
-            }
-            else if(txtCompanyName.text != Cname) {
-                createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
-                return false
-
-            }
-            else{
-                return true
-            }
+    return true
         }
-    }
+    
+    
     func textFieldDidEndEditing(_ textField: UITextField) {
         if (textField == txtGst){
             if valid(){
@@ -118,7 +105,7 @@ extension SignUpBussinessDetails: UITextFieldDelegate
     }
     func valid() -> Bool{
         guard let Gst = txtGst.text, !Gst.isBlank else{
-            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+            //createAlert(title: "Plasso", message: "Please Enter GST Number")
             return false
         }
    return true

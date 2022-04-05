@@ -13,13 +13,12 @@ class EditProfileVc: UIViewController {
     @IBOutlet weak var txtFldPhone: AnimatableTextField!
     @IBOutlet weak var txtFldCompanyName: UITextField!
     @IBOutlet weak var txtFldEmail: UITextField!
-    @IBOutlet weak var txtFldCompanyPAn: UITextField!
+  //  @IBOutlet weak var txtFldCompanyPAn: UITextField!
     @IBOutlet weak var txtFldGST: UITextField!
     @IBOutlet weak var lblName: UILabel!
     @IBOutlet weak var lblPhone: UILabel!
     @IBOutlet weak var lblCompanyNAme: UILabel!
     @IBOutlet weak var lblEmail: UILabel!
-    @IBOutlet weak var lblCompanyPan: UILabel!
     @IBOutlet weak var lblGstNumber: UILabel!
     @IBOutlet weak var imgView: UIImageView!
     
@@ -63,7 +62,7 @@ extension EditProfileVc{
         txtFldPhone.text = String(Details?.mobile_no ?? 0)
         txtFldEmail.text = Details?.email
         txtFldCompanyName.text = Details?.company_name
-        txtFldCompanyPAn.text = Details?.pan_no
+      //  txtFldCompanyPAn.text = Details?.pan_no
         txtFldGST.text = Details?.gst_no
         imgView.kf.setImage(with: URL(string: "\(Details?.image ?? "")"), placeholder: nil, options: nil)
     }
@@ -80,7 +79,7 @@ extension EditProfileVc: ImagePickerDelegate{
 }
 extension EditProfileVc{
     func editApi(){
-        ProfileViewModel.shared.editProfileS(name: txtFldname.text, email: txtFldEmail.text, number: txtFldPhone.text, gstno: txtFldGST.text, panno: txtFldCompanyPAn.text, companyName: txtFldCompanyName.text, profile: Getimage){
+        ProfileViewModel.shared.editProfileS(name: txtFldname.text, email: txtFldEmail.text, number: txtFldPhone.text, gstno: txtFldGST.text, companyName: txtFldCompanyName.text, profile: Getimage){
             [unowned self] data in
             switch data{
             case .success(let order , let code):
@@ -115,23 +114,7 @@ func validation() -> Bool{
         
         return false
     }
-//    if(txtFldGST.text == ""){
-//        return true
-//    }
-//    else{
-//        if (txtFldCompanyPAn.text != pan){
-//            createAlert(title: "Plasso", message: "Enter Valid Pan")
-//            return false
-//        }
-//        else if(txtFldCompanyName.text != Cname) {
-//            createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
-//            return false
-//
-//        }
-//        else{
-//            return true
-//        }
-//    }
+
     return true
 }
   

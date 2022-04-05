@@ -220,6 +220,11 @@ extension ItemDetailVc{
             createAlert(title: "Plasso", message: "Add image")
             return false
         }
+        let Quant = Double(request?.quantity ?? "0") ?? 0.0
+        if Double(QuantityText) ?? 0.0 > Quant{
+            createAlert(title: "Plasso", message: "Quantity is less than Given Quantity")
+            return false
+        }
         return true
     }
    

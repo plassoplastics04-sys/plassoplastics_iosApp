@@ -18,8 +18,8 @@ class SetupProfile2VC: UIViewController {
     @IBOutlet weak var tfGstNo: AnimatableTextField!
     @IBOutlet weak var tfLocation: AnimatableTextField!
     @IBOutlet weak var ContinueBtn: AnimatableButton!
-    @IBOutlet weak var imgGst: UIImageView!
-    @IBOutlet weak var imgPan: UIImageView!
+   // @IBOutlet weak var imgGst: UIImageView!
+  //  @IBOutlet weak var imgPan: UIImageView!
     
     var iconClick = true
     var clickIcon = true
@@ -29,20 +29,20 @@ class SetupProfile2VC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
-        imgGst.isHidden = true
-        imgPan.isHidden = true
+//        imgGst.isHidden = true
+//        imgPan.isHidden = true
     }
     
-    @IBAction func btnGst(_ sender: Any) {
-        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
-
-    }
-    
-    @IBAction func btnPan(_ sender: Any) {
-        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
-
-    }
-    
+//    @IBAction func btnGst(_ sender: Any) {
+//        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
+//
+//    }
+//
+//    @IBAction func btnPan(_ sender: Any) {
+//        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
+//
+//    }
+//
     
     
     
@@ -86,25 +86,13 @@ extension SetupProfile2VC: UITextFieldDelegate
             createAlert(title: "plasso", message: "hello")
             return false
         }
-        if(tfGstNo.text == ""){
-            return true
+        guard let Gst = tfGstNo.text, !Gst.isBlank else{
+            createAlert(title: "Plasso", message: "Please Enter GST Number")
+            return false
         }
-        else{
-            if (tfPanNo.text != pan){
-                createAlert(title: "Plasso", message: "Enter Valid Pan")
-                return false
-            }
-            else if(tfComapanyName.text != Cname) {
-                createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
-                return false
-                
-            }
-            else{
-                return true
-            }
-        }
-        //return true
+           return true
     }
+        //return true
     func textFieldDidEndEditing(_ textField: UITextField) {
         if (textField == tfGstNo){
             if valid(){

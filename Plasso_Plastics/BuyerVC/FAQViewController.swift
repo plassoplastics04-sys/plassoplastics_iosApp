@@ -101,11 +101,10 @@ extension FAQViewController{
                 if let count = data?.data.count , count > 0{
                     for i in 0...count - 1{
                         self.dataArray.append((data?.data[i])!)
-                        
-                       // self.dataArrayQuestion.append((data?.data[i].question)!)
                     }
                 }
-                //lblDate.text  = "\("Last update on") \(data?.data.updated_at ?? "")" ?? ""
+                lblDate.text  = "\("Last update on") \(data?.data[0].updated_at ?? "")"
+              //  lblDate.text  = "\("Last update on") \(data?.data.updated_at ?? "")" ?? ""
                 tblView.reloadData()
                 break
             case .failure(_):

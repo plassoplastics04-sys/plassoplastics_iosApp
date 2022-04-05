@@ -11,6 +11,7 @@ class CallViewController: UIViewController {
 
     var number = Int()
     var orderId = Int()
+    var callBAck:(()->())?
     
     @IBOutlet weak var viewBack: UIView!
     override func viewDidLoad() {
@@ -42,6 +43,7 @@ class CallViewController: UIViewController {
     }
     
     @IBAction func btnMSg(_ sender: Any) {
+        self.callBAck?()
         dismiss(animated: false)
     }
 }

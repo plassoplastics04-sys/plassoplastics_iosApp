@@ -43,6 +43,12 @@ struct callModel : Codable {
     let email : String?
 }
 
+struct AppVesion: Codable{
+      let id: Int?
+      let app_version: String?
+      let force_update: Int?
+}
+
 
 class AuthenticationViewModel{
     
@@ -243,6 +249,18 @@ class AuthenticationViewModel{
     }
     
     
+    func AppVersion(completion: @escaping (NetworkResult<AppVesion>) -> Void){
+        NetworkManager.instance.request(endPoint: .AppVersion,method: .get, showIndicator: false,isBody: false, completion: { (result:NetworkResult<AppVesion>) in
+            switch result{
+            case .success(let data, let code):
+                completion(.success(data ,code))
+                
+            case .failure( _):
+                
+                break
+            }
+        })
+    }
     
 }
 

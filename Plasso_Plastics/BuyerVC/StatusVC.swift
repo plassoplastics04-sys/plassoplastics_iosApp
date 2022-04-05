@@ -13,6 +13,7 @@ class StatusVC: UIViewController {
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var segments: CustomSegmentedControl!
     @IBOutlet weak var FilterBtn: UIButton!
+    @IBOutlet weak var lblTop: UILabel!
     
     
     
@@ -62,6 +63,7 @@ class StatusVC: UIViewController {
             requestType = 1
             pageCount = 1
             type = 0
+            lblTop.text = "Request"
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
             Request.shared.FromDate = ""
@@ -78,6 +80,7 @@ class StatusVC: UIViewController {
             requestType = 2
             pageCount = 1
             type = 0
+            lblTop.text = "Ongoing Requests"
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
             Request.shared.FromDate = ""
@@ -125,8 +128,7 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
             cell.viewBackValid.isHidden = false
             cell.viewbottom.isHidden = false
             cell.heightViewBottom.constant = 35
-            
-            cell.lblValidDate.text = statusarray[indexPath.row].validity
+            cell.lblValidDate.text =  "\("valid till") \(statusarray[indexPath.row].validity ?? "")"
             
         }
         cell.lblweight.text = statusarray[indexPath.row].quantity ?? ""

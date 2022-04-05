@@ -29,8 +29,7 @@ class SetUpProfile1VC: UIViewController {
     }
     
     @IBAction func btnBack(_ sender: Any) {
-        let vc = self.storyboard?.instantiateViewController(withIdentifier: "LoginVc") as! LoginVc
-        navigationController?.popToViewController(vc, animated: true)
+        self.navigationController?.popViewController(animated: true)
     }
     
 
@@ -84,7 +83,6 @@ extension SetUpProfile1VC: UISearchTextFieldDelegate
             createAlert(title: "Plasso", message: "Please Enter Valid Email")
             return false
         }
-      
         return true
     }
     

@@ -43,6 +43,16 @@ class RequestDetailViewController: UIViewController {
     }
     
     @IBAction func btnCall(_ sender: Any) {
+        let vc = self.storyboard?.instantiateViewController(withIdentifier: "CallViewController") as! CallViewController
+        vc.orderId = Id
+        vc.callBAck = {
+            let vc = self.storyboard?.instantiateViewController(withIdentifier: "IndividualViewController") as! IndividualViewController
+            vc.index = self.Id
+            vc.name = self.StatusData?.details?.scrap_type?.scrap_type_name
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
         
     }
 }
@@ -220,7 +230,7 @@ extension RequestDetailViewController{
         ItemDetailViewModel.shared.RequestDetailBuyer(type: type, id: Id){
             [unowned self] data in
             switch data{
-            case .success(let data , let code):
+            case .success(let data , _):
                 StatusData = data
                 if StatusData?.id == nil{
                        let alertView = UIAlertController(title: "plasso", message: "Your product is under process", preferredStyle: .alert)

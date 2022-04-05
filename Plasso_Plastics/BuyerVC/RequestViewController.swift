@@ -538,11 +538,6 @@ extension RequestViewController: UITextFieldDelegate
             createAlert(title: "Plasso", message: "Enter Location")
             return false
         }
-//        if details.count == 0{
-//            createAlert(title: "Plasso", message: "Add image")
-//            return false
-//        }
-        
         if (tfWashStatus.text == "Washed"){
             guard let selectW = TFSelectWash.text, !selectW.isBlank else{
                 createAlert(title: "Plasso", message: "Enter Moisture")

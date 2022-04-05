@@ -22,7 +22,7 @@ class Profilevc: UIViewController {
     @IBOutlet weak var lblNumber: UILabel!
     @IBOutlet weak var lblName: UILabel!
     @IBOutlet weak var lblCompanyName: UILabel!
-    @IBOutlet weak var lblPan: UILabel!
+   // @IBOutlet weak var lblPan: UILabel!
     @IBOutlet weak var lblGstNumber: UILabel!
     @IBOutlet weak var imgView: UIImageView!
     
@@ -138,7 +138,7 @@ extension Profilevc{
     func dataSet(){
         lblName.text = Details?.name
         lblNumber.text = "+91" + "  " + String(number)
-        lblPan.text = Details?.pan_no
+      //  lblPan.text = Details?.pan_no
         lblGstNumber.text = Details?.gst_no
         lblCompanyName.text = Details?.company_name
         imgView.kf.setImage(with: URL(string: "\(Details?.image ?? "")"), placeholder: nil, options: nil)
