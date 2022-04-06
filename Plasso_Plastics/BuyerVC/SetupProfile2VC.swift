@@ -14,6 +14,7 @@ class SetupProfile2VC: UIViewController {
     
     
     @IBOutlet weak var tfComapanyName: AnimatableTextField!
+    @IBOutlet weak var locBtn: UIButton!
     @IBOutlet weak var tfPanNo: AnimatableTextField!
     @IBOutlet weak var tfGstNo: AnimatableTextField!
     @IBOutlet weak var tfLocation: AnimatableTextField!
@@ -23,12 +24,15 @@ class SetupProfile2VC: UIViewController {
     
     var iconClick = true
     var clickIcon = true
+    var GstCheck = false
+    var companyName = String()
     var Cname = String()
     var pan = String()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        locBtn.isUserInteractionEnabled = true
 //        imgGst.isHidden = true
 //        imgPan.isHidden = true
     }
@@ -47,12 +51,17 @@ class SetupProfile2VC: UIViewController {
     
     
     @IBAction func btnLocation(_ sender: Any) {
+        locBtn.isUserInteractionEnabled = false
         let vc = storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
         vc.delegate = self
+        vc.callback = {
+            self.locBtn.isUserInteractionEnabled = true
+        }
         navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func btnContinue(_ sender: Any) {
+        get_data_from_url()
         if validation(){
             AuthenticationViewModel.shared.Signup(comapanyName: tfComapanyName.text, panNo: tfPanNo.text, gstNo: tfGstNo.text){ [unowned self] data  in
                 switch data{
@@ -79,19 +88,46 @@ extension SetupProfile2VC: UITextFieldDelegate
     
     func validation() -> Bool{
         guard let company = tfComapanyName.text, !company.isBlank else{
-            createAlert(title: "plasso", message: "hello")
+            createAlert(title: "plasso", message: "Please Enter Company Name")
             return false
         }
         guard let location = tfLocation.text, !location.isBlank else{
-            createAlert(title: "plasso", message: "hello")
+            createAlert(title: "plasso", message: "Please Enter Location")
             return false
         }
         guard let Gst = tfGstNo.text, !Gst.isBlank else{
             createAlert(title: "Plasso", message: "Please Enter GST Number")
             return false
         }
+        if tfGstNo.text?.count ?? 0 < 15 {
+            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+        if GstCheck == false{
+            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+        let name = tfComapanyName.text
+        let cname = name?.uppercased()
+        if companyName != cname{
+            createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
+            return false
+        }
+        
            return true
     }
+    
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            let maxLength = 15
+            let currentString: NSString = (tfGstNo.text ?? "") as NSString
+            let newString: NSString =
+                currentString.replacingCharacters(in: range, with: string) as NSString
+        if tfGstNo.text?.count ?? 0 == 15 {
+            get_data_from_url()
+        }
+            return newString.length <= maxLength
+        }
         //return true
     func textFieldDidEndEditing(_ textField: UITextField) {
         if (textField == tfGstNo){
@@ -102,7 +138,11 @@ extension SetupProfile2VC: UITextFieldDelegate
     }
     func valid() -> Bool{
         guard let Gst = tfGstNo.text, !Gst.isBlank else{
-            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+            //createAlert(title: "Plasso", message: "Enter GST Number")
+            return false
+        }
+        if tfGstNo.text?.count ?? 0 < 15 {
+            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
             return false
         }
         return true
@@ -113,10 +153,10 @@ extension SetupProfile2VC: UITextFieldDelegate
 
 extension SetupProfile2VC{
     func initSetup(){
-        tfComapanyName.delegate = self
+       // tfComapanyName.delegate = self
         tfGstNo.delegate = self
-        tfPanNo.delegate = self
-        tfLocation.delegate = self
+//        tfPanNo.delegate = self
+//        tfLocation.delegate = self
         
         
         
@@ -133,20 +173,21 @@ extension SetupProfile2VC {
         let urlString = "https://appyflow.in/api/verifyGST?gstNo=\(tfGstNo.text ?? "")&key_secret=Wyw3af2fKHUtbfFBziOyv4XZIVR2"
         Alamofire.request(urlString, method: .get, parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
             print(resposeData.result.value as Any)
-            
             if let responseDict : NSDictionary = resposeData.result.value as? NSDictionary{
-                
                 let error = responseDict.value(forKey: "error") ?? 0
                 let message = responseDict.value(forKey: "message") ?? ""
                 let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
                 print("contentInfo:---->",contentInfo)
                 let contentDict = contentInfo
-                // print(contentInfo?["lgnm"])
-                self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                self.Cname = contentInfo?["lgnm"] as? String ?? ""
+                self.companyName = self.Cname.uppercased()
                 self.pan = contentInfo?["panNo"] as? String ?? ""
+                self.GstCheck = true
                 
                 if error as? Int == 1{
-                    self.createAlert(title: "Plasso", message: message as! String)
+                   // self.createAlert(title: "Plasso", message: "Enter Valid Gst Number" as! String)
+                    self.GstCheck = false
+                    
                 }
                 
             }

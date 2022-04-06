@@ -2,7 +2,7 @@
 //  IteamcolleCell.swift
 //  Plasso_Plastics
 //
-//  Created by Pawan Kumar on 20/09/21.
+//  Created by Udit on 20/09/21.
 //
 
 import UIKit

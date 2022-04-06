@@ -24,9 +24,11 @@ class MapVC: UIViewController {
     var lat1 = Double()
     var long1 =  Double()
     var delegate : DataSet?
+    var callback:(()->())?
     var push : Int?
     var darkMarkerIndex = 0
     let locationManager = CLLocationManager()
+    var mark = GMSMarker()
     
     
     
@@ -34,8 +36,8 @@ class MapVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
         lbladdress.text = LocationManager.shared.currentCity
-    
     Request.shared.longitude = LocationManager.shared.longitude
     Request.shared.latitude = LocationManager.shared.latitude
     Request.shared.pinCode = LocationManager.shared.pincode
@@ -50,6 +52,7 @@ class MapVC: UIViewController {
         print(LocationManager.shared.latitude)
         print(LocationManager.shared.longitude)
         print(LocationManager.shared.pincode)
+        self.setupMarker()
         
         guard let lati:Double? = LocationManager.shared.latitude,let long:Double? = LocationManager.shared.longitude else {
             return
@@ -68,17 +71,18 @@ class MapVC: UIViewController {
 
     
     @IBAction func btnContinue(_ sender: Any) {
-        let address = Request.shared.address
-        let fullAddress = address?.components(separatedBy: ",")
-        
-        let street : String = fullAddress?[0] ?? ""
-        let block : String = fullAddress?[1] ?? ""
-        city = LocationManager.shared.city ?? ""
-       let Final = street + "" + block + " " + city
-        delegate?.sendData(myData: Final)
+        let address = Request.shared.address ?? ""
+//        let fullAddress = address?.components(separatedBy: ",")
+//
+//        let street : String = fullAddress?[0] ?? ""
+//        let block : String = fullAddress?[1] ?? ""
+//        city = LocationManager.shared.city ?? ""
+//       let Final = street + "" + block + " " + city
+        delegate?.sendData(myData: address)
         if push == 1{
             dismiss(animated: false)
         }else{
+            self.callback?()
         popup()
         }
        
@@ -110,6 +114,7 @@ extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
         self.ViewMap.settings.scrollGestures = true
         self.ViewMap.settings.setAllGesturesEnabled(true)
         self.ViewMap.padding = UIEdgeInsets(top: 0, left: 0, bottom: 25, right: 25)
+        self.ViewMap.selectedMarker 
         self.ViewMap.delegate = self
         self.locationManager.delegate = self
         self.locationManager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
@@ -117,6 +122,22 @@ extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
         self.locationManager.startUpdatingLocation()
         self.locationManager.requestAlwaysAuthorization()
     }
+    func setupMarker(){
+            let camera = GMSCameraPosition.camera(withLatitude: lat, longitude: long, zoom: 15.0)
+            ViewMap.camera = camera
+            let marker = GMSMarker()
+            var markerView = UIImageView()
+            markerView = UIImageView(image:UIImage(named: "marker"))
+            
+            marker.iconView = markerView
+            marker.position = CLLocationCoordinate2D(latitude: lat, longitude: long)
+            marker.groundAnchor = CGPoint(x: 0.5, y: 0.5)
+            
+            marker.title = ""
+            marker.snippet = ""
+            marker.map = ViewMap
+            markers.append(marker)
+        }
     
    
 }
@@ -137,18 +158,21 @@ extension MapVC :GMSAutocompleteViewControllerDelegate
     {
         if let address = place.formattedAddress
         {
+            self.lat = place.coordinate.latitude
+            self.long = place.coordinate.longitude
             print(address)
         }
         LocationManager.shared.getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude))
        
         self.dismiss(animated: true, completion: {
-            
-            self.lbladdress.text = LocationManager.shared.currentCity
+            self.setupMarker()
+            self.lbladdress.text = place.formattedAddress
             self.lat1 = place.coordinate.latitude
             self.long1 = place.coordinate.longitude
             Request.shared.longitude = place.coordinate.longitude
             Request.shared.latitude = place.coordinate.latitude
-            Request.shared.address = LocationManager.shared.currentCity
+//            LocationManager.shared.longitude =
+            Request.shared.address = place.formattedAddress
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
                 let coordinate = CLLocationCoordinate2D(latitude: self.lat1, longitude: self.long1)
                 self.ViewMap.camera = GMSCameraPosition(target: coordinate, zoom: 15, bearing: 0, viewingAngle: 0)

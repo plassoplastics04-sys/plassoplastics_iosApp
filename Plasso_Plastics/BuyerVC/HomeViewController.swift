@@ -32,7 +32,7 @@ class HomeViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
-        LocationManager.shared.stopUpdatingLocation()
+       //  LocationManager.shared.stopUpdatingLocation()
         apiHit()
     }
     override func viewWillDisappear(_ animated: Bool) {

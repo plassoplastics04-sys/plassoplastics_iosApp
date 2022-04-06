@@ -25,7 +25,7 @@ class Homevc: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        LocationManager.shared.stopUpdatingLocation()
+       // LocationManager.shared.stopUpdatingLocation()
       //  viewDashed.addDashedBorder(remove: false)
         setui()
         DeviceToken()

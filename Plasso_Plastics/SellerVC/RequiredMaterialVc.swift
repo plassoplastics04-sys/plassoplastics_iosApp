@@ -51,7 +51,7 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
             fatalError("wrong")
             }
         cell.lblColor.text = DataArray[indexPath.row].details?.scrap_color
-        cell.lblQuantity.text = String(DataArray[indexPath.row].quantity ?? 0)
+        cell.lblQuantity.text = String(DataArray[indexPath.row].quantity ?? "")
         cell.lbltype.text = DataArray[indexPath.row].details?.scrap_type?.scrap_type_name
         cell.imgMain.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
      

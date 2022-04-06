@@ -63,7 +63,7 @@ class AuthenticationViewModel{
             "mobile_no" : mobile_no
         ] as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .login, parameters: params, showIndicator: false, loadingText: "", completion: { (result:NetworkResult<Login>) in
+        NetworkManager.instance.request(endPoint: .login, parameters: params, showIndicator: true, loadingText: "", completion: { (result:NetworkResult<Login>) in
             switch result{
             case .success(let data,let code):
                 
@@ -95,7 +95,7 @@ class AuthenticationViewModel{
             "mobile_no" : mobile_no
         ] as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .mobileVerify, parameters: params, showIndicator: false, loadingText: "", completion: { (result:NetworkResult<verify>) in
+        NetworkManager.instance.request(endPoint: .mobileVerify, parameters: params, showIndicator: true, loadingText: "", completion: { (result:NetworkResult<verify>) in
             switch result{
             case .success(let data,let code):
                 print(code)

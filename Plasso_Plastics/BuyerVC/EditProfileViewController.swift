@@ -27,8 +27,10 @@ class EditProfileViewController: UIViewController {
     var Details : profiledetail?
     private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
     
+    var GstCheck = false
     var Cname = String()
     var pan = String()
+    var FCompany = String()
     var Getimage : UIImage?
 
     override func viewDidLoad() {
@@ -36,11 +38,15 @@ class EditProfileViewController: UIViewController {
         
         initSetup()
         setValue()
-      //  tfGst.delegate = self
+       tfGst.delegate = self
         tfNumber.isUserInteractionEnabled = false
-        // Do any additional setup after loading the view.
     }
-    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(false)
+        if valid(){
+        get_data_from_url()
+        }
+    }
 
     @IBAction func btnAddimage(_ sender: Any) {
         let status = PHPhotoLibrary.authorizationStatus()
@@ -137,25 +143,39 @@ func validation() -> Bool{
         
         return false
     }
-//    if(tfGst.text == ""){
-//        return true
-//    }
-//    else{
-//        if (tfPan.text != pan){
-//            createAlert(title: "Plasso", message: "Enter Valid Pan")
-//            return false
-//        }
-//        else if(tfComapnyName.text != Cname) {
-//            createAlert(title: "Plasso", message: "Enter Valid Comapany Name")
-//            return false
-//
-//        }
-//        else{
-//            return true
-//        }
-//    }
+    guard let Gst = tfGst.text, !Gst.isBlank else{
+        createAlert(title: "Plasso", message: "Please Enter GST Number")
+        return false
+    }
+    if tfGst.text?.count ?? 0 < 15 {
+        createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+        return false
+    }
+    if GstCheck == false{
+        createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+        return false
+    }
+    let Cname = tfComapnyName.text
+    let cname = Cname?.uppercased()
+    if FCompany != cname{
+        createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
+        return false
+    }
+
     return true
 }
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            let maxLength = 15
+            let currentString: NSString = (tfGst.text ?? "") as NSString
+            let newString: NSString =
+                currentString.replacingCharacters(in: range, with: string) as NSString
+        
+        if tfGst.text?.count ?? 0 == 15 {
+            get_data_from_url()
+        }
+            return newString.length <= maxLength
+        }
 }
 
 extension EditProfileViewController {
@@ -175,10 +195,13 @@ extension EditProfileViewController {
                          let contentDict = contentInfo
                         // print(contentInfo?["lgnm"])
                          self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                     self.FCompany = self.Cname.uppercased()
                          self.pan = contentInfo?["panNo"] as? String ?? ""
+                     self.GstCheck = true
                      
                      if error as? Int == 1{
-                         self.createAlert(title: "Plasso", message: message as! String)
+                       //  self.createAlert(title: "Plasso", message: message as! String)
+                         self.GstCheck = false
                      }
                      
                  }
@@ -188,23 +211,29 @@ extension EditProfileViewController {
 }
 
 
-//extension EditProfileViewController: UITextFieldDelegate
-//{
-//func textFieldDidEndEditing(_ textField: UITextField) {
-//    if (textField == tfGst){
-//        if valid(){
-//        get_data_from_url()
-//        }
-//}
-//}
-//
-//    func valid() -> Bool{
-//        guard let Gst = tfGst.text, !Gst.isBlank else{
-//            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
-//            return false
-//        }
-//   return true
-//    }
-//
-//}
+extension EditProfileViewController: UITextFieldDelegate
+{
+func textFieldDidEndEditing(_ textField: UITextField) {
+    if (textField == tfGst){
+        if valid(){
+        get_data_from_url()
+        }
+}
+}
+}
+
+extension EditProfileViewController{
+    func valid() -> Bool{
+            guard let Gst = tfGst.text, !Gst.isBlank else{
+                //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+                return false
+            }
+            if tfGst.text?.count ?? 0 < 15 {
+                createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+                return false
+            }
+       return true
+        }
+
+    }
 

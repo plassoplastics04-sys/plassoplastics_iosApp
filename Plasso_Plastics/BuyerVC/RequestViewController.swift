@@ -73,6 +73,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         dropDown()
+      
         tvInfo.delegate = self
         // Do any additional setup after loading the view.
     }
@@ -488,65 +489,64 @@ extension RequestViewController: UITextFieldDelegate
     func validation() -> Bool{
        
         guard let scrapType = tfTypeOfScrap.text, !scrapType.isBlank else{
-            createAlert(title: "Plasso", message: "Select Scrap type")
-            
+            createAlert(title: "Custom Buyer Request", message: "Please select Scrap Type")
             return false
         }
         guard let color = tfColorOfScrap.text, !color.isBlank else{
-            createAlert(title: "Plasso", message: "Enter color")
+            createAlert(title: "Custom Buyer Request", message: "Please enter Scrap Colour")
             return false
         }
         guard let application = tfApplication.text, !application.isBlank else{
-            createAlert(title: "Plasso", message: "Select Application")
+            createAlert(title: "Custom Buyer Request", message: "Please choose the Application")
             
             return false
         }
         guard let scrapForm = tfScrapForm.text, !scrapForm.isBlank else{
-            createAlert(title: "Plasso", message: "Select Scrap form")
+            createAlert(title: "Custom Buyer Request", message: "Please choose Scrap Form")
             return false
         }
         guard let washS = tfWashStatus.text, !washS.isBlank else{
-            createAlert(title: "Plasso", message: "Select Wash Status")
+            createAlert(title: "Custom Buyer Request", message: "Please select Wash Status")
             return false
         }
         
         guard let supply = tfSupplyType.text, !supply.isBlank else{
-            createAlert(title: "Plasso", message: "Select Supply")
+            createAlert(title: "Custom Buyer Request", message: "Select Supply")
             return false
         }
         
         guard let quantity = tfEnterQuantity.text, !quantity.isBlank else{
-            createAlert(title: "Plasso", message: "Enter quantity")
+            createAlert(title: "Custom Buyer Request", message: "Please enter Quantity")
             return false
         }
         guard let unit = tfSelectUnit.text, !unit.isBlank else{
-            createAlert(title: "Plasso", message: "Select Unit")
+            createAlert(title: "Custom Buyer Request", message: "Please select a Unit")
             return false
         }
         
         guard let additional = tvInfo.text, !additional.isBlank else{
-            createAlert(title: "Plasso", message: "Enter Information")
+            createAlert(title: "Custom Buyer Request", message: "Enter Information")
             return false
         }
         
         guard let price = tfPrice.text, !price.isBlank else{
-            createAlert(title: "Plasso", message: "Enter Price")
-            
+            createAlert(title: "Custom Buyer Request", message: "Please enter your Price / Unit")
+
             return false
         }
         guard let location = tfLocation.text, !location.isBlank else{
-            createAlert(title: "Plasso", message: "Enter Location")
+            createAlert(title: "Custom Buyer Request", message: "Please select Scrap Location")
             return false
         }
         if (tfWashStatus.text == "Washed"){
             guard let selectW = TFSelectWash.text, !selectW.isBlank else{
-                createAlert(title: "Plasso", message: "Enter Moisture")
+                createAlert(title: "Custom Buyer Request", message: "Please enter Moisture Percentage")
                 return false
             }
         }
         else if(tfWashStatus.text == "Unwashed"){
             guard let selectW = TFSelectWash.text, !selectW.isBlank else{
-                createAlert(title: "Plasso", message: "Enter Shortage")
+                createAlert(title: "Custom Buyer Request", message: "Please enter Shortage Percentage")
                 return false
             }
         }
@@ -557,10 +557,9 @@ extension RequestViewController: UITextFieldDelegate
         let data = TFSelectWash.text ?? ""
         if Int(data) ?? 0 > 50
         {
-            let alertView = UIAlertController(title: "plasso", message: "Cannot Enter More Than 50", preferredStyle: .alert)
+            let alertView = UIAlertController(title: "Custom Seller Request", message: "Cannot Enter More Than 50", preferredStyle: .alert)
             let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
                 self.TFSelectWash.becomeFirstResponder()
-          
             })
             alertView.addAction(action)
             self.present(alertView, animated: true, completion: nil)

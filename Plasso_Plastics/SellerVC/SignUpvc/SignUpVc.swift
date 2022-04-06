@@ -46,9 +46,10 @@ class SignUpVc: UIViewController {
     
     @IBAction func back_tap (_sender:UIButton)
     {
-        let story = UIStoryboard(name: "Main", bundle:nil)
-        let vc = story.instantiateViewController(withIdentifier: "Getstartedvc") as! Getstartedvc
-        navigationController?.setViewControllers([vc], animated: false)
+        popup()
+//        let story = UIStoryboard(name: "Main", bundle:nil)
+//        let vc = story.instantiateViewController(withIdentifier: "Getstartedvc") as! Getstartedvc
+//        navigationController?.setViewControllers([vc], animated: false)
     }
     
     

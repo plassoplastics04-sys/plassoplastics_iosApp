@@ -48,8 +48,6 @@ class Getstartedvc: UIViewController {
         AuthenticationViewModel.shared.Verify(mobile_no: Int(txtmobile.text ?? "")){ [unowned self] data  in
             switch data{
             case .success(let data, let code):
-                    
-
                 Request.shared.number = Int(txtmobile.text ?? "")
                 let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier:"OtpVC") as? OtpVC
                 vc?.mobtxt = txtmobile.text!

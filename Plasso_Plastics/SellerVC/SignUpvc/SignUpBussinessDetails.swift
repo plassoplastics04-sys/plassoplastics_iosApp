@@ -11,7 +11,7 @@ class SignUpBussinessDetails: UIViewController {
     @IBOutlet weak var txtLocation: AnimatableTextField!
     @IBOutlet weak var txtGst: AnimatableTextField!
     @IBOutlet weak var txtPan: AnimatableTextField!
-    
+    @IBOutlet weak var btnLoc: UIButton!
     
     var Cname = String()
     var pan = String()
@@ -21,10 +21,12 @@ class SignUpBussinessDetails: UIViewController {
     var error = Int()
     var iconClick = true
     var clickIcon = true
+    var GstCheck = false
+    var  companyName = String()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-      
+        btnLoc.isUserInteractionEnabled = true
         LocationManager.shared.startUpdating()
         initSetup()
     
@@ -53,12 +55,17 @@ class SignUpBussinessDetails: UIViewController {
     }
     
     @IBAction func btnLocation(_ sender: Any) {
+        btnLoc.isUserInteractionEnabled = false
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
         vc.delegate = self
+        vc.callback = {
+            self.btnLoc.isUserInteractionEnabled = true
+        }
         self.navigationController?.pushViewController(vc, animated: true)
     }
     
     @IBAction func next_tap(_ sender: Any) {
+        get_data_from_url()
         if validation(){
             AuthenticationViewModel.shared.Signup(comapanyName: txtCompanyName.text, panNo: txtPan.text, gstNo: txtGst.text){ [unowned self] data  in
                 switch data{
@@ -88,13 +95,39 @@ extension SignUpBussinessDetails: UITextFieldDelegate
             createAlert(title: "Plasso", message: "Please Enter Location")
             return false
         }
+        
         guard let Gst = txtGst.text, !Gst.isBlank else{
             createAlert(title: "Plasso", message: "Please Enter GST Number")
             return false
         }
+        if txtGst.text?.count ?? 0 < 15 {
+            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+        if GstCheck == false{
+            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+        let name = txtCompanyName.text
+        let cname = name?.uppercased()
+        if companyName != cname{
+            createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
+            return false
+        }
+        
     return true
         }
-    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            let maxLength = 15
+            let currentString: NSString = (txtGst.text ?? "") as NSString
+            let newString: NSString =
+                currentString.replacingCharacters(in: range, with: string) as NSString
+        if txtGst.text?.count ?? 0 == 15 {
+            get_data_from_url()
+        }
+            return newString.length <= maxLength
+        }
+
     
     func textFieldDidEndEditing(_ textField: UITextField) {
         if (textField == txtGst){
@@ -108,6 +141,10 @@ extension SignUpBussinessDetails: UITextFieldDelegate
             //createAlert(title: "Plasso", message: "Please Enter GST Number")
             return false
         }
+        if txtGst.text?.count ?? 0 < 15 {
+            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
    return true
     }
 }
@@ -117,10 +154,9 @@ extension SignUpBussinessDetails: UITextFieldDelegate
 
 extension SignUpBussinessDetails{
     func initSetup(){
-        txtCompanyName.delegate = self
+        //txtCompanyName.delegate = self
         txtGst.delegate = self
-        txtPan.delegate = self
-        txtLocation.delegate = self
+        //txtLocation.delegate = self
     }
 }
 
@@ -136,7 +172,7 @@ extension SignUpBussinessDetails {
     func get_data_from_url()
      {
          let urlString = "https://appyflow.in/api/verifyGST?gstNo=\(txtGst.text ?? "")&key_secret=Wyw3af2fKHUtbfFBziOyv4XZIVR2"
-             Alamofire.request(urlString, method: .get, parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
+             Alamofire.request(urlString, method: .get , parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
 
                  print(resposeData.result.value as Any)
                  
@@ -147,12 +183,15 @@ extension SignUpBussinessDetails {
                         let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
                      print("contentInfo:---->",contentInfo ?? "")
                          let contentDict = contentInfo
-                        // print(contentInfo?["lgnm"])
-                         self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                     
+                         self.Cname = contentInfo?["lgnm"] as? String ?? ""
+                     self.companyName = self.Cname.uppercased()
                          self.pan = contentInfo?["panNo"] as? String ?? ""
+                     self.GstCheck = true
                      
                      if error as? Int == 1{
-                         self.createAlert(title: "Plasso", message: message as! String)
+                       //  self.createAlert(title: "Plasso", message: "Enter Valid Gst Number" as! String)
+                         self.GstCheck = false
                      }
                      
                  }

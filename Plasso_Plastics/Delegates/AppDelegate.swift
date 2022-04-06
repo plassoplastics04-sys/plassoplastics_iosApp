@@ -12,12 +12,17 @@ import Firebase
 import Messages
 import FirebaseMessaging
 import FirebaseCore
+import IQKeyboardManagerSwift
 
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        
+        
+        IQKeyboardManager.shared.enable = true
+        IQKeyboardManager.shared.toolbarTintColor = #colorLiteral(red: 0.2893536091, green: 0.7578443885, blue: 0.7723215818, alpha: 1)
         // Override point for customization after application launch.
         GMSPlacesClient.provideAPIKey("AIzaSyCehke7XKLi1D6FVDUanfHtzfSVJRrOIHQ")
         GMSServices.provideAPIKey("AIzaSyCehke7XKLi1D6FVDUanfHtzfSVJRrOIHQ")

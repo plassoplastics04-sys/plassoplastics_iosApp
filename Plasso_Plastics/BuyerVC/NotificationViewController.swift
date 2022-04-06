@@ -18,6 +18,8 @@ class NotificationViewController: UIViewController {
     
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var UiView: UIView!
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
        hitApi()

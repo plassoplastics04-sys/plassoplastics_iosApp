@@ -24,8 +24,10 @@ class EditProfileVc: UIViewController {
     
     private lazy var imagePicker = ImagePicker(presentationController: self, delegate: self)
     
+    var GstCheck = false
     var Cname = String()
     var pan = String()
+    var FCompany = String()
     var Getimage : UIImage?
 
     override func viewDidLoad() {
@@ -34,7 +36,13 @@ class EditProfileVc: UIViewController {
         txtFldGST.delegate = self
         txtFldPhone.isUserInteractionEnabled = false
         imgView.layer.cornerRadius = 65
-      
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(false)
+        if valid(){
+        get_data_from_url()
+        }
     }
     
     
@@ -114,57 +122,100 @@ func validation() -> Bool{
         
         return false
     }
+    
+    guard let Gst = txtFldGST.text, !Gst.isBlank else{
+        createAlert(title: "Plasso", message: "Please Enter GST Number")
+        return false
+    }
+    if txtFldGST.text?.count ?? 0 < 15 {
+        createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+        return false
+    }
+    if GstCheck == false{
+        createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+        return false
+    }
+    let Cname = txtFldCompanyName.text
+    let cname = Cname?.uppercased()
+    if FCompany != cname{
+        createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
+        return false
+    }
+    
 
     return true
 }
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+            let maxLength = 15
+            let currentString: NSString = (txtFldGST.text ?? "") as NSString
+            let newString: NSString =
+                currentString.replacingCharacters(in: range, with: string) as NSString
+        
+        if txtFldGST.text?.count ?? 0 == 15 {
+            get_data_from_url()
+        }
+            return newString.length <= maxLength
+        }
   
 }
 
-//extension EditProfileVc {
-//    func get_data_from_url()
-//     {
-//         let urlString = "https://appyflow.in/api/verifyGST?gstNo=\(txtFldGST.text ?? "")&key_secret=Wyw3af2fKHUtbfFBziOyv4XZIVR2"
-//             Alamofire.request(urlString, method: .get, parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
-//
-//                 print(resposeData.result.value as Any)
-//
-//                 if let responseDict : NSDictionary = resposeData.result.value as? NSDictionary{
-//
-//                     let error = responseDict.value(forKey: "error") ?? 0
-//                     let message = responseDict.value(forKey: "message") ?? ""
-//                        let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
-//                         print("contentInfo:---->",contentInfo)
-//                         let contentDict = contentInfo
-//                        // print(contentInfo?["lgnm"])
-//                         self.Cname = contentInfo?["tradeNam"] as? String ?? ""
-//                         self.pan = contentInfo?["panNo"] as? String ?? ""
-//
-//                     if error as? Int == 1{
-//                         self.createAlert(title: "Plasso", message: message as! String)
-//                     }
-//
-//                 }
-//                 }
-//             }
-//
-//}
+extension EditProfileVc {
+    func get_data_from_url()
+     {
+         let urlString = "https://appyflow.in/api/verifyGST?gstNo=\(txtFldGST.text ?? "")&key_secret=Wyw3af2fKHUtbfFBziOyv4XZIVR2"
+             Alamofire.request(urlString, method: .get, parameters: [:], encoding: URLEncoding.httpBody, headers: nil).responseJSON { (resposeData) in
+
+                 print(resposeData.result.value as Any)
+
+                 if let responseDict : NSDictionary = resposeData.result.value as? NSDictionary{
+
+                     let error = responseDict.value(forKey: "error") ?? 0
+                     let message = responseDict.value(forKey: "message") ?? ""
+                        let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
+                         print("contentInfo:---->",contentInfo)
+                         let contentDict = contentInfo
+                        // print(contentInfo?["lgnm"])
+                         self.Cname = contentInfo?["lgnm"] as? String ?? ""
+                     self.FCompany = self.Cname.uppercased()
+                         self.pan = contentInfo?["panNo"] as? String ?? ""
+                         self.GstCheck = true
+                     
+                     if error as? Int == 1{
+                         self.createAlert(title: "Plasso", message: message as! String)
+                         self.GstCheck = false
+                     }
+
+                 }
+                 }
+             }
+
+}
 
 extension EditProfileVc: UITextFieldDelegate
 {
-//func textFieldDidEndEditing(_ textField: UITextField) {
-//    if (textField == txtFldGST){
-//        if valid(){
-//        get_data_from_url()
-//        }
-//}
-    
-    func valid() -> Bool{
-        guard let Gst = txtFldGST.text, !Gst.isBlank else{
-            //createAlert(title: "Plasso", message: "Enter Correct GST Number")
-            return false
+func textFieldDidEndEditing(_ textField: UITextField) {
+    if (textField == txtFldGST){
+        if valid(){
+        get_data_from_url()
         }
-   return true
+}
+    
+}
+}
+extension EditProfileVc{
+    func valid() -> Bool{
+            guard let Gst = txtFldGST.text, !Gst.isBlank else{
+                //createAlert(title: "Plasso", message: "Enter Correct GST Number")
+                return false
+            }
+            if txtFldGST.text?.count ?? 0 < 15 {
+               // createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+                return false
+            }
+       return true
+        }
+
     }
 
-}
+
 

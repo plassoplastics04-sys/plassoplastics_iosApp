@@ -24,7 +24,7 @@ struct Advertisement: Codable{
 }
 struct BuyerRequestData: Codable{
      let id: Int?
-    let quantity : Int?
+    let quantity : String?
 //    let price: String?
     let expected_price : String?
     let final_price_seller: String?

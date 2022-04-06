@@ -15,6 +15,7 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewTop: UIView!
+    @IBOutlet weak var bottom: NSLayoutConstraint!
     
     var request: ItemDetailBuyer?
     var index : Int?
@@ -44,10 +45,8 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     }
     
     @IBAction func BtnRequest(_ sender: Any) {
-        
         self.callMain?()
             //ApiHit()
-      
     }
 }
 
@@ -61,7 +60,24 @@ extension ItemDetailVc{
         tblView.register(UINib(nibName: "QuantityCell", bundle: nil),forCellReuseIdentifier: "QuantityCell")
         tblView.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
         
-    }
+//        NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+//        NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+//
+//            }
+//
+//            @objc private func keyboardwillShow(notification:NSNotification){
+//                if let keyboardFrame:NSValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue {
+//                    let keyboardHeight = keyboardFrame.cgRectValue.height
+//                    bottom.constant = keyboardHeight + 4
+//
+//            }
+//            }
+//            @objc private func keyboardwillHide(){
+//                bottom.constant = 35
+//
+//            }
+        
+}
 }
 
 extension ItemDetailVc : UITableViewDelegate{
@@ -217,12 +233,12 @@ extension ItemDetailVc{
             return false
         }
         if details.count == 0{
-            createAlert(title: "Plasso", message: "Add image")
+            createAlert(title: "Plasso", message: "Please Add Image")
             return false
         }
         let Quant = Double(request?.quantity ?? "0") ?? 0.0
         if Double(QuantityText) ?? 0.0 > Quant{
-            createAlert(title: "Plasso", message: "Quantity is less than Given Quantity")
+            createAlert(title: "Plasso", message: "Please Enter Quantity is less than the Given Quantity")
             return false
         }
         return true

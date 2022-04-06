@@ -22,10 +22,13 @@ class SetUpProfile1VC: UIViewController {
 }
     
     @IBAction func btnNext(_ sender: Any) {
+        if validation(){
         Request.shared.name = tfName.text
         Request.shared.email = tfEmail.text
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "SetupProfile2VC") as! SetupProfile2VC
           self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
     }
     
     @IBAction func btnBack(_ sender: Any) {

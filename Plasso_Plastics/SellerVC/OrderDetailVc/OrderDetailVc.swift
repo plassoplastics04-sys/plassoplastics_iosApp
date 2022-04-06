@@ -191,6 +191,7 @@ extension OrderDetailVc : UITableViewDataSource{
             }
             
             cell.callBack = {
+                if (cell.TypeScrapView.rating != 0) || (cell.DeliveryView.rating != 0) || (cell.QualityView.rating != 0) || (cell.otherView.rating != 0) || (cell.tvWriteReview.text != ""){
                 ItemDetailViewModel.shared.SendRatingSeller(request_id: self.Id, transaction: cell.TypeScrapView.rating, quality_of_order: cell.QualityView.rating, delivery: cell.DeliveryView.rating, others: cell.otherView.rating, Review: cell.tvWriteReview.text) {
                     [unowned self] data in
                     switch data{
@@ -205,6 +206,10 @@ extension OrderDetailVc : UITableViewDataSource{
                    case .failure(_):
                        break
                 }
+                }
+                }
+                else {
+                    self.createAlert(title: "Plasso", message: "Please Enter Rating")
                 }
             }
             cell.selectionStyle = .none
