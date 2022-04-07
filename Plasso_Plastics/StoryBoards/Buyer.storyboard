@@ -3611,28 +3611,18 @@
                                             <action selector="btnBack:" destination="drD-j5-52G" eventType="touchUpInside" id="O1B-eo-59X"/>
                                         </connections>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DTr-B6-UaQ">
-                                        <rect key="frame" x="310" y="40" width="45" height="31"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" image="Search" title=" "/>
-                                        <connections>
-                                            <action selector="btnSearch:" destination="drD-j5-52G" eventType="touchUpInside" id="a2e-0x-LrH"/>
-                                        </connections>
-                                    </button>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="CYk-oV-o8M" firstAttribute="centerX" secondItem="CKR-NN-lu4" secondAttribute="centerX" id="49R-xK-MZN"/>
                                     <constraint firstItem="Poh-wh-frA" firstAttribute="leading" secondItem="CKR-NN-lu4" secondAttribute="leading" constant="20" id="DOo-jb-OKu"/>
                                     <constraint firstItem="CYk-oV-o8M" firstAttribute="centerY" secondItem="Poh-wh-frA" secondAttribute="centerY" id="F6z-zO-hXR"/>
-                                    <constraint firstItem="DTr-B6-UaQ" firstAttribute="centerY" secondItem="CYk-oV-o8M" secondAttribute="centerY" id="OV2-ma-U3e"/>
-                                    <constraint firstAttribute="trailing" secondItem="DTr-B6-UaQ" secondAttribute="trailing" constant="20" id="QDH-c1-9rt"/>
                                     <constraint firstAttribute="height" constant="97" id="RQ9-Am-ZcK"/>
                                     <constraint firstItem="Poh-wh-frA" firstAttribute="top" secondItem="CKR-NN-lu4" secondAttribute="top" constant="48" id="d2S-cE-PaN"/>
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TFc-P6-K0q">
-                                <rect key="frame" x="0.0" y="97" width="375" height="715"/>
+                                <rect key="frame" x="0.0" y="157" width="375" height="655"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="no_messages" translatesAutoresizingMaskIntoConstraints="NO" id="6sr-MV-QPm">
                                         <rect key="frame" x="111.66666666666669" y="133" width="152" height="160"/>
@@ -3651,11 +3641,11 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="xkH-Qg-DKv">
-                                        <rect key="frame" x="0.0" y="0.0" width="375" height="715"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="375" height="655"/>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     </tableView>
                                 </subviews>
-                                <color key="backgroundColor" red="0.83137254900000002" green="0.83137254900000002" blue="0.83137254900000002" alpha="1" colorSpace="calibratedRGB"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="6sr-MV-QPm" firstAttribute="centerX" secondItem="TFc-P6-K0q" secondAttribute="centerX" id="6Pl-Xp-hnZ"/>
                                     <constraint firstAttribute="bottom" secondItem="xkH-Qg-DKv" secondAttribute="bottom" id="6Si-au-TR9"/>
@@ -3667,20 +3657,47 @@
                                     <constraint firstItem="SpP-93-nbw" firstAttribute="centerX" secondItem="6sr-MV-QPm" secondAttribute="centerX" id="zZs-le-v0W"/>
                                 </constraints>
                             </view>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Search By Scrap Type" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Lcd-NO-dku" customClass="AnimatableTextField" customModule="IBAnimatable">
+                                <rect key="frame" x="20" y="107" width="335" height="40"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="12"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="paddingLeft">
+                                        <real key="value" value="15"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                        <real key="value" value="1"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                        <color key="value" red="0.43921568630000002" green="0.43921568630000002" blue="0.43921568630000002" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="color" keyPath="placeholderColor">
+                                        <color key="value" red="0.43921568630000002" green="0.43921568630000002" blue="0.43921568630000002" alpha="0.80120394880000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </textField>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="eOo-nj-HHM"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="CKR-NN-lu4" firstAttribute="trailing" secondItem="eOo-nj-HHM" secondAttribute="trailing" id="8HJ-Fx-uGU"/>
-                            <constraint firstItem="TFc-P6-K0q" firstAttribute="top" secondItem="CKR-NN-lu4" secondAttribute="bottom" id="Ars-E9-NKT"/>
+                            <constraint firstItem="TFc-P6-K0q" firstAttribute="top" secondItem="Lcd-NO-dku" secondAttribute="bottom" constant="10" id="Ca2-J6-NmS"/>
                             <constraint firstItem="CKR-NN-lu4" firstAttribute="top" secondItem="jh1-oM-POE" secondAttribute="top" id="G3h-Yy-k6F"/>
                             <constraint firstItem="eOo-nj-HHM" firstAttribute="trailing" secondItem="TFc-P6-K0q" secondAttribute="trailing" id="Lla-1M-WWu"/>
+                            <constraint firstItem="eOo-nj-HHM" firstAttribute="trailing" secondItem="Lcd-NO-dku" secondAttribute="trailing" constant="20" id="OGe-zW-YZH"/>
+                            <constraint firstItem="Lcd-NO-dku" firstAttribute="height" secondItem="jh1-oM-POE" secondAttribute="height" multiplier="0.0492611" id="cr8-ka-75x"/>
                             <constraint firstAttribute="bottom" secondItem="TFc-P6-K0q" secondAttribute="bottom" id="fAR-8u-A5q"/>
                             <constraint firstItem="CKR-NN-lu4" firstAttribute="leading" secondItem="eOo-nj-HHM" secondAttribute="leading" id="hQU-qH-7qC"/>
+                            <constraint firstItem="Lcd-NO-dku" firstAttribute="leading" secondItem="jh1-oM-POE" secondAttribute="leading" constant="20" id="kWg-9f-ZjW"/>
+                            <constraint firstItem="Lcd-NO-dku" firstAttribute="top" secondItem="CKR-NN-lu4" secondAttribute="bottom" constant="10" id="vGQ-Ny-3cl"/>
                             <constraint firstItem="TFc-P6-K0q" firstAttribute="leading" secondItem="eOo-nj-HHM" secondAttribute="leading" id="y6y-eB-Hhq"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="TfSearch" destination="Lcd-NO-dku" id="rQx-KK-Uyq"/>
                         <outlet property="imgMsg" destination="6sr-MV-QPm" id="3B3-Sd-YGr"/>
                         <outlet property="lblMsg" destination="SpP-93-nbw" id="DQU-1r-e6r"/>
                         <outlet property="tblView" destination="xkH-Qg-DKv" id="r2S-Wq-H2E"/>
@@ -3690,7 +3707,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="cbY-zr-S4X" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3180" y="-1317"/>
+            <point key="canvasLocation" x="3180" y="-1317.4876847290641"/>
         </scene>
         <!--Item Detail View Controller-->
         <scene sceneID="sda-6w-Tig">
@@ -7757,19 +7774,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//6Wl//8DAxQUCQn//w0N//9FRSIiERE0NKamXl4dHQUF
-Tk7//zs76Ojy8t/fzs5mZkBAJyf//6ysbGz//3x8b29VVRkZvr65uf/////29tjYLy///9HR+vp3d0lJ
-///Hxzg4fn7j47a26+vBwaam7u7ExP/////9/QcH+PhiYlJS3NzKyisr1dWzs7CwdHR/f///WVmlpXx8
-/Px+fv//rq7v77m5///NzX9/5+fExH9/19f//9zc4+Pz87u7Hx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//6am//8DAxQUCQn//w0N//9FRSIiERE0NKenXl4dHQUF
+Tk7//zs76enz8+Dgz89mZkBAJyf//62tbGz//3x8b29VVRkZv7+6uv/////399nZLy///9LS+/t3d0lJ
+///IyDg4fn7k5Le37OzCwqen7+/Fxf/////+/gcH+fliYlJS3d3Lyysr1ta0tLGxdHR/f///WVmmpnx8
+/f1+fv//r6/w8Lq6///Ozn9/6OjFxX9/2Nj//93d5OT09Ly8Hx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAClpf//
-ICD//6amra2oqP//qqr//7+/srKrq7m51dXJybCwp6fDw///u7vv7/Ly6+vl5czMvb20tPv72NjOzv7+
-1NTPz8XFr6/f393d/f35+fT06Oi2tvr65ub19dLSwcH39+LiurooKO3t3Nzw8ODgNTXx8eHh//////f3
-p6fKysrKxMTq6uTktbXo6Nvb2dnR0SMj///HxzQ0MjL29jMz8/NDQ8DAUVHX121tLi60tGBgLCx5eeHh
-pqbS0uHhyclxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACmpv//
+ICD//6enrq6pqf//q6v//8DAs7OsrLq61tbKyrGxqKjExP//vLzw8PPz7Ozm5s3Nvr61tfz82dnPz///
+1dXQ0MbGsLDg4N7e/v76+vX16em3t/v75+f29tPTwsL4+OPju7soKO7u3d3x8eHhNTXy8uLi//////j4
+qKjLy8vLxcXr6+Xltrbp6dzc2trS0iMj///IyDQ0MjL39zMz9PRDQ8HBUVHY2G1tLi61tWBgLCx5eeLi
+p6fT0+LiyspxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -10119,19 +10136,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//6Sk//8DAxQUCQn//w0N//9FRSIiERE0NKWlXl4dHQUF
-Tk7//zs75+fx8d7ezc1mZkBAJyf//6urbGz//3x8b29VVRkZvb24uP/////19dfXLy///9DQ+fl3d0lJ
-/v7Gxjg4fn7i4rW16urAwKWl7e3Dw//////8/AcH9/diYlJS29vJySsr1NSysq+vdHR/f///WVmkpHx8
-+/t+fv//ra3u7ri4///MzH9/5ubDw39/1tb//9vb4uLy8rq6Hx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//6Wl//8DAxQUCQn//w0N//9FRSIiERE0NKamXl4dHQUF
+Tk7//zs76Ojy8t/fzs5mZkBAJyf//6ysbGz//3x8b29VVRkZvr65uf/////29tjYLy///9HR+vp3d0lJ
+///Hxzg4fn7j47a26+vBwaam7u7ExP/////9/QcH+PhiYlJS3NzKyisr1dWzs7CwdHR/f///WVmlpXx8
+/Px+fv//rq7v77m5///NzX9/5+fExH9/19f//9zc4+Pz87u7Hx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACkpP//
-ICD//6WlrKynp///qan//76+sbGqqri41NTIyK+vpqbCwv7+urru7vHx6urk5MvLvLyzs/r619fNzf39
-09POzsTErq7e3tzc/Pz4+PPz5+e1tfn55eX09NHRwMD29uHhubkoKOzs29vv79/fNTXw8ODg//////b2
-pqbJycnJw8Pp6ePjtLTn59ra2NjQ0CMj///GxjQ0MjL19TMz8vJDQ7+/UVHW1m1tLi6zs2BgLCx5eeDg
-paXR0eDgyMhxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAClpf//
+ICD//6amra2oqP//qqr//7+/srKrq7m51dXJybCwp6fDw///u7vv7/Ly6+vl5czMvb20tPv72NjOzv7+
+1NTPz8XFr6/f393d/f35+fT06Oi2tvr65ub19dLSwcH39+LiurooKO3t3Nzw8ODgNTXx8eHh//////f3
+p6fKysrKxMTq6uTktbXo6Nvb2dnR0SMj///HxzQ0MjL29jMz8/NDQ8DAUVHX121tLi60tGBgLCx5eeHh
+pqbS0uHhyclxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

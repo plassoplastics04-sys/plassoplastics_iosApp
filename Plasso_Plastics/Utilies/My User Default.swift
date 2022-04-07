@@ -20,7 +20,7 @@ struct MyUserDefaults {
     static var instance = MyUserDefaults()
 
     enum Key:String {
-        case access_token,name,email,user,userType,fcmToken
+        case access_token,name,email,user,userType,fcmToken,address
     }
 
     func set<T>(value:T,key:Key){

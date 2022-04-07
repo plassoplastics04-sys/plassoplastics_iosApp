@@ -106,7 +106,7 @@
                                 </constraints>
                             </view>
                         </subviews>
-                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="fQ5-wR-t4w" firstAttribute="top" secondItem="C7s-gD-mMp" secondAttribute="top" constant="10" id="JAz-wW-Rab"/>
                             <constraint firstItem="fQ5-wR-t4w" firstAttribute="leading" secondItem="C7s-gD-mMp" secondAttribute="leading" constant="20" id="crG-c1-9yQ"/>

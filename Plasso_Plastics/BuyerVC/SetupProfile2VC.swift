@@ -37,6 +37,11 @@ class SetupProfile2VC: UIViewController {
 //        imgPan.isHidden = true
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(true)
+        self.locBtn.isUserInteractionEnabled = true
+        
+    }
 //    @IBAction func btnGst(_ sender: Any) {
 //        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
 //
@@ -142,7 +147,7 @@ extension SetupProfile2VC: UITextFieldDelegate
             return false
         }
         if tfGstNo.text?.count ?? 0 < 15 {
-            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            //createAlert(title: "Plasso", message: "Please Enter valid GST Number")
             return false
         }
         return true

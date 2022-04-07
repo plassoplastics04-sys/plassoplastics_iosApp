@@ -6,16 +6,21 @@
 //
 
 import UIKit
+import IBAnimatable
+
 
 
 class ChatVC: UIViewController {
     
     
+    @IBOutlet weak var tfSearch: AnimatableTextField!
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var viewTop: UIView!
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var lblMsg: UILabel!
     @IBOutlet weak var imgmsg: UIImageView!
+    
+    
     var  Dates : [String] = []
     let datePicker = UIDatePicker()
     
@@ -23,7 +28,7 @@ class ChatVC: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-       
+        tfSearch.delegate = self
         lblMsg.isHidden = true
         imgmsg.isHidden = true
         // Do any additional setup after loading the view.
@@ -47,9 +52,9 @@ extension ChatVC {
         tblView.delegate = self
         tblView.dataSource = self
         tblView.isUserInteractionEnabled = true
-        tblView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
-        viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
-        viewTop.dropShadows()
+       tblView.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+       // viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+       // viewTop.dropShadows()
         tblView.register(UINib(nibName: "ChatTableCell", bundle: nil),forCellReuseIdentifier: "ChatTableCell")
         
     }
@@ -133,8 +138,9 @@ func getFormattedDate(strDate: String , currentFomat:String, expectedFromat: Str
 
 extension ChatVC{
     func hitApi(){
-        ChatViewModel.shared.SellerChatList(search: ""){
+        ChatViewModel.shared.SellerChatList(search: tfSearch.text){
             [unowned self] data in
+            details.removeAll()
             switch data{
             case .success(let data , let code):
                 if let count = data?.count , count > 0{
@@ -158,6 +164,7 @@ extension ChatVC{
             tblView.isHidden = true
         }
         else{
+            tblView.isHidden = false
             lblMsg.isHidden = true
             imgmsg.isHidden = true
             initSetup()
@@ -165,5 +172,10 @@ extension ChatVC{
     }
 }
 
-
+extension ChatVC : UITextFieldDelegate{
+    func textFieldDidChangeSelection(_ textField: UITextField) {
+        hitApi()
+        
+    }
+}
 

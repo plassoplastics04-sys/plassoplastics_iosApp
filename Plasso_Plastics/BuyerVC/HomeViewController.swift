@@ -26,9 +26,15 @@ class HomeViewController: UIViewController {
     @IBOutlet var viewHeaderTop: UIView!
     @IBOutlet weak var TopView: UIView!
     @IBOutlet weak var tblView: UITableView!
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        if let Address:String = MyUserDefaults.instance.get(key: .address){
+        lblAddress.text = Address
+        }
+
     }
     
     override func viewWillAppear(_ animated: Bool) {

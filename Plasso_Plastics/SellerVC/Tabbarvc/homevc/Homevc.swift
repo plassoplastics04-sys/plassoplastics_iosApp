@@ -29,6 +29,9 @@ class Homevc: UIViewController {
       //  viewDashed.addDashedBorder(remove: false)
         setui()
         DeviceToken()
+        if let Address:String = MyUserDefaults.instance.get(key: .address){
+            lblAddress.text = Address
+        }
     }
     override func viewWillAppear(_ animated: Bool) {
         hitApi()

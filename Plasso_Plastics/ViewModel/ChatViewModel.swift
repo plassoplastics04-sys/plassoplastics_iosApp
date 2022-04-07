@@ -67,7 +67,7 @@ class ChatViewModel{
         let params = [
             "request_id": ProductId
         ] as [String:Any]
-        NetworkManager.instance.request(endPoint: .ChatDetailSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[ChatDetails]>) in
+        NetworkManager.instance.request(endPoint: .ChatDetailSeller, parameters: params, showIndicator: false, completion: { (result:NetworkResult<[ChatDetails]>) in
             switch result {
             case .success(let data, let code):
                 completion(.success(data ,code))
@@ -85,7 +85,7 @@ class ChatViewModel{
             "message" : Message
         ] as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .SendMessageSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<SendMessage>) in
+        NetworkManager.instance.request(endPoint: .SendMessageSeller, parameters: params, showIndicator: false, completion: { (result:NetworkResult<SendMessage>) in
             switch result {
             case .success(let data, let code):
                 completion(.success(data ,code))
@@ -116,7 +116,7 @@ class ChatViewModel{
         let params = [
             "request_id": ProductId
         ] as [String:Any]
-        NetworkManager.instance.request(endPoint: .ChatDetailBuyer, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[ChatDetails]>) in
+        NetworkManager.instance.request(endPoint: .ChatDetailBuyer, parameters: params, showIndicator: false, completion: { (result:NetworkResult<[ChatDetails]>) in
             switch result {
             case .success(let data, let code):
                 completion(.success(data ,code))
@@ -133,7 +133,7 @@ class ChatViewModel{
             "message" : Message
         ] as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .SendMessageBuyer, parameters: params, showIndicator: true, completion: { (result:NetworkResult<SendMessage>) in
+        NetworkManager.instance.request(endPoint: .SendMessageBuyer, parameters: params, showIndicator: false, completion: { (result:NetworkResult<SendMessage>) in
             switch result {
             case .success(let data, let code):
                 completion(.success(data ,code))

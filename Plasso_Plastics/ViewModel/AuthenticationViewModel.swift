@@ -19,6 +19,7 @@ struct Login: Codable{
     let access_token : String?
     let user_type: Int?
     let name: String?
+    let address: String?
 }
 struct verify: Codable{
     
@@ -27,6 +28,7 @@ struct signUp: Codable{
     let access_token : String?
     let user_type : String?
     let name : String?
+    let address: String?
 }
 
 struct Faq: Codable{
@@ -74,7 +76,12 @@ class AuthenticationViewModel{
                     MyUserDefaults.instance.set(value: type, key: .userType)
                     let name = data?.name
                     MyUserDefaults.instance.set(value: name, key: .name)
+                    let address = data?.address
+                    MyUserDefaults.instance.set(value: address, key: .address)
                     completion(.success(data, code))
+                    
+                    
+                    
                 }
                 else{
                     print(code)
@@ -135,6 +142,8 @@ class AuthenticationViewModel{
                 MyUserDefaults.instance.set(value: type, key: .userType)
                 let name = data?.name
                 MyUserDefaults.instance.set(value: name, key: .name)
+                let address = data?.address
+                MyUserDefaults.instance.set(value: address, key: .address)
                 completion(.success(data, code))
                 
             case .failure(_):

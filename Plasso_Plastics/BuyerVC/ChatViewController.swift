@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import IBAnimatable
 
 class ChatViewController: UIViewController {
 
@@ -14,6 +15,7 @@ class ChatViewController: UIViewController {
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var lblMsg: UILabel!
     @IBOutlet weak var imgMsg: UIImageView!
+    @IBOutlet weak var TfSearch: AnimatableTextField!
     
     var  Dates : [String] = []
     let datePicker = UIDatePicker()
@@ -22,6 +24,7 @@ class ChatViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        TfSearch.delegate = self
         lblMsg.isHidden = true
         imgMsg.isHidden = true
     }
@@ -46,9 +49,9 @@ extension ChatViewController{
       
         tblView.delegate = self
         tblView.dataSource = self
-        tblView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
-        viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
-        viewTop.dropShadows()
+        //tblView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        //viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        //viewTop.dropShadows()
         tblView.isUserInteractionEnabled = true
         tblView.register(UINib(nibName: "ChatTableCell", bundle: nil),forCellReuseIdentifier: "ChatTableCell")
     }
@@ -132,9 +135,9 @@ func getFormattedDate(strDate: String , currentFomat:String, expectedFromat: Str
 
 extension ChatViewController{
     func hitApi(){
-        ChatViewModel.shared.BuyerChatList(search: ""){
+        ChatViewModel.shared.BuyerChatList(search: TfSearch.text){
             [unowned self] data in
-          
+            details.removeAll()
             switch data{
             case .success(let data , let code):
                 if let count = data?.count , count > 0{
@@ -165,3 +168,10 @@ extension ChatViewController{
     }
 }
 
+
+extension ChatViewController : UITextFieldDelegate{
+    func textFieldDidChangeSelection(_ textField: UITextField) {
+        hitApi()
+        
+    }
+}

@@ -114,6 +114,8 @@ func initSetup(){
     func clearUserDefaluts() {
         MyUserDefaults.instance.set(value: "", key: .access_token)
         MyUserDefaults.instance.set(value: "", key: .userType)
+        MyUserDefaults.instance.set(value: "", key: .name)
+        MyUserDefaults.instance.set(value: "", key: .address)
         
     }
 }

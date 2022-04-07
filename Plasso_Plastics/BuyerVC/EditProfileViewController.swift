@@ -229,7 +229,7 @@ extension EditProfileViewController{
                 return false
             }
             if tfGst.text?.count ?? 0 < 15 {
-                createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+               // createAlert(title: "Plasso", message: "Please Enter valid GST Number")
                 return false
             }
        return true

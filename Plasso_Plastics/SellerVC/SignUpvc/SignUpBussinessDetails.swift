@@ -35,6 +35,7 @@ class SignUpBussinessDetails: UIViewController {
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
+        self.btnLoc.isUserInteractionEnabled = true
         
     }
     
@@ -142,7 +143,7 @@ extension SignUpBussinessDetails: UITextFieldDelegate
             return false
         }
         if txtGst.text?.count ?? 0 < 15 {
-            createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            //createAlert(title: "Plasso", message: "Please Enter valid GST Number")
             return false
         }
    return true
