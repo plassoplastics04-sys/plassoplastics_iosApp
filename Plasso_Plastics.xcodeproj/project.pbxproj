@@ -11,7 +11,6 @@
 		84029DE827BE29DF005C7358 /* UploadImageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84029DE627BE29DF005C7358 /* UploadImageCell.xib */; };
 		84029DEC27BE335E005C7358 /* ImageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84029DEA27BE335E005C7358 /* ImageCell.swift */; };
 		84029DED27BE335E005C7358 /* ImageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84029DEB27BE335E005C7358 /* ImageCell.xib */; };
-		84029DEF27BE7326005C7358 /* SampleTabbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84029DEE27BE7326005C7358 /* SampleTabbar.swift */; };
 		8402AB9C27C3689A0049BF97 /* ImageViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8402AB9A27C3689A0049BF97 /* ImageViewCell.swift */; };
 		8402AB9D27C3689A0049BF97 /* ImageViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8402AB9B27C3689A0049BF97 /* ImageViewCell.xib */; };
 		840C28372797F196008BB48E /* HomeTopcell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 840C28352797F196008BB48E /* HomeTopcell.swift */; };
@@ -114,6 +113,7 @@
 		84B73EF3278EBB3500DBEF3D /* TiemposHeadline-RegularItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84B73EDF278EBA8600DBEF3D /* TiemposHeadline-RegularItalic.otf */; };
 		84B73EF4278EBB3800DBEF3D /* TiemposHeadline-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84B73EE1278EBA8700DBEF3D /* TiemposHeadline-Semibold.otf */; };
 		84B73EF5278EBB3C00DBEF3D /* TiemposHeadline-SemiboldItalic.otf in Resources */ = {isa = PBXBuildFile; fileRef = 84B73EE3278EBA8900DBEF3D /* TiemposHeadline-SemiboldItalic.otf */; };
+		84BB039F28082B8200A6F906 /* Stringloc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84BB039E28082B8200A6F906 /* Stringloc.swift */; };
 		84C91ED527EC3E5200F81840 /* RejectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C91ED327EC3E5200F81840 /* RejectionCell.swift */; };
 		84C91ED627EC3E5200F81840 /* RejectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84C91ED427EC3E5200F81840 /* RejectionCell.xib */; };
 		84C91ED827EC7B3100F81840 /* NotificationBuyerHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C91ED727EC7B3100F81840 /* NotificationBuyerHeader.swift */; };
@@ -222,7 +222,6 @@
 		D4E5E2B826EF563200CDF5E4 /* Profilevc.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5E2B726EF563200CDF5E4 /* Profilevc.swift */; };
 		D4E5E2BB26EF564100CDF5E4 /* Requestvc.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5E2BA26EF564100CDF5E4 /* Requestvc.swift */; };
 		D4F1D2F22717FE4B0035A66E /* EditProfileVc.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F1D2F12717FE4B0035A66E /* EditProfileVc.swift */; };
-		D4F1D2F9271805C40035A66E /* EditCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F1D2F8271805C40035A66E /* EditCell.swift */; };
 		D4F2497426ED285B00C9C2A8 /* SignUpVc.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F2497326ED285B00C9C2A8 /* SignUpVc.swift */; };
 		D4F4EAA1270ED58B00AF9F83 /* Statusvc.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F4EAA0270ED58B00AF9F83 /* Statusvc.swift */; };
 		D4F4EAA4270F0B0200AF9F83 /* CustomSegmentedControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4F4EAA3270F0B0200AF9F83 /* CustomSegmentedControl.swift */; };
@@ -235,7 +234,6 @@
 		84029DE627BE29DF005C7358 /* UploadImageCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UploadImageCell.xib; sourceTree = "<group>"; };
 		84029DEA27BE335E005C7358 /* ImageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageCell.swift; sourceTree = "<group>"; };
 		84029DEB27BE335E005C7358 /* ImageCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageCell.xib; sourceTree = "<group>"; };
-		84029DEE27BE7326005C7358 /* SampleTabbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleTabbar.swift; sourceTree = "<group>"; };
 		8402AB9A27C3689A0049BF97 /* ImageViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageViewCell.swift; sourceTree = "<group>"; };
 		8402AB9B27C3689A0049BF97 /* ImageViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ImageViewCell.xib; sourceTree = "<group>"; };
 		840C28352797F196008BB48E /* HomeTopcell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeTopcell.swift; sourceTree = "<group>"; };
@@ -339,6 +337,7 @@
 		84B73EE7278EBA8D00DBEF3D /* TiemposHeadline-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TiemposHeadline-Regular.otf"; sourceTree = "<group>"; };
 		84B73EE8278EBA8E00DBEF3D /* TiemposHeadline-LightItalic.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TiemposHeadline-LightItalic.otf"; sourceTree = "<group>"; };
 		84B73EE9278EBA8F00DBEF3D /* TiemposHeadline-BlackItalic.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TiemposHeadline-BlackItalic.otf"; sourceTree = "<group>"; };
+		84BB039E28082B8200A6F906 /* Stringloc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stringloc.swift; sourceTree = "<group>"; };
 		84C91ED327EC3E5200F81840 /* RejectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RejectionCell.swift; sourceTree = "<group>"; };
 		84C91ED427EC3E5200F81840 /* RejectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RejectionCell.xib; sourceTree = "<group>"; };
 		84C91ED727EC7B3100F81840 /* NotificationBuyerHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationBuyerHeader.swift; sourceTree = "<group>"; };
@@ -450,7 +449,6 @@
 		D4E5E2B726EF563200CDF5E4 /* Profilevc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profilevc.swift; sourceTree = "<group>"; };
 		D4E5E2BA26EF564100CDF5E4 /* Requestvc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Requestvc.swift; sourceTree = "<group>"; };
 		D4F1D2F12717FE4B0035A66E /* EditProfileVc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileVc.swift; sourceTree = "<group>"; };
-		D4F1D2F8271805C40035A66E /* EditCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditCell.swift; sourceTree = "<group>"; };
 		D4F2497326ED285B00C9C2A8 /* SignUpVc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpVc.swift; sourceTree = "<group>"; };
 		D4F4EAA0270ED58B00AF9F83 /* Statusvc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Statusvc.swift; sourceTree = "<group>"; };
 		D4F4EAA3270F0B0200AF9F83 /* CustomSegmentedControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomSegmentedControl.swift; sourceTree = "<group>"; };
@@ -846,7 +844,6 @@
 			children = (
 				D4E5E2B726EF563200CDF5E4 /* Profilevc.swift */,
 				D4F1D2F12717FE4B0035A66E /* EditProfileVc.swift */,
-				D4F1D2F8271805C40035A66E /* EditCell.swift */,
 			);
 			path = profilevc;
 			sourceTree = "<group>";
@@ -957,7 +954,6 @@
 				846C325D2795361100922046 /* FilterVc.swift */,
 				846C325B2795354500922046 /* ContactUsVC.swift */,
 				84CD1C8927A400D5001B5F0D /* MapgetVC.swift */,
-				84029DEE27BE7326005C7358 /* SampleTabbar.swift */,
 				846C325F2795452000922046 /* ItemDetailVc.swift */,
 				842EB36D27B286370084BCEA /* RequiredMaterialVc.swift */,
 				84528D37279EE62600CDD266 /* CallVC.swift */,
@@ -998,6 +994,7 @@
 				84B73EA9278D8B5200DBEF3D /* SnackBar.swift */,
 				84B73EAD278D911600DBEF3D /* My User Default.swift */,
 				844DAA2727F589F800017911 /* GalleryPermission.swift */,
+				84BB039E28082B8200A6F906 /* Stringloc.swift */,
 			);
 			path = Utilies;
 			sourceTree = "<group>";
@@ -1384,7 +1381,6 @@
 				D4891FD026E79E61005B1CE6 /* AppDelegate.swift in Sources */,
 				84B73EAC278D8E3F00DBEF3D /* Indicator.swift in Sources */,
 				842B599C27A7EED800AC05B3 /* ProfileViewModel.swift in Sources */,
-				84029DEF27BE7326005C7358 /* SampleTabbar.swift in Sources */,
 				840C75A527A272CD0088F69C /* NotificationViewController.swift in Sources */,
 				840C758F27A26A840088F69C /* RequestViewController.swift in Sources */,
 				D4E38C7726EE550500037678 /* SignUpBussinessDetails.swift in Sources */,
@@ -1420,7 +1416,7 @@
 				840C758B27A26A200088F69C /* SetupProfile2VC.swift in Sources */,
 				8469314F27959C9000BCCDD8 /* CourseDetailVC.swift in Sources */,
 				84B73E9F278D88B400DBEF3D /* Network Rechability.swift in Sources */,
-				D4F1D2F9271805C40035A66E /* EditCell.swift in Sources */,
+				84BB039F28082B8200A6F906 /* Stringloc.swift in Sources */,
 				84B73EAE278D911600DBEF3D /* My User Default.swift in Sources */,
 				84B73EAA278D8B5200DBEF3D /* SnackBar.swift in Sources */,
 				84A2641C277EE41000B9D817 /* Extensions.swift in Sources */,

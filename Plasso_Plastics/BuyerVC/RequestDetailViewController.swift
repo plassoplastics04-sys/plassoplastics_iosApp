@@ -103,6 +103,7 @@ extension RequestDetailViewController : UITableViewDataSource{
             cell.lblQuantity.text = "\(StatusData?.quantity ?? "") \(StatusData?.quantity_unit?.unit_name ?? "")"
             
             cell.lblSupply.text = StatusData?.details?.supply_type
+            cell.lblQuant.text = "Quantity Available"
             cell.lblWash.text = WashType
             if washType == 1{
                 cell.lblShort.text = "Moisture"
@@ -120,6 +121,7 @@ extension RequestDetailViewController : UITableViewDataSource{
                 cell.StackExpectedPricce.isHidden = true
             }else{
                 cell.StackExpectedPricce.isHidden = false
+                cell.lblExp.text = "Our Price"
                 cell.lblExpectedPrice.text = "\("₹") \(StatusData?.final_price_buyer ?? ""  )"
             }
             cell.StatckValidity.isHidden = true

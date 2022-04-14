@@ -28,23 +28,22 @@ class Getstartedvc: UIViewController {
         self.txtmobile.keyboardType = .numberPad
         if txtmobile.text?.count == 10
         {
-            self.btnsendcode.backgroundColor = #colorLiteral(red: 0.3411764801, green: 0.6235294342, blue: 0.1686274558, alpha: 1)
+            self.btnsendcode.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
         }
         else
         {
-            self.btnsendcode.backgroundColor = #colorLiteral(red: 0.8039215803, green: 0.8039215803, blue: 0.8039215803, alpha: 1)
+            self.btnsendcode.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+
         }
     }
     
-    //MARK: - Action's
+//MARK: - Action's
     @IBAction func back_tap(_ sender: Any) {
         self.navigationController?.popViewController(animated: true)
     }
     
     @IBAction func send_code (_ sender: UIButton) {
         if validation(){
-            
-            
         AuthenticationViewModel.shared.Verify(mobile_no: Int(txtmobile.text ?? "")){ [unowned self] data  in
             switch data{
             case .success(let data, let code):

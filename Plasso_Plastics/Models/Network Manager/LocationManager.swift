@@ -133,13 +133,13 @@ func getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D)
                 
                 if let address = response?.firstResult() {
                     let line = address.lines! as [String]
-                    let City = address.locality! as String
+                   // let City = address.locality! as String
                     let pinCode = address.postalCode ?? ""
                     let State = address.administrativeArea
                     let country = address.country
                      
                      pincode = pinCode
-                    city = City
+                    //city = City
                     state = State
 
                     var str = String()
@@ -147,7 +147,6 @@ func getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D)
                         str = str + i
                     }
                     self.newaddress = str
-                    
                 currentCity = newaddress
                 }
                // tableView.reloadData()

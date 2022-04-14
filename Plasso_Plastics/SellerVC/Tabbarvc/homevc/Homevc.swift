@@ -4,15 +4,12 @@ import UIKit
 import Cosmos
 import SKPhotoBrowser
 import AVKit
+import CoreLocation
 
 class Homevc: UIViewController {
     
-    var homefeed : HomeData?
-    var bannerArray = [Banner]()
-    var requestArray = [BuyerRequestData]()
-    var ratingArray = [Rating]()
-    var showImage = [SKPhoto]()
     
+    //MARK: - Outlet's
     @IBOutlet weak var btnlocation: UIButton!
     @IBOutlet weak var btn_notification: UIButton!
     @IBOutlet weak var tbl_home: UITableView!
@@ -21,12 +18,18 @@ class Homevc: UIViewController {
     @IBOutlet weak var viewDashed: UIView!
     @IBOutlet var viewDown: UIView!
     
+    //MARK: - Property's
+    var homefeed : HomeData?
+    var bannerArray = [Banner]()
+    var requestArray = [BuyerRequestData]()
+    var ratingArray = [Rating]()
+    var showImage = [SKPhoto]()
     
-    
+    //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
-       // LocationManager.shared.stopUpdatingLocation()
-      //  viewDashed.addDashedBorder(remove: false)
+        // LocationManager.shared.stopUpdatingLocation()
+        //  viewDashed.addDashedBorder(remove: false)
         setui()
         DeviceToken()
         if let Address:String = MyUserDefaults.instance.get(key: .address){
@@ -43,9 +46,11 @@ class Homevc: UIViewController {
         super.viewWillDisappear(true)
     }
     
+    
+    //MARK: - Action's
     @IBAction func btnall(_ sender: Any) {
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "RequiredMaterialVc") as! RequiredMaterialVc
-       // vc.DataArray = requestArray
+        // vc.DataArray = requestArray
         vc.hidesBottomBarWhenPushed = true
         navigationController?.pushViewController(vc, animated: false)
     }
@@ -58,13 +63,31 @@ class Homevc: UIViewController {
         navigationController?.pushViewController(vc, animated: false)
     }
     @IBAction func btnLocation(_ sender: Any) {
-        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
-        vc.delegate = self
-        vc.hidesBottomBarWhenPushed = true
-        self.navigationController?.pushViewController(vc, animated: true)
+        
+        if CLLocationManager.locationServicesEnabled() {
+            
+            switch CLLocationManager.authorizationStatus() {
+                
+            case .notDetermined, .restricted, .denied:
+                createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+                break
+                
+            case .authorizedAlways, .authorizedWhenInUse:
+                
+                let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+                vc.delegate = self
+                vc.hidesBottomBarWhenPushed = true
+                self.navigationController?.pushViewController(vc, animated: true)
+                break
+            }
+        } else {
+            createAlert(title: "Plasso", message: "Please enable your Location")
+        }
+        
+        
     }
     
-    
+//MARK: - Init setup
     private func setui()
     {
         self.tbl_home.delegate = self
@@ -100,6 +123,8 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
             return ratingArray.count
         }
     }
+    
+    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 0
         {
@@ -143,40 +168,43 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         }
         
     }
+
+
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 1{
             
             if requestArray.count == 0{
-            return nil
-        }
+                return nil
+            }
             else {
-            return viewTop
-        }
+                return viewTop
+            }
             
         }
         else if section == 2{
             if ratingArray.count == 0{
-            return nil
-        }
+                return nil
+            }
             else {
-            return viewDown
-        }
+                return viewDown
+            }
         }
         else{
             return nil
         }
         
     }
+    
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 1
         {
             if requestArray.count == 0{
                 return 1
-        }
+            }
             else {
                 return 20
-        }
-        
+            }
+            
         }
         else if section == 2
         {
@@ -191,7 +219,7 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
         if indexPath.section == 1
         {
             
-           if requestArray.count == 0{
+            if requestArray.count == 0{
                 return 0
             }
             else if requestArray.count <= 2{
@@ -210,7 +238,7 @@ extension Homevc: UITableViewDelegate,UITableViewDataSource
     }
 }
 
-
+//MARK: - Extension Api's
 extension Homevc{
     func hitApi(){
         HomeViewModel.shared.home(){ [unowned self]
@@ -218,25 +246,38 @@ extension Homevc{
             print(data)
             
             switch data{
-            case .success(let data , _):
-                self.homefeed = data
-               // print(data?.buyerRequestData)
-                if let count = data?.banner?.count , count > 0{
-                    for i in 0...count - 1{
-                        self.bannerArray.append((data?.banner?[i])!)
-                    }
+            case .success(let data , let code):
+                if code == 401{
+                    let alertView = UIAlertController(title: "Plasso", message: "Your Account is inactive", preferredStyle: .alert)
+                    let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                        let story = UIStoryboard(name: "Main", bundle:nil)
+                        let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
+                        self.navigationController?.setViewControllers([vc], animated: false)
+                        
+                    })
+                    alertView.addAction(action)
+                    self.present(alertView, animated: true, completion: nil)
                 }
-                if let count = data?.buyerRequestData?.count ,count > 0{
-                    for i in 0...count - 1{
-                        self.requestArray.append((data?.buyerRequestData?[i])!)
+                else if code == 200{
+                    self.homefeed = data
+                    // print(data?.buyerRequestData)
+                    if let count = data?.banner?.count , count > 0{
+                        for i in 0...count - 1{
+                            self.bannerArray.append((data?.banner?[i])!)
+                        }
                     }
-                }
-                if let count = data?.rating?.count ,count > 0{
-                    for i in 0...count - 1{
-                        self.ratingArray.append((data?.rating?[i])!)
+                    if let count = data?.buyerRequestData?.count ,count > 0{
+                        for i in 0...count - 1{
+                            self.requestArray.append((data?.buyerRequestData?[i])!)
+                        }
                     }
+                    if let count = data?.rating?.count ,count > 0{
+                        for i in 0...count - 1{
+                            self.ratingArray.append((data?.rating?[i])!)
+                        }
+                    }
+                    tbl_home.reloadData()
                 }
-                tbl_home.reloadData()
                 break
             case .failure(_):
                 break
@@ -247,32 +288,26 @@ extension Homevc{
     func DeviceToken(){
         AuthenticationViewModel.shared.DeviceToken(){
             [unowned self] data in
-//            switch data{
-//            case .success(_ , _):
-//                break
-//            case .failure(_):
-//                break
-//            }
         }
     }
 }
 
-
+//MARK: - Extension Show Image
 extension Homevc : images{
+    
     func tapOnImage(index: Int?) {
         showImage.removeAll()
         if bannerArray[index ?? 0].file_type == 1{
-         let counts = bannerArray.count
-                for i in 0...counts - 1 {
-                    let photo = SKPhoto.photoWithImageURL(bannerArray[index ?? 0].file ?? "")
-                    photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
-                    showImage.append(photo)
-                }
-            
+            let counts = bannerArray.count
+            for i in 0...counts - 1 {
+                let photo = SKPhoto.photoWithImageURL(bannerArray[index ?? 0].file ?? "")
+                photo.shouldCachePhotoURLImage = false // you can use image cache by true(NSCache)
+                showImage.append(photo)
+            }
             let browser = SKPhotoBrowser(photos: showImage)
             browser.initializePageIndex(index ?? 0)
             present(browser, animated: true, completion: {})
-
+            
         }
         else if bannerArray[index ?? 0].file_type == 2{
             guard let url = URL(string: bannerArray[index ?? 0].file ?? "")else {return}
@@ -283,14 +318,10 @@ extension Homevc : images{
             playerController.player?.play()
             self.present(playerController, animated: true, completion: nil)
         }
-        }
-    
-    
-    
-    
-    
+    }
 }
 
+//MARK: - Extension protocol
 extension Homevc: CallBack{
     func sendData(myData: String) {
         lblAddress.text = myData

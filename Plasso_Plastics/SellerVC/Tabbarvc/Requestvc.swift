@@ -13,17 +13,11 @@ import AVKit
 import Photos
 import DBAttachmentPickerController
 import BSImagePicker
+import CoreLocation
 
 class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     
-    
-    
-    
-    
-    
-    
     //MARK: - Outlet's
-    
     @IBOutlet weak var scrlVie: UIScrollView!
     @IBOutlet weak var heightTf: NSLayoutConstraint!
     @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
@@ -58,6 +52,8 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     var unitId = [Int]()
     var unitArray = [String]()
     var details:[UIImage] = []
+    var gallery:[UIImage] = []
+    var unique:[UIImage] = []
     var ScrapTypeId = Int()
     var ScrapformId = Int()
     var applicationId = Int()
@@ -65,8 +61,8 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     var SelectedAssets = [PHAsset]()
     var washStatus = Int()
     var supplyType = Int()
-    var clear = 0
-    var imagPickUp : UIImagePickerController!
+    var count = 5
+    var imagPickUp = UIImagePickerController()
     
     
     //MARK: - DropDown functions
@@ -83,61 +79,33 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     override func viewDidLoad() {
         super.viewDidLoad()
         dropDown()
+        tvInfo.delegate = self
+        imagPickUp.delegate = self
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
         typeOfScrap()
         initSetup()
-            heightTf.constant = 0
-            heightviewWashStatus.constant = 58
-            TFSelectWash.isHidden = true
+        heightTf.constant = 0
+        heightviewWashStatus.constant = 58
+        TFSelectWash.isHidden = true
     }
-    
-    
-    
     override func viewDidDisappear(_ animated: Bool) {
         super.viewWillDisappear(false)
-//        if clear == 1{
-//            clear = 0
-//            print("no change")
-//        }
-//        else {
-//            ScrapTypeArray.removeAll()
-//            applicationArray.removeAll()
-//            formScrapArray.removeAll()
-//            unitArray.removeAll()
-//            details.removeAll()
-//            imgCollectionview.reloadData()
-//            tvInfo.text = ""
-//            txtColorOfScrap.text = ""
-//            tfTypeOfScrap.text = ""
-//            tfApplication.text = ""
-//            tfScrapForm.text = ""
-//            tfUnit.text = ""
-//            tfSupply.text = ""
-//            tfWashStatus.text = ""
-//            tfPrice.text = ""
-//            tfQuantity.text = ""
-//            tfLocation.text = ""
-//            TFSelectWash.text = ""
-//            clear = 0
-//        }
     }
     //MARK: - Action's
     @IBAction func AddImageBtn(_ sender: Any) {
         let status = PHPhotoLibrary.authorizationStatus()
-             switch status {
-             case .notDetermined:
-                 createAlert(title: "Permission Denied", message: "Please Provide Permission")
-             case .denied, .restricted:
-               createAlert(title: "Permission Denied", message: "Please Provide Permission")
-             case .authorized:
-                addImageButton()
-             @unknown default:
-                fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
-             }
-            
-       // addImage()
+        switch status {
+        case .notDetermined:
+            createAlert(title: "Permission Denied", message: "Please Provide Permission")
+        case .denied, .restricted:
+            createAlert(title: "Permission Denied", message: "Please Provide Permission")
+        case .authorized:
+            addImageButton()
+        @unknown default:
+            fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
+        }
     }
     @IBAction func btnTypeOfScrap(_ sender: Any) {
         dropScrapType.dataSource = ScrapTypeArray
@@ -161,7 +129,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     }
     @IBAction func btnRequest(_ sender: Any) {
         if validation(){
-        RequestApi()
+            RequestApi()
         }
     }
     
@@ -171,25 +139,40 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     }
     
     @IBAction func btnLocation(_ sender: Any) {
-       // clear = 1
-        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
-        vc.delegate = self
-        vc.push = 1
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true, completion: nil)
+        if CLLocationManager.locationServicesEnabled() {
+            switch CLLocationManager.authorizationStatus() {
+                
+            case .notDetermined, .restricted, .denied:
+                createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+                break
+            case .authorizedAlways, .authorizedWhenInUse:
+                
+                let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+                vc.delegate = self
+                vc.push = 1
+                vc.modalPresentationStyle = .overFullScreen
+                present(vc, animated: true, completion: nil)
+            }
+        }
+        else
+        {
+            createAlert(title: "Plasso", message: "Please enable your Location")
+        }
     }
-    
 }
-//MARK: - Extension
+
+
+
+//MARK: - Extension Setup
 extension Requestvc {
     func initSetup(){
         imgCollectionview.delegate = self
         imgCollectionview.dataSource = self
-        tvInfo.delegate = self
         TFSelectWash.delegate = self
         ViewDashed.addDashedBorder(remove: false)
         
     }
+    
     func dropDown(){
         //MARK: - DropDown Scrap Type
         dropScrapType.anchorView = tfTypeOfScrap
@@ -221,8 +204,8 @@ extension Requestvc {
         tfScrapForm.text =  dropScrapForm.selectedItem
         dropScrapForm.selectionAction = { [unowned self] (index: Int, item: String) in
             tfScrapForm.text = formScrapArray[index]
-        ScrapformId = ScrapFormId[index]
-        Request.shared.scrapForm = ScrapformId
+            ScrapformId = ScrapFormId[index]
+            Request.shared.scrapForm = ScrapformId
         }
         //MARK: - DropDown Unit
         dropUnit.anchorView = tfUnit
@@ -274,6 +257,7 @@ extension Requestvc {
 //MARK: - Extension CollectionViewDelegate
 extension Requestvc: UICollectionViewDelegate{
 }
+
 //MARK: - Extension CollectionViewDataSource
 extension Requestvc: UICollectionViewDataSource{
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
@@ -291,6 +275,7 @@ extension Requestvc: UICollectionViewDataSource{
     }
     
 }
+
 //MARK: - Extension CollectionViewDelegateFlowLayout
 extension Requestvc: UICollectionViewDelegateFlowLayout{
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
@@ -309,7 +294,7 @@ extension Requestvc: UICollectionViewDelegateFlowLayout{
 
 
 
-//MARK: - Extension Api
+//MARK: - Extension Api's
 extension Requestvc{
     func typeOfScrap(){
         //MARK: - Api Type of Scrap
@@ -381,8 +366,7 @@ extension Requestvc{
         }
     }
     
-    
-    
+    //MARK: - Request Api
     func RequestApi(){
         RequestViewModel.shared.postrequest(scrapColor: txtColorOfScrap.text, Quantity: tfQuantity.text, washtype: washStatus, supplyType: tfSupply.text, Shortage: TFSelectWash.text, moisture: TFSelectWash.text, price: tfPrice.text, Additional: tvInfo.text, image: details)
         {
@@ -395,7 +379,7 @@ extension Requestvc{
                     let story = UIStoryboard(name: "Main", bundle:nil)
                     let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
                     navigationController?.setViewControllers([vc], animated: false)
-              
+                    
                 })
                 alertView.addAction(action)
                 self.present(alertView, animated: true, completion: nil)
@@ -406,7 +390,7 @@ extension Requestvc{
         }
     }
 }
-
+//MARK: - Extension Protocol
 extension Requestvc: CallBack{
     func sendData(myData: String) {
         tfLocation.text = myData
@@ -420,62 +404,64 @@ extension Requestvc: CallBack{
 //MARK: - Add Image
 extension Requestvc {
     func addImageButton(){
+        
+        let ActionSheet = UIAlertController(title: nil, message: "Select Images", preferredStyle: .actionSheet)
+        
+        let cameraPhoto = UIAlertAction(title: "Camera", style: .default, handler: {
+            (alert: UIAlertAction) -> Void in
+            self.openphotoscamera()
+        })
+        
+        let PhotoLibrary = UIAlertAction(title: "Photo Library", style: .default, handler: {
+            (alert: UIAlertAction) -> Void in
+            self.addImage()
             
-            let ActionSheet = UIAlertController(title: nil, message: "Select Images", preferredStyle: .actionSheet)
-            
-            let cameraPhoto = UIAlertAction(title: "Camera", style: .default, handler: {
-                (alert: UIAlertAction) -> Void in
-                if UIImagePickerController.isSourceTypeAvailable(UIImagePickerController.SourceType.camera){
-                    self.imagPickUp.mediaTypes = ["public.image"]
-                    self.imagPickUp.sourceType = UIImagePickerController.SourceType.camera;
-                    self.present(self.imagPickUp, animated: true, completion: nil)
-                }
-                else
-                {
-                    UIAlertController(title: "iOSDevCenter", message: "No Camera available.", preferredStyle: .alert).show(self, sender: nil)
-                }
-                
-            })
-            
-             let PhotoLibrary = UIAlertAction(title: "Photo Library", style: .default, handler: {
-                (alert: UIAlertAction) -> Void in
-                 self.addImage()
-
-            })
-            let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: {
-                (alert: UIAlertAction) -> Void in
-            })
-            ActionSheet.addAction(cameraPhoto)
-            ActionSheet.addAction(PhotoLibrary)
-            ActionSheet.addAction(cancelAction)
-            
-            if UIDevice.current.userInterfaceIdiom == .pad{
-                let presentC : UIPopoverPresentationController  = ActionSheet.popoverPresentationController!
-                presentC.sourceView = self.view
-                presentC.sourceRect = self.view.bounds
-                self.present(ActionSheet, animated: true, completion: nil)
-            }
-            else{
-                self.present(ActionSheet, animated: true, completion: nil)
-            }
-
+        })
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel, handler: {
+            (alert: UIAlertAction) -> Void in
+        })
+        ActionSheet.addAction(cameraPhoto)
+        ActionSheet.addAction(PhotoLibrary)
+        ActionSheet.addAction(cancelAction)
+        
+        if UIDevice.current.userInterfaceIdiom == .pad{
+            let presentC : UIPopoverPresentationController  = ActionSheet.popoverPresentationController!
+            presentC.sourceView = self.view
+            presentC.sourceRect = self.view.bounds
+            self.present(ActionSheet, animated: true, completion: nil)
         }
-    
-    
-    
-    
-    
+        else{
+            self.present(ActionSheet, animated: true, completion: nil)
+        }
+        
+    }
+    //MARK: - open Camera
+    func openphotoscamera()
+    {
+        // checkCameraAccess()
+        if(UIImagePickerController .isSourceTypeAvailable(UIImagePickerController.SourceType.camera)){
+            imagPickUp.sourceType = UIImagePickerController.SourceType.camera
+            imagPickUp.mediaTypes = ["public.image"]
+            imagPickUp.cameraCaptureMode = .photo
+            imagPickUp.videoQuality = .typeHigh
+            imagPickUp.delegate = self
+            imagPickUp.allowsEditing = true
+            
+            self .present(imagPickUp, animated: true, completion: nil)
+        }
+        else
+        {
+        }
+    }
+    //MARK: - Gallery selected Image
     func addImage()  {
         let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
         var evenAssets = [PHAsset]()
         let imagePicker = ImagePickerController(selectedAssets: SelectedAssets)
         imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
-        imagePicker.settings.selection.max = 5
+        imagePicker.settings.selection.max = count
         imagePicker.settings.theme.selectionStyle = .numbered
         imagePicker.settings.selection.unselectOnReachingMax = false
-        
-        
-        
         self.presentImagePicker(imagePicker, select: { (asset) in
             print("Selected: \(asset)")
             evenAssets.append(asset)
@@ -486,25 +472,21 @@ extension Requestvc {
             print("Canceled with selections: \(assets)")
         }, finish: { (assets) in
             self.SelectedAssets.removeAll()
-            self.details.removeAll()
+            self.gallery.removeAll()
             print("Finished with selections: \(assets)")
             for i in 0..<assets.count
             {
                 self.SelectedAssets.append(assets[i])
             }
             self.convertAssetToImages()
-            
         })
     }
 }
 extension Requestvc:ImagePickerDelegate{
     func convertAssetToImages() -> Void {
         
-        if SelectedAssets.count != 0{
-            
-            
+        if SelectedAssets.count != 0 {
             for i in 0..<SelectedAssets.count{
-                
                 let manager = PHImageManager.default()
                 let option = PHImageRequestOptions()
                 var thumbnail = UIImage()
@@ -512,20 +494,62 @@ extension Requestvc:ImagePickerDelegate{
                 manager.requestImage(for: SelectedAssets[i], targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info)->Void in
                     thumbnail = result!
                 })
-                let data = thumbnail.jpegData(compressionQuality: 0.7)
+                let data = thumbnail.jpegData(compressionQuality: 0.07)
                 let newImage = UIImage(data: data!)
-                self.details.append(newImage! as UIImage)
+                self.gallery.append(newImage! as UIImage)
+            }
+            
+        }
+        var check = false
+        for i in 0...gallery.count - 1{
+            if details.count == 0 {
+                details.append(gallery[i])
+            }else{
+                for j in 0...details.count - 1{
+                    if gallery[i].pngData() == details[j].pngData(){
+                        check = true
+                        break
+                    }else{
+                        check = false
+                    }
+                }
+                if check == true{
+                    print("yes")
+                    details.remove(at: i)
+                }else{
+                    details.append(gallery[i])
+                }
             }
         }
-        
+        // details.append(contentsOf: gallery)
         if self.SelectedAssets.count > 0{
             self.imgCollectionview.reloadData()
         }
     }
+    
+    
+    
+    
+    
     func didSelect(image: UIImage?) {
         if let images = image {
             details.append(images)
             imgCollectionview.reloadData()
+        }
+    }
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        
+        if details.count >= 5{
+            createAlert(title: "Plasse", message: "You Cannot Select more than 5")
+        }
+        else{
+            if let pickedImage = info[.originalImage] as? UIImage {
+                details.append(pickedImage)
+                imgCollectionview.reloadData()
+                count = count + 1
+            }
+            picker.dismiss(animated: true, completion: nil)
         }
     }
 }
@@ -533,7 +557,7 @@ extension Requestvc:ImagePickerDelegate{
 extension Requestvc: UITextFieldDelegate
 {
     func validation() -> Bool{
-       
+        
         guard let scrapType = tfTypeOfScrap.text, !scrapType.isBlank else{
             createAlert(title: "Custom Seller Request", message: "Please select Scrap Type")
             
@@ -593,6 +617,11 @@ extension Requestvc: UITextFieldDelegate
             
             return false
         }
+        let pric = Int(tfPrice.text ?? "") ?? 0
+        if pric <= 0{
+            createAlert(title: "Custom Seller Request", message: "Price Cannot Be Zero")
+            return false
+        }
         guard let location = tfLocation.text, !location.isBlank else{
             createAlert(title: "Custom Seller Request", message: "Please select Scrap Location")
             return false
@@ -603,23 +632,10 @@ extension Requestvc: UITextFieldDelegate
         }
         
         return true
-        }
-    
-    func textFieldDidEndEditing(_ textField: UITextField) {
-        let data = TFSelectWash.text ?? ""
-        if Double(data) ?? 0 > 50.000000 {
-            let alertView = UIAlertController(title: "Custom Seller Request", message: "Cannot Enter More Than 50", preferredStyle: .alert)
-            let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
-                self.TFSelectWash.becomeFirstResponder()
-          
-            })
-            alertView.addAction(action)
-            self.present(alertView, animated: true, completion: nil)
-            
-        }
     }
-              
-    }
+}
+
+//MARK: - UIText Field Delegate's
 extension Requestvc: UITextViewDelegate
 {
     
@@ -628,18 +644,35 @@ extension Requestvc: UITextViewDelegate
         let currentString: NSString = (textView.text ?? "") as NSString
         let newString: NSString = currentString.replacingCharacters(in: range, with: text) as NSString
         return newString.length <= maxLength
-}
+        
+    }
     
-    
-    
-    
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        let data = TFSelectWash.text ?? ""
+        if Double(data) ?? 0 > 50.000000 {
+            let alertView = UIAlertController(title: "Custom Seller Request", message: "Cannot Enter More Than 50", preferredStyle: .alert)
+            let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                self.TFSelectWash.becomeFirstResponder()
+                
+            })
+            alertView.addAction(action)
+            self.present(alertView, animated: true, completion: nil)
+            
+        }
+    }
 }
 
-
+//MARK: - Extension Protocol
 extension Requestvc : MyProtocol{
     func delete(type: Int) {
         details.remove(at: type)
-        SelectedAssets.remove(at: type)
+        //        if SelectedAssets.count > 0{
+        //            SelectedAssets.remove(at: type)
+        //        }
+        if details.count == 0 {
+            //  self.SelectedAssets.remove(at: type)
+            self.SelectedAssets.removeAll()
+        }
         self.imgCollectionview.reloadData()
     }
 }
@@ -647,27 +680,32 @@ extension Requestvc : MyProtocol{
 
 
 
-    
-    
-    
-    //MARK: - Collection view cell
+
+
+
+
+
+//MARK: - Collection view cell
 class ImageCollectionCell: UICollectionViewCell{
     var delegate : MyProtocol?
-        @IBOutlet weak var removeBtn: UIButton!
-        @IBOutlet weak var imgView: UIImageView!
-        
-        override func awakeFromNib() {
-            super.awakeFromNib()
-            imgView.layer.cornerRadius = 12
-            // Initialization code
-        }
-        @IBAction func btnRemove(_ sender: UIButton) {
-            delegate?.delete(type: sender.tag)
-
-        }
-
+    
+    
+    @IBOutlet weak var removeBtn: UIButton!
+    @IBOutlet weak var imgView: UIImageView!
+    
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        imgView.layer.cornerRadius = 12
+        // Initialization code
+    }
+    
+    @IBAction func btnRemove(_ sender: UIButton) {
+        delegate?.delete(type: sender.tag)
         
     }
+    
+    
+}
 protocol MyProtocol {
     func delete(type: Int)
 }

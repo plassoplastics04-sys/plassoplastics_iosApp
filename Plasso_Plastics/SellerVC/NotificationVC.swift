@@ -19,7 +19,7 @@ class NotificationVC: UIViewController {
     var  Dates : [String] = []
     let datePicker = UIDatePicker()
     
-    
+//MARK: - View Life Cycle
     override func viewDidLoad()
   
     {
@@ -29,7 +29,7 @@ class NotificationVC: UIViewController {
         viewBack.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         
     }
-    
+//MARK: - Action's
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
@@ -141,7 +141,7 @@ extension NotificationVC : UITableViewDataSource{
     
     
 }
-
+//MARK: - Extension Api
 extension NotificationVC{
     func hitApi(){
         HomeViewModel.shared.notification(){ [unowned self]

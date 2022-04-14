@@ -10,14 +10,15 @@ import Accelerate
 import CloudKit
 
 class OrderDetailVc: UIViewController {
-    
+
+//MARK: - Outlet's
     @IBOutlet weak var tvlOrder:UITableView!
     @IBOutlet weak var CallBtn: UIButton!
     @IBOutlet weak var lblRequestId: UILabel!
     @IBOutlet weak var lblName: UILabel!
     
     
-    
+//MARK: - Property's
     var Id = Int()
     var type = Int()
     var washType : Int?
@@ -25,7 +26,7 @@ class OrderDetailVc: UIViewController {
     var StatusData : RequestDetail?
     var pushType = Int()
     
-    
+//MARK: - View life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         if type == 1{
@@ -39,6 +40,8 @@ class OrderDetailVc: UIViewController {
         lblRequestId.text = "Request Id :" + "  " + String(Id ?? 0)
     }
     
+    
+//MARK: - Action's
     @IBAction func btnMsgCall(_ sender: Any) {
         
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "CallVC") as! CallVC
@@ -60,6 +63,7 @@ class OrderDetailVc: UIViewController {
     
 }
 
+//MARK: - Extension Setup
 extension OrderDetailVc{
     func initSetup(){
         tvlOrder.delegate = self
@@ -93,8 +97,9 @@ extension OrderDetailVc : UITableViewDataSource{
         }
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        
+//MARK: - Products Detais
         if indexPath.row == 0{
+    
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "itemdetailCell", for: indexPath) as? itemdetailCell else {
                 fatalError("wrong")
             }
@@ -129,8 +134,9 @@ extension OrderDetailVc : UITableViewDataSource{
             cell.selectionStyle = .none
             return cell
         }
-        else if indexPath.row == 1 {
         
+        else if indexPath.row == 1 {
+//MARK: - Product Tracker
             if StatusData?.rejected_at == nil {
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "TrackCell", for: indexPath) as? TrackCell else {
                 fatalError("wrong")
@@ -172,18 +178,19 @@ extension OrderDetailVc : UITableViewDataSource{
                 cell.imgTick5.image = UIImage(named: "checkmark-circle")
                 cell.lblDate8.text = StatusData?.requestStatus?.completed
             }
-            
-
             return cell
         }
-            else{
+            
+//MARK: - Rejection Cell
+        else{
                 guard let cell = tableView.dequeueReusableCell(withIdentifier: "RejectionCell", for: indexPath) as? RejectionCell else {
                     fatalError("wrong")
                 }
+            cell.selectionStyle = .none
                 return cell
             }
         }
-        
+//MARK: - Send Rating
         else{
                if StatusData?.seller_rating == nil{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "SendRatingCell", for: indexPath) as? SendRatingCell else {
@@ -215,6 +222,8 @@ extension OrderDetailVc : UITableViewDataSource{
             cell.selectionStyle = .none
             return cell
             }
+
+//MARK: - Show Rating
             else {
                 guard let cell = tableView.dequeueReusableCell(withIdentifier: "RatingTableCell", for: indexPath) as? RatingTableCell else {
                     fatalError("wrong")
@@ -241,7 +250,7 @@ extension OrderDetailVc : UITableViewDataSource{
 }
 
 
-
+//MARK: - extension API
 extension OrderDetailVc{
     func hitApi(){
         ItemDetailViewModel.shared.RequestDetail(type: type, id: Id){

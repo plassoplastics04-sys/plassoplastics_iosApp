@@ -39,7 +39,7 @@ class OTPVc: UIViewController {
         initSetup()
         setupTimer()
         OtpSend()
-        lblNumber.text = MobileNumber
+        lblNumber.text = "+91" + " " + MobileNumber
         
     }
     
@@ -53,7 +53,7 @@ class OTPVc: UIViewController {
         self.tf2.keyboardType = .numberPad
         self.tf3.keyboardType = .numberPad
         self.tf4.keyboardType = .numberPad
-        self.codeBtn.backgroundColor = #colorLiteral(red: 0.6000000238, green: 0.6000000238, blue: 0.6000000238, alpha: 1)
+        self.codeBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
     }
     //MARK: - Action's
     @IBAction func BtnCode(_ sender: Any) {
@@ -153,11 +153,11 @@ extension OTPVc : UITextFieldDelegate
             }
             if textField == tf4{
                 tf4.resignFirstResponder()
-                self.codeBtn.backgroundColor = #colorLiteral(red: 0.3411764801, green: 0.6235294342, blue: 0.1686274558, alpha: 1)
+                self.codeBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
             }
             else
             {
-                self.codeBtn.backgroundColor = #colorLiteral(red: 0.6000000238, green: 0.6000000238, blue: 0.6000000238, alpha: 1)
+                self.codeBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
             }
             textField.text = string
             return false
@@ -167,7 +167,7 @@ extension OTPVc : UITextFieldDelegate
             }
             else
             {
-                self.codeBtn.backgroundColor = #colorLiteral(red: 0.6000000238, green: 0.6000000238, blue: 0.6000000238, alpha: 1)
+                self.codeBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
             }
             if textField == tf3 {
                 tf2.becomeFirstResponder()
@@ -215,7 +215,7 @@ extension OTPVc{
                 DispatchQueue.main.async {
                     let jsonResult = try! JSONSerialization.jsonObject(with: data!, options: []) as! [String : AnyObject]
                     print(jsonResult)
-                    self.createAlert(title: "Plasso", message: "OTP sent successfully on your mobile number.")
+                   // self.createAlert(title: "Plasso", message: "OTP sent successfully on your mobile number.")
                     
                 }
                 
@@ -288,6 +288,17 @@ extension OTPVc{
                     let storyboard: UIStoryboard = UIStoryboard(name: "Buyer", bundle: nil)
                     let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
                     navigationController?.pushViewController(vc, animated: true)
+                }
+                else if (code == 401){
+                    let alertView = UIAlertController(title: "Plasso", message: "Your Account is inactive", preferredStyle: .alert)
+                    let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                        let story = UIStoryboard(name: "Main", bundle:nil)
+                        let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
+                        self.navigationController?.setViewControllers([vc], animated: false)
+                  
+                    })
+                    alertView.addAction(action)
+                    self.present(alertView, animated: true, completion: nil)
                 }
                 break
             case .failure(let error):

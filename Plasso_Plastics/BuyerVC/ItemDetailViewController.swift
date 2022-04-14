@@ -90,7 +90,7 @@ extension ItemDetailViewController : UITableViewDataSource{
             cell.lblApplication.text = request?.details?.application
             cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
             cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
-
+            cell.lblVality.text = request?.validity
             cell.lblSupply.text = request?.details?.supply_type
             cell.lblWash.text = WashType
             if washType == 1{
@@ -104,9 +104,8 @@ extension ItemDetailViewController : UITableViewDataSource{
             else{
                 print("")
             }
-           
-            cell.lblExpectedPrice.text = request?.price
-            cell.StatckValidity.isHidden = true
+            cell.lblExp.text = "Our Price"
+            cell.lblExpectedPrice.text = "\("₹") \(request?.final_price_buyer ?? "")"
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
             return cell
@@ -141,9 +140,22 @@ extension ItemDetailViewController : UITableViewDataSource{
     }
     
     @objc func AddLocation(){
+        if CLLocationManager.locationServicesEnabled() {
+        
+        switch CLLocationManager.authorizationStatus() {
+            
+        case .notDetermined, .restricted, .denied:
+            createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+            break
+        case .authorizedAlways, .authorizedWhenInUse:
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
         vc.delegate = self
         self.navigationController?.pushViewController(vc, animated: true)
+            break
+        }
+    } else {
+        createAlert(title: "Plasso", message: "Please enable your Location")
+    }
         }
 }
 

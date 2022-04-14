@@ -46,8 +46,12 @@ extension ViewAllVC : UICollectionViewDelegate , UICollectionViewDataSource, UIC
         cell.lblQuantity.text = String(DataArray[indexPath.row].quantity ?? "")
         cell.lblType.text = DataArray[indexPath.row].details? .scrap_type?.scrap_type_name
         cell.viewDate.text = "\("valid till") \(DataArray[indexPath.row].validity ?? "")"
+        if (DataArray[indexPath.row].request_images?.count) != 0{
         cell.imgView.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
-        
+        }
+        else{
+       
+        }
         return cell
     }
     

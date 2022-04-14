@@ -35,7 +35,7 @@ class EditProfileViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        tfName.delegate = self
         initSetup()
         setValue()
        tfGst.delegate = self
@@ -56,7 +56,8 @@ class EditProfileViewController: UIViewController {
         case .denied, .restricted:
           createAlert(title: "Permission Denied", message: "Please Provide Permission")
         case .authorized:
-            imagePicker.present(from:view)        @unknown default:
+            imagePicker.present(from:view)
+        @unknown default:
            fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
         }
         //imagePicker.present(from:view)
@@ -101,14 +102,14 @@ extension EditProfileViewController{
 extension EditProfileViewController: ImagePickerDelegate{
     func didSelect(image: UIImage?) {
         self.imgView.image = image
-        Getimage = image
+        Request.shared.profilePhoto = image
         
     }
 
 }
 extension EditProfileViewController{
     func editApi(){
-        ProfileViewModel.shared.editProfileBuyer(name: tfName.text, email: tfEmail.text, number: tfNumber.text, gstno: tfGst.text, companyName: tfComapnyName.text, profile: Getimage){
+        ProfileViewModel.shared.editProfileBuyer(name: tfName.text, email: tfEmail.text, number: tfNumber.text, gstno: tfGst.text, companyName: tfComapnyName.text){
             [unowned self] data in
             switch data{
             case .success(let order , let code):
@@ -166,6 +167,21 @@ func validation() -> Bool{
 }
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        if textField == tfName {
+                    let allowedCharacters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz "
+                    let allowedCharacterSet = CharacterSet(charactersIn: allowedCharacters)
+                    let typedCharacterSet = CharacterSet(charactersIn: string)
+                    let alphabet = allowedCharacterSet.isSuperset(of: typedCharacterSet)
+                    if alphabet == false{
+                        let abc =  tfName.text
+                        tfName.text = abc
+                       createAlert(title: "Plasso", message: "Name should not contain special characters & number")
+                    }
+                    return alphabet
+
+
+          }
+        
             let maxLength = 15
             let currentString: NSString = (tfGst.text ?? "") as NSString
             let newString: NSString =
@@ -236,4 +252,6 @@ extension EditProfileViewController{
         }
 
     }
+
+
 

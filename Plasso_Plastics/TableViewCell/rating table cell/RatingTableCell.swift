@@ -25,6 +25,7 @@ class RatingTableCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         viewMain.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        lblImage.layer.cornerRadius = 16
         // Initialization code
     }
 

@@ -14,6 +14,9 @@ class itemdetailCell: UITableViewCell {
     @IBOutlet weak var viewBAck: UIView!
     @IBOutlet weak var StackYourPrice: UIStackView!
     @IBOutlet weak var StackFinalPrice: UIStackView!
+    
+    @IBOutlet weak var lblQuant: UILabel!
+    @IBOutlet weak var lblExp: UILabel!
     @IBOutlet weak var lblType: UILabel!
     @IBOutlet weak var lblColor: UILabel!
     @IBOutlet weak var lblApplication: UILabel!

@@ -31,7 +31,10 @@ class ProfileVC: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
-  
+        
+        imgView.layer.cornerRadius = 65
+        imgView.layer.borderWidth = 4
+        imgView.layer.borderColor = UIColor.white.cgColor
         // Do any additional setup after loading the view.
     }
     override func viewWillAppear(_ animated: Bool) {
@@ -141,7 +144,7 @@ extension ProfileVC{
 }
     func dataSet(){
         lblName.text = Details?.name
-        lblNumber.text = "+91" + "  " + String(number)
+        lblNumber.text = "+91" + " " + String(number)
        // lblPanNumber.text = Details?.pan_no
         lblGst.text = Details?.gst_no
         lblCompanyName.text = Details?.company_name

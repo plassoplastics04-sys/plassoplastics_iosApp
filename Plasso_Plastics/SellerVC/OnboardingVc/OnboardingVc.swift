@@ -13,7 +13,7 @@ import Photos
 class OnboardingVc: UIViewController {
     
     
-   
+    //MARK: - Outlet's
     @IBOutlet weak var lblGetStarted: UILabel!
     @IBOutlet weak var clvSpalsh: UICollectionView!
     @IBOutlet weak var eclipis: JXPageControlEllipse!
@@ -25,7 +25,7 @@ class OnboardingVc: UIViewController {
     @IBOutlet weak var getStartbtn: UIButton!
     
     
-    
+    //MARK: - Property's
     var imgArray = ["1","2","3","4","5"] as [Any]
     var footerLbl = ["A Revolution in Plastic Recycling",
                      "Create Account As a Buyer",
@@ -42,6 +42,7 @@ class OnboardingVc: UIViewController {
     var moveToIndexAt = IndexPath(item: 0, section: 0)
     var index = 0
     
+    //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         LocationManager.shared.startUpdating()
@@ -60,14 +61,15 @@ class OnboardingVc: UIViewController {
         PHPhotoLibrary.requestAuthorization({status in
             
         })
-//        pgControl.transform = CGAffineTransform(scaleX: 1.8, y: 1.8)
+        //        pgControl.transform = CGAffineTransform(scaleX: 1.8, y: 1.8)
     }
     private func setui()
     {
         
-       // self.eclipis.currentPage = imgArray.count
+        // self.eclipis.currentPage = imgArray.count
     }
     
+    //MARK: - Action's
     @IBAction func skipTap(_sender:UIButton)
     {
         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "SelectUserVc") as? SelectUserVc
@@ -85,7 +87,7 @@ class OnboardingVc: UIViewController {
     {
         let collectionBounds = self.clvSpalsh.bounds
         let contentOffset = CGFloat(floor(self.clvSpalsh.contentOffset.x + collectionBounds.size.width))
-
+        
         let row = clvSpalsh.indexPathsForVisibleItems.first
         if row?.row == imgArray.count - 2 {
             self.moveCollectionToFrame(contentOffset: contentOffset)
@@ -103,6 +105,7 @@ class OnboardingVc: UIViewController {
     }
 }
 
+//MARK: - Extension collection view
 extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICollectionViewDelegateFlowLayout
 {
     
@@ -112,32 +115,18 @@ extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICo
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell =  self.clvSpalsh.dequeueReusableCell(withReuseIdentifier: "Splashcell", for: indexPath) as? Splashcell
-    
-//        pgControl.currentPage = indexPath.row
-//        if (indexPath.row == 4)
-//        {
-            cell!.splaceIconImg.image = UIImage(named:imgArray[indexPath.row] as! String )
-            cell?.lblFooter.text = footerLbl[indexPath.item]
-            cell?.sublblFooter.text = subTxt[indexPath.item]
-            cell?.sublblFooter.setLineHeight(lineHeight: 1.5)
-            cell?.splasg_view.dropShadows()
-            cell?.splasg_view.layer.cornerRadius = 12
-//        }
-//        else{
-//        cell!.splaceIconImg.image = UIImage(named:imgArray[indexPath.row] as! String )
-//        cell?.lblFooter.text = footerLbl[indexPath.item]
-//        cell?.sublblFooter.text = subTxt[indexPath.item]
-//        cell?.sublblFooter.setLineHeight(lineHeight: 1.5)
-//      // cell?.sublblFooter.textAlignment = NSTextAlignment.center;
-//        cell?.splasg_view.dropShadows()
-//        cell?.splasg_view.layer.cornerRadius = 12
-//        }
+        cell!.splaceIconImg.image = UIImage(named:imgArray[indexPath.row] as! String )
+        cell?.lblFooter.text = footerLbl[indexPath.item]
+        cell?.sublblFooter.text = subTxt[indexPath.item]
+        cell?.sublblFooter.setLineHeight(lineHeight: 1.5)
+        cell?.splasg_view.dropShadows()
+        cell?.splasg_view.layer.cornerRadius = 12
         return cell!
     }
     
     func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize
     {
-       
+        
         return CGSize(width: self.clvSpalsh.frame.size.width , height: self.clvSpalsh.frame.size.height)
     }
     
@@ -148,43 +137,28 @@ extension OnboardingVc: UICollectionViewDelegate,UICollectionViewDataSource,UICo
         return 0
     }
     
-    
+//MARK: - Scroll View
     func scrollViewDidEndDecelerating(_ scrollView: UIScrollView)
     {
         let center = self.view.convert(self.clvSpalsh.center, to: self.clvSpalsh)
         let index = clvSpalsh!.indexPathForItem(at: center)
         let indexx = index![1]
         pgControl?.currentPage = indexx
-        
         if indexx == 4 {
             lblGetStarted.isHidden = false
-                      getStartbtn.isHidden = false
-                        pgControl.isHidden = true
+            getStartbtn.isHidden = false
+            pgControl.isHidden = true
         }else {
             lblGetStarted.isHidden = true
-                    getStartbtn.isHidden = true
-                    pgControl.isHidden = false
+            getStartbtn.isHidden = true
+            pgControl.isHidden = false
         }
-
-       
     }
-    
     func scrollViewDidEndScrollingAnimation(_ scrollView: UIScrollView)
     {
-        
         let center = self.view.convert(self.clvSpalsh.center, to: self.clvSpalsh)
         let index = clvSpalsh!.indexPathForItem(at: center)
         let indexx = index![1]
         pgControl?.currentPage = indexx
-//        practice_lbl.text = infoList1[indexx]
-//        detai_lbl.text = infoList2[indexx]
-//        if index![1] == 4
-//        {
-//            getStartbtn.isHidden = false
-//        }
-//        else
-//        {
-//            getStartbtn.isHidden = true
-//        }
     }
 }

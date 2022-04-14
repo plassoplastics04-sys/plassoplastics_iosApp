@@ -9,15 +9,17 @@ import UIKit
 
 class HomeView: UIViewController {
 
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
-       
         LocationManager.shared.startUpdating()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
-            initSetup()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05){
+            self.initSetup()
     }
-        
+}
+  
     
+//MARK: - Setup
 func initSetup(){
     
     print(MyUserDefaults.instance.get(key: .access_token) ?? "")
@@ -43,4 +45,4 @@ func initSetup(){
     }
 }
 }
-}
+

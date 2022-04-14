@@ -2,9 +2,13 @@
 import UIKit
 import IBAnimatable
 import Alamofire
+import CoreLocation
+import IQKeyboardManagerSwift
+
 
 class SignUpBussinessDetails: UIViewController {
-    
+
+//MARK: - Outlet's
     @IBOutlet weak var lblTop: UILabel!
     @IBOutlet weak var txtCompanyName: AnimatableTextField!
     @IBOutlet weak var nextbtn: AnimatableButton!
@@ -12,7 +16,9 @@ class SignUpBussinessDetails: UIViewController {
     @IBOutlet weak var txtGst: AnimatableTextField!
     @IBOutlet weak var txtPan: AnimatableTextField!
     @IBOutlet weak var btnLoc: UIButton!
-    
+    @IBOutlet weak var nextBtn: AnimatableButton!
+
+//MARK: - Property's
     var Cname = String()
     var pan = String()
     var name = String()
@@ -23,13 +29,14 @@ class SignUpBussinessDetails: UIViewController {
     var clickIcon = true
     var GstCheck = false
     var  companyName = String()
-    
+
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        //IQKeyboardManager.shared.enable = false
         btnLoc.isUserInteractionEnabled = true
         LocationManager.shared.startUpdating()
         initSetup()
-    
     
         //self.setui()
     }
@@ -38,17 +45,18 @@ class SignUpBussinessDetails: UIViewController {
         self.btnLoc.isUserInteractionEnabled = true
         
     }
+    override func viewWillLayoutSubviews() {
+        if validate(){
+      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+        }
+        else
+       {
+        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+        }
+    }
     
-//    @IBAction func btnGstInfo(_ sender: Any) {
-//       createAlert(title: "Plasso", message: "This is not mandatory at the time of enrolment but with in one month you have to supplied this information otherwise you can not trade on this app.")
-//
-//    }
     
-//    @IBAction func btnpaninfo(_ sender: Any) {
-//       createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
-//    }
-    
-    
+//MARK: - Action's
     @IBAction func back_tap(_ sender: Any)
     {
         
@@ -56,13 +64,31 @@ class SignUpBussinessDetails: UIViewController {
     }
     
     @IBAction func btnLocation(_ sender: Any) {
-        btnLoc.isUserInteractionEnabled = false
-        let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
-        vc.delegate = self
-        vc.callback = {
-            self.btnLoc.isUserInteractionEnabled = true
+        
+        if CLLocationManager.locationServicesEnabled() {
+            
+            switch CLLocationManager.authorizationStatus() {
+                
+            case .notDetermined, .restricted, .denied:
+                createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+                break
+            case .authorizedAlways, .authorizedWhenInUse:
+                
+                btnLoc.isUserInteractionEnabled = false
+                let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+                vc.delegate = self
+                vc.callback = {
+                    self.btnLoc.isUserInteractionEnabled = true
+                }
+                self.navigationController?.pushViewController(vc, animated: true)
+                print("Access")
+                break
+            }
+        } else {
+            createAlert(title: "Plasso", message: "Please enable your Location")
         }
-        self.navigationController?.pushViewController(vc, animated: true)
+        
+       
     }
     
     @IBAction func next_tap(_ sender: Any) {
@@ -84,6 +110,7 @@ class SignUpBussinessDetails: UIViewController {
 }
 
 
+//MARK: - Extension UITextFieldDelegate
 extension SignUpBussinessDetails: UITextFieldDelegate
 {
     func validation() -> Bool{
@@ -118,6 +145,7 @@ extension SignUpBussinessDetails: UITextFieldDelegate
         
     return true
         }
+    
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
             let maxLength = 15
             let currentString: NSString = (txtGst.text ?? "") as NSString
@@ -126,6 +154,13 @@ extension SignUpBussinessDetails: UITextFieldDelegate
         if txtGst.text?.count ?? 0 == 15 {
             get_data_from_url()
         }
+        if txtCompanyName.text?.count == 0{
+                nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+              }
+              else
+             {
+              self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+              }
             return newString.length <= maxLength
         }
 
@@ -148,11 +183,46 @@ extension SignUpBussinessDetails: UITextFieldDelegate
         }
    return true
     }
+    func validate() -> Bool{
+        guard let company = txtCompanyName.text, !company.isBlank else{
+            //createAlert(title: "Plasso", message: "Please Enter Company Name")
+            
+            return false
+        }
+        guard let location = txtLocation.text, !location.isBlank else{
+            //createAlert(title: "Plasso", message: "Please Enter Location")
+            return false
+        }
+        
+        guard let Gst = txtGst.text, !Gst.isBlank else{
+            //createAlert(title: "Plasso", message: "Please Enter GST Number")
+            return false
+        }
+        if txtGst.text?.count ?? 0 < 15 {
+            //createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+        if txtCompanyName.text?.count == 0{
+            return false
+        }
+//        if GstCheck == false{
+//            //createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+//            return false
+//        }
+//        let name = txtCompanyName.text
+//        let cname = name?.uppercased()
+//        if companyName != cname{
+//           // createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
+//            return false
+//        }
+        
+    return true
+        }
 }
 
 
 
-
+//MARK: - Extension
 extension SignUpBussinessDetails{
     func initSetup(){
         //txtCompanyName.delegate = self
@@ -160,7 +230,7 @@ extension SignUpBussinessDetails{
         //txtLocation.delegate = self
     }
 }
-
+//MARK: - Extension Protocol
 extension SignUpBussinessDetails: CallBack{
     func sendData(myData: String) {
         txtLocation.text = myData
@@ -168,7 +238,7 @@ extension SignUpBussinessDetails: CallBack{
 }
 
 
-
+//MARK: - GST Api
 extension SignUpBussinessDetails {
     func get_data_from_url()
      {
@@ -194,7 +264,6 @@ extension SignUpBussinessDetails {
                        //  self.createAlert(title: "Plasso", message: "Enter Valid Gst Number" as! String)
                          self.GstCheck = false
                      }
-                     
                  }
                  }
              }

@@ -10,9 +10,7 @@ import WebKit
 
 class AboutUsVC: UIViewController {
 
-    var SetValue = Int()
-    var SetData : CMS?
-    
+//MARK: - Outlet's
     @IBOutlet weak var topImg: NSLayoutConstraint!
     @IBOutlet weak var heightImg: NSLayoutConstraint!
     @IBOutlet weak var imgView: UIImageView!
@@ -20,6 +18,11 @@ class AboutUsVC: UIViewController {
     @IBOutlet weak var webView: WKWebView!
     @IBOutlet weak var lblDate: UILabel!
     @IBOutlet weak var topWeb: NSLayoutConstraint!
+    
+//MARK: - Property
+        var SetValue = Int()
+        var SetData : CMS?
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         hitApi()
@@ -41,7 +44,7 @@ class AboutUsVC: UIViewController {
             LblName.text = "Terms & Conditions"
         }
     }
-    
+   //MARK: - Action's
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
@@ -50,7 +53,7 @@ class AboutUsVC: UIViewController {
 
 }
 
-
+//MARK: - Extension Api
 extension AboutUsVC{
     func hitApi(){
         AuthenticationViewModel.shared.AboutUs(Type: 1, Content_type: SetValue){

@@ -33,7 +33,8 @@ class ImageCell: UICollectionViewCell {
     
     
     @IBAction func btnAddImage(_ sender: Any) {
-        NotificationCenter.default.post(name: Notification.Name("AddImage"),object: nil,userInfo: nil)
+        
+        NotificationCenter.default.post(name: Notification.Name("CheckPermission"),object: nil,userInfo: nil)
     }
     
 }

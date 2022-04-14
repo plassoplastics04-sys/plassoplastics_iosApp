@@ -19,18 +19,17 @@ class Historyvc: UIViewController {
 
 // MARK: - Property's
     var HistoryArray = [status]()
-  //  var reversed = [status]()
     var testData : statusBuyer?
     var pageCount = 1
     var type = 0
     var isLoadingList : Bool = false
 
-    
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
         HistoryArray.removeAll()
-        //hitApi()
+          //hitApi()
 //        Request.shared.selectedScrapId.removeAll()
 //        Request.shared.selectedScrap.removeAll()
         Request.shared.FromDate = ""
@@ -39,7 +38,7 @@ class Historyvc: UIViewController {
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
-      HistoryArray.removeAll()
+        HistoryArray.removeAll()
         hitApi()
         Request.shared.selectedScrapId.removeAll()
         Request.shared.selectedScrap.removeAll()
@@ -51,7 +50,7 @@ class Historyvc: UIViewController {
         let vc = self.storyboard?.instantiateViewController(withIdentifier: "FilterVc") as! FilterVc
         vc.callBAck = {
             self.HistoryArray.removeAll()
-           // self.reversed.removeAll()
+           
             self.pageCount = 1
             self.hitApi()
         }
@@ -61,7 +60,7 @@ class Historyvc: UIViewController {
     }
     
     
-    
+//MARK: - SetUi
     func setui()
     {
         viewBack.dropShadow()
@@ -76,6 +75,7 @@ class Historyvc: UIViewController {
     
 }
 
+//MARK: - extension UITableViewDelegate,UITableViewDataSource
 extension Historyvc: UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

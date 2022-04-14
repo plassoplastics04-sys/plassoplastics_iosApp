@@ -6,27 +6,40 @@
 //
 
 import UIKit
+import IQKeyboardManagerSwift
 
 class IndividualChatVC: UIViewController {
 
     
-    var details = [ChatDetails]()
-    var message : [String] = []
-    var name : String?
-    var index : Int?
-    var timer = Timer()
+ 
+    
+    
+    
+// MARK: - Outlet's
+    @IBOutlet weak var bottomView: NSLayoutConstraint!
+    @IBOutlet weak var btnBottom: NSLayoutConstraint!
     @IBOutlet weak var lblid: UILabel!
     @IBOutlet weak var lblname: UILabel!
     @IBOutlet weak var txtViewmsg: UITextView!
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewBack: UIView!
+
+//MARK: - Property's
+    var details = [ChatDetails]()
+    var message : [String] = []
+    var name : String?
+    var index : Int?
+    var timer = Timer()
+    
+    
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        IQKeyboardManager.shared.enable = false
         initSetup()
         hitApi()
         lblname.text = name
-        lblid.text = "Order Id :" + "  " + String(index ?? 0)
-        // Do any additional setup after loading the view.
+        lblid.text = "Request Id :" + "  " + String(index ?? 0)
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
@@ -35,6 +48,8 @@ class IndividualChatVC: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
            timer.invalidate()
         }
+    
+//MARK: - Action's
     @IBAction func btnsend(_ sender: Any) {
         SendMessage()
      }
@@ -43,7 +58,8 @@ class IndividualChatVC: UIViewController {
         popup()
        
     }
-    func scrollToBottom()
+
+func scrollToBottom()
         {
             DispatchQueue.main.async
             {
@@ -59,12 +75,12 @@ class IndividualChatVC: UIViewController {
             }
         }
     @objc func FireTimer() {
-        details.removeAll()
             self.hitApi()
             print("Timer fired!")
         }
 }
 
+//MARK: - Initial Setup
 extension IndividualChatVC{
     func initSetup(){
         tblView.delegate = self
@@ -73,9 +89,22 @@ extension IndividualChatVC{
         viewBack.roundUpperBothCorner(cornerRadius: 36)
         tblView.register(UINib(nibName: "senderCell", bundle: nil), forCellReuseIdentifier: "senderCell")
         tblView.register(UINib(nibName: "ReceiverCell", bundle: nil), forCellReuseIdentifier: "ReceiverCell")
-    }
+    NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+        }
+    
+        @objc private func keyboardwillShow(notification:NSNotification){
+            if let keyboardFrame:NSValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue {
+                let keyboardHeight = keyboardFrame.cgRectValue.height
+                bottomView.constant = keyboardHeight - 15
+            }
+        }
+        @objc private func keyboardwillHide(){
+            bottomView.constant = 0
+        }
 }
 
+//MARK: - Extension UI Table View Delegate
 extension IndividualChatVC: UITableViewDelegate{
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
@@ -84,21 +113,17 @@ extension IndividualChatVC: UITableViewDelegate{
 }
 
 //MARK: - Extension Table View Data Source
-
 extension IndividualChatVC : UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return details.count
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        
-        lblid.text = "Request Id :" + "  " + String(details[indexPath.row].request_id ?? 0)
         if details[indexPath.row].isSender == 1{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "ReceiverCell", for: indexPath) as? ReceiverCell else {
             fatalError("UserCell cell could not initialize")
         }
             cell.lblMessage.text = details[indexPath.row].message
             cell.lblTime.text = details[indexPath.row].time
-            
         return cell
         }
     else {
@@ -110,26 +135,20 @@ extension IndividualChatVC : UITableViewDataSource{
             return cell
             }
 }
-    
 }
-
-
-
-
+//MARK: - Extension api
 extension IndividualChatVC{
     func hitApi(){
         ChatViewModel.shared.SellerChatDetail(ProductId: index){
             [unowned self] data in
             switch data{
-            case .success(let data , let code):
+            case .success(let data , _):
                 details.removeAll()
                 if let count = data?.count , count > 0{
                     for i in 0...count - 1{
                         self.details.append((data?[i])!)
                     }
                 }
-                
-                
                 tblView.reloadData()
                 scrollToBottom()
                 break
@@ -138,12 +157,12 @@ extension IndividualChatVC{
             }
         }
     }
-    
+//MARK: - Send Api
     func SendMessage(){
         ChatViewModel.shared.SellerMessage(ProductId: index, Message: txtViewmsg.text){
             [unowned self] data in
             switch data{
-            case .success(let data , let code):
+            case .success(_ , _):
                 txtViewmsg.text = ""
                 hitApi()
                 tblView.reloadData()

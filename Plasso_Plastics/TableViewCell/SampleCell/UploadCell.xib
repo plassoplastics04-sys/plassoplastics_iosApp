@@ -75,7 +75,7 @@
                                             <constraint firstItem="XFu-FX-e0n" firstAttribute="top" secondItem="UnK-ej-HJc" secondAttribute="top" id="yQ8-tK-3ny"/>
                                         </constraints>
                                     </view>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="oOo-c2-hx9">
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="oOo-c2-hx9">
                                         <rect key="frame" x="188" y="34" width="135" height="82"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="82" id="KDP-sE-wwR"/>

@@ -28,8 +28,8 @@ class HistoryVC: UIViewController {
          //hitApi()
 //        Request.shared.selectedScrapId.removeAll()
 //        Request.shared.selectedScrap.removeAll()
-        Request.shared.FromDate = ""
-        Request.shared.toDate = ""
+            Request.shared.FromDate = ""
+            Request.shared.toDate = ""
         // Do any additional setup after loading the view.
     }
     

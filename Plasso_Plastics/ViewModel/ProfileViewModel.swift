@@ -51,19 +51,22 @@ class ProfileViewModel{
         })
     }
     
-    func editProfileS(name: String?, email: String?,number: String?, gstno:String?, companyName: String?,profile:UIImage?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
+    func editProfileS(name: String?, email: String?,number: String?, gstno:String?, companyName: String?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
         
-        var imagesArray = [UIImage]()
+        var imageData = [String: Data]()
+     
         let params = ["name" : name,
                       "email" : email,
                       "company_name" : companyName,
                       "mobile_no": number,
                       "gst_no" : gstno]
-        if let image = profile{
-                   imagesArray.append(image)
-               }
         
-        NetworkManager.instance.multipart(endpoint: .editProfileSeller, parameters: params as [String : Any] , images: imagesArray, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+        
+        if let image = Request.shared.profilePhoto {
+            if  let data = image.jpegData(compressionQuality: 0.01){
+                imageData =  ["image" :data]
+                
+                NetworkManager.instance.multipart(endpoint: .editProfileSeller, image: imageData, parameters: params as [String : Any], showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
             switch result{
                 
             case .success(let data, let code):
@@ -73,6 +76,19 @@ class ProfileViewModel{
                 break
             }
         })
+            }
+        }else {
+            NetworkManager.instance.multipart(endpoint: .editProfileSeller, image: nil, parameters: params as [String : Any], showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+        switch result{
+            
+        case .success(let data, let code):
+            completion(.success(data ,code))
+        case .failure( _):
+            
+            break
+        }
+    })
+        }
         
         
     }
@@ -90,19 +106,18 @@ class ProfileViewModel{
         })
     }
     
-    func editProfileBuyer(name: String?, email: String?,number: String?, gstno:String?, companyName: String?,profile:UIImage?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
-        
-        var imagesArray = [UIImage]()
+    func editProfileBuyer(name: String?, email: String?,number: String?, gstno:String?, companyName: String?, completion: @escaping (NetworkResult<editProfileSeller>) -> Void ){
+        var imageData = [String: Data]()
         let params = ["name" : name,
                       "email" : email,
                       "company_name" : companyName,
                       "mobile_no": number,
                       "gst_no" : gstno]
-        if let image = profile{
-                   imagesArray.append(image)
-               }
+        if let image = Request.shared.profilePhoto {
+            if  let data = image.jpegData(compressionQuality: 0.01){
+                imageData =  ["image" :data]
         
-        NetworkManager.instance.multipart(endpoint: .BuyerEditProfile, parameters: params as [String : Any], images: imagesArray, showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+        NetworkManager.instance.multipart(endpoint: .BuyerEditProfile, image : imageData, parameters: params as [String : Any], showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
             switch result{
                 
             case .success(let data, let code):
@@ -112,8 +127,20 @@ class ProfileViewModel{
                 break
             }
         })
-    
-    
+            }
+        }
+        else {
+            NetworkManager.instance.multipart(endpoint: .BuyerEditProfile, image : nil, parameters: params as [String : Any], showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
+                switch result{
+                    
+                case .success(let data, let code):
+                    completion(.success(data ,code))
+                case .failure( _):
+                    
+                    break
+                }
+            })
+        }
     
 }
 }

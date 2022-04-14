@@ -56,8 +56,8 @@ extension ChatVC {
        // viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
        // viewTop.dropShadows()
         tblView.register(UINib(nibName: "ChatTableCell", bundle: nil),forCellReuseIdentifier: "ChatTableCell")
-        
     }
+    
 }
 
 //MARK: - Extension Table view Delegate

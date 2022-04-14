@@ -46,15 +46,12 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
         Request.shared.address = LocationManager.shared.currentCity
         city = LocationManager.shared.city ?? ""
     
-        
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1){
-            print(LocationManager.shared.currentCity)
+            print(LocationManager.shared.currentCity as Any)
             print(LocationManager.shared.latitude)
             print(LocationManager.shared.longitude)
-            print(LocationManager.shared.pincode)
+            print(LocationManager.shared.pincode as Any)
             self.setupMarker()
-            
-            
             guard let lati:Double? = LocationManager.shared.latitude,let long:Double? = LocationManager.shared.longitude else {return}
             guard let lat = CLLocationDegrees(exactly: lati ?? 0.0),let lon = CLLocationDegrees(exactly: long ?? 0.0) else {return}
                    let coordinate = CLLocationCoordinate2D(latitude: lat, longitude:lon)
@@ -73,9 +70,8 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
     
     @IBAction func btnSearch(_ sender: Any) {
         let autoCompleteController = GMSAutocompleteViewController()
-                autoCompleteController.delegate = self
-                
-                self.present(autoCompleteController, animated: true, completion: nil)
+        autoCompleteController.delegate = self
+        self.present(autoCompleteController, animated: true, completion: nil)
         
     }
     
@@ -88,7 +84,6 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
 //        city = LocationManager.shared.city ?? ""
 //        let Final = street + "" + block + " " + city
         delegate?.sendData(myData: address)
-
         if push == 1{
             dismiss(animated: false)
         }else{
@@ -131,6 +126,24 @@ extension MapgetVC :GMSMapViewDelegate,CLLocationManagerDelegate{
         self.locationManager.requestWhenInUseAuthorization()
         self.locationManager.startUpdatingLocation()
         self.locationManager.requestAlwaysAuthorization()
+    }
+    func didTapMyLocationButton(for mapView: GMSMapView) -> Bool {
+        print("tap")
+        mapview.clear()
+        lat = LocationManager.shared.latitude
+        long = LocationManager.shared.longitude
+        
+        if self.lat != 0.0 && self.long != 0.0
+        {
+            address_txt.text = LocationManager.shared.currentCity
+            let camera: GMSCameraPosition = GMSCameraPosition.camera(withLatitude: self.lat, longitude: self.long, zoom: 18.0)
+            self.mapview.camera = camera
+
+        }
+
+         self.mapview.isMyLocationEnabled = true
+        self.mapview.reloadInputViews()
+        return true
     }
 //    func mapView(_ mapView: GMSMapView, idleAt position: GMSCameraPosition) {
 //    //
@@ -178,6 +191,8 @@ extension MapgetVC :GMSAutocompleteViewControllerDelegate
     {
         if let address = place.formattedAddress
         {
+            
+            self.mapview.clear()
             self.lat = place.coordinate.latitude
             self.long = place.coordinate.longitude
             print(address)
@@ -212,6 +227,7 @@ extension MapgetVC :GMSAutocompleteViewControllerDelegate
     }
     
     func didRequestAutocompletePredictions(_ viewController: GMSAutocompleteViewController) {
+        
         UIApplication.shared.isNetworkActivityIndicatorVisible = true
     }
     

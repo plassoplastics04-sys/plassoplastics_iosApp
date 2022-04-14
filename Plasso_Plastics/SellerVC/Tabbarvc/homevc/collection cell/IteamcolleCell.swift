@@ -9,6 +9,8 @@ import UIKit
 
 
 class IteamcolleCell: UICollectionViewCell {
+    
+//MARK: - Outlet's
     @IBOutlet weak var viewColl: UIView!
     @IBOutlet weak var imgcollection: UIImageView!
     @IBOutlet weak var qualbl: UILabel!

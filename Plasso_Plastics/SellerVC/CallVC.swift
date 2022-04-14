@@ -8,14 +8,15 @@
 import UIKit
 
 class CallVC: UIViewController {
-
+//MARK: - Outlet's
     @IBOutlet weak var viewBack: UIView!
     
-    
+//MARK: - property's
     var number = Int()
     var orderId = Int()
     var callBAck:(()->())?
-    
+
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         swipe()
@@ -23,7 +24,7 @@ class CallVC: UIViewController {
         viewBack.roundUpperBothCorner(cornerRadius: 30)
             
     }
-    
+//MARK: - Swipe
     func swipe()
        {
        let gesture = UISwipeGestureRecognizer(target: self, action: #selector(dismissVC))
@@ -35,7 +36,7 @@ class CallVC: UIViewController {
     private func dismissVC() {
         dismiss(animated: true)
     }
-
+//MARK: - Action's
     @IBAction func btnCall(_ sender: Any) {
         let app = UIApplication.shared
         let number = URL(string: "tel://\(number)")
@@ -55,7 +56,7 @@ class CallVC: UIViewController {
 }
 }
 
-
+//MARK: Extension Api
 extension CallVC{
     
     func hitApi(){

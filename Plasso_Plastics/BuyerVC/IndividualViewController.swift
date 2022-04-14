@@ -7,10 +7,12 @@
 
 import UIKit
 import IBAnimatable
+import IQKeyboardManagerSwift
 
 class IndividualViewController: UIViewController {
     
     
+    @IBOutlet weak var bottomView: NSLayoutConstraint!
     @IBOutlet weak var txtViewMsg: AnimatableTextView!
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewBack: UIView!
@@ -29,6 +31,7 @@ class IndividualViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        IQKeyboardManager.shared.enable = false
         initSetup()
         hitApi()
         lblname.text = name
@@ -42,6 +45,7 @@ class IndividualViewController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
            timer.invalidate()
+        IQKeyboardManager.shared.enable = true
         }
     
     @IBAction func btnBack(_ sender: Any) {
@@ -70,7 +74,7 @@ class IndividualViewController: UIViewController {
             }
         }
     @objc func FireTimer() {
-        details.removeAll()
+       // details.removeAll()
             self.hitApi()
             print("Timer fired!")
         }
@@ -84,7 +88,21 @@ extension IndividualViewController{
         tblView.scrollsToTop = true
         tblView.register(UINib(nibName: "senderCell", bundle: nil), forCellReuseIdentifier: "senderCell")
     tblView.register(UINib(nibName: "ReceiverCell", bundle: nil), forCellReuseIdentifier: "ReceiverCell")
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
+                NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
+
+            }
+            @objc private func keyboardwillShow(notification:NSNotification){
+                if let keyboardFrame:NSValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue {
+                    let keyboardHeight = keyboardFrame.cgRectValue.height
+                    bottomView.constant = keyboardHeight - 15
+                }
+                
+            }
+            @objc private func keyboardwillHide(){
+                bottomView.constant = 0
     }
+    
 }
 
 extension IndividualViewController: UITableViewDelegate{
@@ -101,8 +119,6 @@ extension IndividualViewController : UITableViewDataSource{
         return details.count
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        
-        lblid.text = "Request Id :" + "  " + String(details[indexPath.row].request_id ?? 0)
         
         if details[indexPath.row].isSender == 1{
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "ReceiverCell", for: indexPath) as? ReceiverCell else {

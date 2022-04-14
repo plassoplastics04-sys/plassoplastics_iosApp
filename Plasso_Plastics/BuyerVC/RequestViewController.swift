@@ -12,6 +12,7 @@ import AVFoundation
 import AVKit
 import DBAttachmentPickerController
 import BSImagePicker
+import CoreLocation
 
 class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     
@@ -50,6 +51,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     var unitId = [Int]()
     var unitArray = [String]()
     var details:[UIImage] = []
+    var gallery:[UIImage] = []
     var ScrapTypeId = Int()
     var ScrapformId = Int()
     var applicationId = Int()
@@ -57,8 +59,8 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     var SelectedAssets = [PHAsset]()
     var washStatus = Int()
     var supplyType = Int()
-    var imagPickUp : UIImagePickerController!
-    var clear = 0
+    var imagPickUp = UIImagePickerController()
+    var count = 5
     
     //MARK: - DropDown functions
     
@@ -73,8 +75,8 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         dropDown()
-      
         tvInfo.delegate = self
+       imagPickUp.delegate = self
         // Do any additional setup after loading the view.
     }
     override func viewWillAppear(_ animated: Bool) {
@@ -117,12 +119,22 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     }
     
     @IBAction func btnLocation(_ sender: Any) {
-      //  clear = 1
-        let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
-        vc.delegate = self
-        vc.push = 1
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true, completion: nil)
+        
+        if CLLocationManager.locationServicesEnabled() {
+            switch CLLocationManager.authorizationStatus() {
+            case .notDetermined, .restricted, .denied:
+                createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+                break
+            case .authorizedAlways, .authorizedWhenInUse:
+              let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
+               vc.delegate = self
+               vc.push = 1
+                vc.modalPresentationStyle = .overFullScreen
+                  present(vc, animated: true, completion: nil)
+            }
+        } else {
+            createAlert(title: "Plasso", message: "Please enable your Location")
+        }
     }
     
     @IBAction func btnAddImages(_ sender: Any) {
@@ -151,7 +163,6 @@ extension RequestViewController {
     func initSetup(){
         imgCollectionview.delegate = self
         imgCollectionview.dataSource = self
-        tvInfo.delegate = self
         TFSelectWash.delegate = self
         ViewDashed.addDashedBorder(remove: false)
         
@@ -376,15 +387,7 @@ extension RequestViewController {
             
             let cameraPhoto = UIAlertAction(title: "Camera", style: .default, handler: {
                 (alert: UIAlertAction) -> Void in
-                if UIImagePickerController.isSourceTypeAvailable(UIImagePickerController.SourceType.camera){
-                    self.imagPickUp.mediaTypes = ["public.image"]
-                    self.imagPickUp.sourceType = UIImagePickerController.SourceType.camera;
-                    self.present(self.imagPickUp, animated: true, completion: nil)
-                }
-                else
-                {
-                    UIAlertController(title: "iOSDevCenter", message: "No Camera available.", preferredStyle: .alert).show(self, sender: nil)
-                }
+                self.openphotoscamera()
                 
             })
             
@@ -411,12 +414,31 @@ extension RequestViewController {
             }
 
         }
+    func openphotoscamera()
+           {
+              // checkCameraAccess()
+               if(UIImagePickerController .isSourceTypeAvailable(UIImagePickerController.SourceType.camera)){
+                   imagPickUp.sourceType = UIImagePickerController.SourceType.camera
+                   imagPickUp.mediaTypes = ["public.image"]
+                
+                   imagPickUp.cameraCaptureMode = .photo
+                   imagPickUp.videoQuality = .typeHigh
+                   imagPickUp.delegate = self
+                   imagPickUp.allowsEditing = true
+                   
+                self .present(imagPickUp, animated: true, completion: nil)
+               }
+               else
+               {
+
+               }
+           }
     func addImage()  {
         let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
         var evenAssets = [PHAsset]()
         let imagePicker = ImagePickerController(selectedAssets: SelectedAssets)
         imagePicker.settings.fetch.assets.supportedMediaTypes = [.image]
-        imagePicker.settings.selection.max = 5
+        imagePicker.settings.selection.max = count
         imagePicker.settings.theme.selectionStyle = .numbered
         imagePicker.settings.selection.unselectOnReachingMax = false
         
@@ -430,12 +452,12 @@ extension RequestViewController {
             print("Canceled with selections: \(assets)")
         }, finish: { (assets) in
             self.SelectedAssets.removeAll()
-            self.details.removeAll()
+            self.gallery.removeAll()
             print("Finished with selections: \(assets)")
             for i in 0..<assets.count
             {
                 self.SelectedAssets.append(assets[i])
-                
+
             }
             
             self.convertAssetToImages()
@@ -462,16 +484,34 @@ extension RequestViewController:ImagePickerDelegate{
                     
                 })
                 
-                let data = thumbnail.jpegData(compressionQuality: 0.7)
+                let data = thumbnail.jpegData(compressionQuality: 0.01)
                 let newImage = UIImage(data: data!)
-                
-                
-                self.details.append(newImage! as UIImage)
-                
+                self.gallery.append(newImage! as UIImage)
             }
             
         }
         
+        var check = false
+        for i in 0...gallery.count - 1{
+            if details.count == 0 {
+                details.append(gallery[i])
+            }else{
+                for j in 0...details.count - 1{
+                    if gallery[i].pngData() == details[j].pngData(){
+                        check = true
+                        break
+                    }else{
+                        check = false
+                    }
+                }
+                if check == true{
+                    print("yes")
+                }else{
+                    details.append(gallery[i])
+                }
+            }
+        }
+       // details.append(contentsOf: gallery)
         if self.SelectedAssets.count > 0{
             
             self.imgCollectionview.reloadData()
@@ -480,9 +520,18 @@ extension RequestViewController:ImagePickerDelegate{
     func didSelect(image: UIImage?) {
         if let images = image {
             details.append(images)
+            count = count + 1
             imgCollectionview.reloadData()
         }
     }
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+       if let pickedImage = info[.originalImage] as? UIImage {
+           details.append(pickedImage)
+           imgCollectionview.reloadData()
+         
+       }
+       picker.dismiss(animated: true, completion: nil)
+   }
 }
 extension RequestViewController: UITextFieldDelegate
 {
@@ -602,7 +651,9 @@ extension RequestViewController: DataSet{
 extension RequestViewController : DeleteProtocol{
     func delete(type: Int) {
         details.remove(at: type)
-        SelectedAssets.remove(at: type)
+        if details.count == 0 {
+            self.SelectedAssets.removeAll()
+        }
         self.imgCollectionview.reloadData()
     }
 }

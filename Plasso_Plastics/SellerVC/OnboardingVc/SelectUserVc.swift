@@ -8,32 +8,29 @@
 import UIKit
 
 class SelectUserVc: UIViewController {
-    
+//MARK: - Outlet's
     @IBOutlet weak var tblSelected: UITableView!
     @IBOutlet weak var headerview: UIView!
     @IBOutlet weak var btnContinuew: UIButton!
     @IBOutlet weak var greenTicks: UIImageView!
-    
     @IBOutlet weak var greenTickSeller: UIImageView!
-    
     @IBOutlet weak var buyerImg: UIImageView!
     @IBOutlet weak var buyerlbl: UILabel!
     @IBOutlet weak var btnSelected: UIButton!
     @IBOutlet weak var viewBuyer: UIView!
-    
-    
     @IBOutlet weak var sellerview: UIView!
     @IBOutlet weak var sellerlbl: UILabel!
     @IBOutlet weak var btnSellerSelected: UIButton!
     @IBOutlet weak var viewseller: UIView!
     @IBOutlet weak var sellerImg: UIImageView!
-    
+
+//MARK: - Property's
     var selecteduser = Bool()
     var alert = ""
     var Usertype = ""
     var businessType = 0
     
-    
+//MARK: - View Life cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
@@ -46,20 +43,19 @@ class SelectUserVc: UIViewController {
         self.sellerImg.image = UIImage(named: "sellertImgUnselected")
         self.greenTicks.isHidden  =  true
         self.greenTickSeller.isHidden = true
-        self.btnContinuew.backgroundColor = #colorLiteral(red: 0.5607843137, green: 0.5607843137, blue: 0.5607843137, alpha: 1)
+        self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
         self.tblSelected.isScrollEnabled = true
         self.tblSelected.alwaysBounceVertical = false
         self.tblSelected.alwaysBounceHorizontal = false
         Api()
         
     }
-    
+
+//MARK: - Action's
     @IBAction func continew_tap(_sender:UIButton)
     {
-        
         if alert ==  "seller"
         {
-            
             Usertype = "1"
             businessType = 1
             Request.shared.userType = Usertype
@@ -80,17 +76,13 @@ class SelectUserVc: UIViewController {
             let vc = storyboard.instantiateViewController(
                 withIdentifier: "LoginVc") as! LoginVc
             navigationController?.pushViewController(vc, animated: true)
-            
         }
         else if alert == ""
         {
             // createAlert(title: AppName, message: "Select user type")
         }
-        
-        
-        
-        
     }
+    
     @IBAction func selectedUser (_sender:UIButton)
     {
         alert =  "buyer"
@@ -100,31 +92,21 @@ class SelectUserVc: UIViewController {
             self.buyerImg.image = UIImage(named:"buyerImgSeleced" )
             self.sellerImg.image = UIImage(named: "sellertImgUnselected")
             self.greenTicks.image = UIImage(named:"green_tick" )
-//            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-//            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
             self.greenTickSeller.isHidden  =  true
             self.greenTicks.isHidden  = false
             self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-            
             btnSelected.isSelected = !btnSelected.isSelected
-            
         }
         else
         {
-            
             self.buyerImg.image = UIImage(named:"buyer_unselected" )
             self.sellerImg.image = UIImage(named: "sellerSelected")
             self.greenTickSeller.image = UIImage(named:"green_tick" )
             self.greenTickSeller.isHidden  =  false
             self.greenTicks.isHidden  = true
-//            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-//            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
             self.greenTicks.isHidden  =  true
-            self.btnContinuew.backgroundColor = #colorLiteral(red: 0.5607843137, green: 0.5607843137, blue: 0.5607843137, alpha: 1)
-            
+            self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
         }
-        
-        
     }
     
     @IBAction func selectedseller (_sender:UIButton)
@@ -135,34 +117,23 @@ class SelectUserVc: UIViewController {
             self.sellerImg.image = UIImage(named:"sellerSelected" )
             self.buyerImg.image = UIImage(named: "buyer_unselected")
             self.greenTickSeller.image = UIImage(named:"green_tick" )
-//            self.buyerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
-//            self.sellerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
             self.greenTicks.isHidden  =  true
             self.greenTickSeller.isHidden  =  false
             self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
             btnSellerSelected.isSelected = !btnSellerSelected.isSelected
-            
         }
         else
         {
             self.buyerImg.image = UIImage(named:"buyerImgSeleced" )
             self.sellerImg.image = UIImage(named: "sellertImgUnselected")
             self.greenTicks.image = UIImage(named:"green_tick" )
-//            self.buyerlbl.textColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-//            self.sellerlbl.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 0.64)
             self.greenTicks.isHidden  =  false
             self.greenTickSeller.isHidden  =  true
-            self.btnContinuew.backgroundColor = #colorLiteral(red: 0.5607843137, green: 0.5607843137, blue: 0.5607843137, alpha: 1)
+            self.btnContinuew.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
         }
-        
-        
     }
 }
-
-
-
-
-
+//MARK: - extension UI Table View
 extension SelectUserVc: UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -185,17 +156,17 @@ extension SelectUserVc: UITableViewDelegate,UITableViewDataSource
 
 
 
-
+//MARK: - Extension Api
 extension SelectUserVc{
     func Api(){
         AuthenticationViewModel.shared.AppVersion(){
             [unowned self] data in
-            switch data{
-            case .success(let data , let code):
-                break
-            case .failure(_):
-                break
-            }
+//            switch data{
+//            case .success(let data , let code):
+//                break
+//            case .failure(_):
+//                break
+//            }
         }
         }
     }

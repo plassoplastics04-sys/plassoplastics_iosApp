@@ -2,21 +2,21 @@
 //  Statusvc.swift
 //  Plasso_Plastics
 //
-//  Created by Pawan Kumar on 07/10/21.
+//  Created by Udit Rajput on 07/10/21.
 //
 
 import UIKit
 
 class Statusvc: UIViewController {
     
-    
+//MARK: - Outlet's
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var tbl_status: UITableView!
     @IBOutlet weak var segment: CustomSegmentedControl!
     @IBOutlet weak var filterBtn: UIButton!
     @IBOutlet weak var LblRequet: UILabel!
     
-    
+//MARK: - Property's
     var selectedSegment = Int()
     var title_text = String()
     var requestType = 1
@@ -26,13 +26,14 @@ class Statusvc: UIViewController {
    // var reversedNames = [status]()
     var testData : statusBuyer?
     var isLoadingList : Bool = false
-    
+
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
        // hitApi()
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         Request.shared.selectedScrapId.removeAll()
@@ -46,6 +47,7 @@ class Statusvc: UIViewController {
         
 
     }
+//MARK: - Setui
     func setui()
     {
         viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
@@ -59,7 +61,8 @@ class Statusvc: UIViewController {
         super.viewDidLayoutSubviews()
         
     }
-    
+
+//MARK: - Action's
     @IBAction func segment_click(_ sender: Any) {
         selectedSegment = (sender as AnyObject).selectedSegmentIndex
         if selectedSegment == 0
@@ -108,7 +111,7 @@ class Statusvc: UIViewController {
     }
 }
 
-//MARK: - UI Table view Delegate
+//MARK: - Extension UI Table view Delegate
 extension Statusvc: UITableViewDelegate,UITableViewDataSource
 {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -166,7 +169,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
 }
 
 
-
+//MARK: - Extension Api
 extension Statusvc{
     func hitApi(){
         HomeViewModel.shared.Status(type: requestType, page: pageCount, fromDate: "", toDate: "" ) { [unowned self]

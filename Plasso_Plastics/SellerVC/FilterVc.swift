@@ -11,7 +11,7 @@ import DropDown
 
 
 class FilterVc: UIViewController, UITextFieldDelegate {
-
+    
     //MARK: = Outlet's
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var tfScrapType: AnimatableTextField!
@@ -24,14 +24,16 @@ class FilterVc: UIViewController, UITextFieldDelegate {
     
     //MARK: - Property's
     let dropScrapType = DropDown()
-    let datePicker = UIDatePicker()
+    var datePicker = UIDatePicker()
+    let datePickerfrom = UIDatePicker()
+    let datePickerto = UIDatePicker()
     var ScrapTypeArray = [String]()
     var ScrapId = [Int]()
     var Scrap = [String]()
     var selected = [Int]()
- 
     var callBAck:(()->())?
     
+    //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         tfScrapType.placeholder = "Select Scrap Type"
@@ -39,21 +41,22 @@ class FilterVc: UIViewController, UITextFieldDelegate {
         typeOfScrap()
         dropDown()
         createDatePicker()
-        toDatePicker()
         viewBack.roundUpperBothCorner(cornerRadius: 30)
         tfTodate.delegate = self
-        tfFromDate.text = Request.shared.FromDate
-        tfTodate.text =  Request.shared.toDate
-        tfScrapType.text = Request.shared.selectedScrap.joined(separator: ", ")
+        Request.shared.FromDate = ""
+        Request.shared.toDate = ""
+        Request.shared.selectedScrapId.removeAll()
+        Request.shared.selectedScrap.removeAll()
         
     }
+//MARK: - Swipe
     func swipe()
-       {
-       let gesture = UISwipeGestureRecognizer(target: self, action: #selector(dismissVC))
-               gesture.direction = .down
-               view.isUserInteractionEnabled = true // For UIImageView
-               view.addGestureRecognizer(gesture)
-        }
+    {
+        let gesture = UISwipeGestureRecognizer(target: self, action: #selector(dismissVC))
+        gesture.direction = .down
+        view.isUserInteractionEnabled = true // For UIImageView
+        view.addGestureRecognizer(gesture)
+    }
     @objc
     private func dismissVC() {
         Request.shared.selectedScrapId.removeAll()
@@ -68,7 +71,7 @@ class FilterVc: UIViewController, UITextFieldDelegate {
     }
     
     @IBAction func btnFrom(_ sender: Any) {
-      //  createDatePicker()
+        //  createDatePicker()
     }
     
     @IBAction func btnTo(_ sender: Any) {
@@ -80,12 +83,17 @@ class FilterVc: UIViewController, UITextFieldDelegate {
         dismiss(animated: true)
     }
     func textFieldDidEndEditing(_ textField: UITextField) {
-//        if tfFromDate.text > tfTodate.text {
-//         createAlert(title: "Plaaso", message: "enter Valid Date")
-//        }
+        //        if tfFromDate.text > tfTodate.text {
+        //         createAlert(title: "Plaaso", message: "enter Valid Date")
+        //        }
+        
+    }
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        toDatePicker()
     }
     
 }
+//MARK: - Extension
 extension FilterVc{
     func  dropDown(){
         dropScrapType.anchorView = tfScrapType
@@ -93,25 +101,32 @@ extension FilterVc{
         dropScrapType.topOffset = CGPoint(x: 0, y:-(dropScrapType.anchorView?.plainView.bounds.height)!)
         dropScrapType.direction = .bottom
         tfScrapType.text =  dropScrapType.selectedItem
-        dropScrapType.multiSelectionAction = { [unowned self] (index: [Int], item: [String])  in
-                tfScrapType.text = item.joined(separator: ",  ")
+        dropScrapType.selectionAction = { [unowned self] (index: Int, item: String) in
+            tfScrapType.text = ScrapTypeArray[index]
             Request.shared.selectedScrapId.removeAll()
             Request.shared.selectedScrap.removeAll()
-            for i in index
-            {
-                Request.shared.selectedScrap.append(ScrapTypeArray[i])
-            }
-                for i in index
-                {
-                    Request.shared.selectedScrapId.append(ScrapId[i])
-                }
-    }
+            Request.shared.selectedScrapId.append(ScrapId[index])
+            Request.shared.selectedScrap.append(ScrapTypeArray[index])
+            
+            //        dropScrapType.multiSelectionAction = { [unowned self] (index: [Int], item: [String])  in
+            //                tfScrapType.text = item.joined(separator: ",  ")
+            //            Request.shared.selectedScrapId.removeAll()
+            //            Request.shared.selectedScrap.removeAll()
+            //            for i in index
+            //            {
+            //                Request.shared.selectedScrap.append(ScrapTypeArray[i])
+            //            }
+            //                for i in index
+            //                {
+            //                    Request.shared.selectedScrapId.append(ScrapId[i])
+            //                }
+        }
         
-}
+    }
     
     
-    
-func createDatePicker()
+ //MARK: - From Date Picker
+    func createDatePicker()
     {
         let toolbar = UIToolbar()
         toolbar.sizeToFit()
@@ -122,70 +137,72 @@ func createDatePicker()
         toolbar.tintColor = UIColor(red: 0/255, green: 0/255, blue: 0/255, alpha: 1.0)
         toolbar.sizeToFit()
         tfFromDate.inputAccessoryView = toolbar
-        tfFromDate.inputView = datePicker
+        tfFromDate.inputView = datePickerfrom
         
         toolbar.isUserInteractionEnabled = true
-        datePicker.datePickerMode = .date
-        datePicker.locale = Locale(identifier: "en")
-        datePicker.datePickerMode = .date
+        datePickerfrom.datePickerMode = .date
+        datePickerfrom.locale = Locale(identifier: "en")
+        datePickerfrom.datePickerMode = .date
         if #available(iOS 13.4, *)
-               {
-                   datePicker.preferredDatePickerStyle = .wheels
-               }
-        datePicker.maximumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
-        datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: -30, to: Date())
+        {
+            datePickerfrom.preferredDatePickerStyle = .wheels
+        }
+        datePickerfrom.maximumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
+        datePickerfrom.minimumDate = Calendar.current.date(byAdding: .year, value: -30, to: Date())
         
     }
-    func toDatePicker()
-        {
-            let toolbar = UIToolbar()
-            toolbar.sizeToFit()
-            let saveDate = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.ToPickers))
-            toolbar.setItems([saveDate], animated: false)
-            toolbar.isUserInteractionEnabled = true
-            // toolbar.tintColor = UIColor(red: 88/255, green: 29/255, blue: 93/255, alpha: 1.0)
-            toolbar.tintColor = UIColor(red: 0/255, green: 0/255, blue: 0/255, alpha: 1.0)
-            toolbar.sizeToFit()
-            tfTodate.inputAccessoryView = toolbar
-            tfTodate.inputView = datePicker
-            
-            toolbar.isUserInteractionEnabled = true
-            datePicker.datePickerMode = .date
-            datePicker.locale = Locale(identifier: "en")
-            datePicker.datePickerMode = .date
-            if #available(iOS 13.4, *)
-                   {
-                       datePicker.preferredDatePickerStyle = .wheels
-                   }
-            datePicker.maximumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
-            datePicker.minimumDate = Calendar.current.date(byAdding: .year, value: -30, to: Date())
-            
-        }
     @objc func donePickers() {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
         formatter.dateFormat = "dd MMM yyyy"
         formatter.locale = Locale(identifier: "en")
+        print(datePickerfrom.date)
+        datePicker.date = datePickerfrom.date
         print(datePicker.date)
-        let dateString = formatter.string(from: datePicker.date)
+        let dateString = formatter.string(from: datePickerfrom.date)
         print(dateString)
-        tfFromDate.text = formatter.string(from: datePicker.date)
-       Request.shared.FromDate = dateString
+        tfFromDate.text = formatter.string(from: datePickerfrom.date)
+        tfTodate.text = ""
+        Request.shared.FromDate = tfFromDate.text
         view.endEditing(true)
     }
-    
+ //MARK: - To Date Picker
+    func toDatePicker()
+    {
+        let toolbar = UIToolbar()
+        toolbar.sizeToFit()
+        let saveDate = UIBarButtonItem(title: "Done", style: UIBarButtonItem.Style.plain, target: self, action: #selector(self.ToPickers))
+        toolbar.setItems([saveDate], animated: false)
+        toolbar.isUserInteractionEnabled = true
+        // toolbar.tintColor = UIColor(red: 88/255, green: 29/255, blue: 93/255, alpha: 1.0)
+        toolbar.tintColor = UIColor(red: 0/255, green: 0/255, blue: 0/255, alpha: 1.0)
+        toolbar.sizeToFit()
+        tfTodate.inputAccessoryView = toolbar
+        tfTodate.inputView = datePickerto
+        
+        toolbar.isUserInteractionEnabled = true
+        datePickerto.datePickerMode = .date
+        datePickerto.locale = Locale(identifier: "en")
+        datePickerto.datePickerMode = .date
+        if #available(iOS 13.4, *)
+        {
+            datePickerto.preferredDatePickerStyle = .wheels
+        }
+        datePickerto.maximumDate = Calendar.current.date(byAdding: .year, value: 0, to: Date())
+        datePickerto.minimumDate = datePicker.date//Calendar.current.date(byAdding: .year, value: -1, to: datePicker.date)
+    }
     @objc func ToPickers() {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none
         formatter.dateFormat = "dd MMM yyyy"
         formatter.locale = Locale(identifier: "en")
-        print(datePicker.date)
-        let toDate = formatter.string(from: datePicker.date)
+        print(datePickerto.date)
+        let toDate = formatter.string(from: datePickerto.date)
         print(toDate)
-        tfTodate.text = formatter.string(from: datePicker.date)
-       Request.shared.toDate = toDate
+        tfTodate.text = formatter.string(from: datePickerto.date)
+        Request.shared.toDate = tfTodate.text
         view.endEditing(true)
     }
     
@@ -208,5 +225,5 @@ func createDatePicker()
                 break
             }
         }
-}
+    }
 }

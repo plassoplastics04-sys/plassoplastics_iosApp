@@ -8,11 +8,14 @@
 import UIKit
 import Alamofire
 import IBAnimatable
+import CoreLocation
 
 class SetupProfile2VC: UIViewController {
     
     
     
+ 
+    @IBOutlet weak var nextBtn: AnimatableButton!
     @IBOutlet weak var tfComapanyName: AnimatableTextField!
     @IBOutlet weak var locBtn: UIButton!
     @IBOutlet weak var tfPanNo: AnimatableTextField!
@@ -42,27 +45,36 @@ class SetupProfile2VC: UIViewController {
         self.locBtn.isUserInteractionEnabled = true
         
     }
-//    @IBAction func btnGst(_ sender: Any) {
-//        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
-//
-//    }
-//
-//    @IBAction func btnPan(_ sender: Any) {
-//        createAlert(title: "Plaaso", message: "This is not mandatory at the time of enrolment but withing one month you have to supplied this information otherwise you can not trade on this app.")
-//
-//    }
-//
-    
+
+    override func viewWillLayoutSubviews() {
+        if validate(){
+      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+        }
+        else
+       {
+        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+        }
+    }
     
     
     @IBAction func btnLocation(_ sender: Any) {
-        locBtn.isUserInteractionEnabled = false
-        let vc = storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
-        vc.delegate = self
+        if CLLocationManager.locationServicesEnabled() {
+            switch CLLocationManager.authorizationStatus() {
+            case .notDetermined, .restricted, .denied:
+                createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+                break
+            case .authorizedAlways, .authorizedWhenInUse:
+            let vc = storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
+                vc.delegate = self
         vc.callback = {
             self.locBtn.isUserInteractionEnabled = true
         }
         navigationController?.pushViewController(vc, animated: true)
+                break
+            }
+        } else {
+            createAlert(title: "Plasso", message: "Please enable your Location")
+        }
     }
     
     @IBAction func btnContinue(_ sender: Any) {
@@ -122,6 +134,37 @@ extension SetupProfile2VC: UITextFieldDelegate
            return true
     }
     
+    func validate() -> Bool{
+        guard let company = tfComapanyName.text, !company.isBlank else{
+            //createAlert(title: "plasso", message: "Please Enter Company Name")
+            return false
+        }
+        guard let location = tfLocation.text, !location.isBlank else{
+            //createAlert(title: "plasso", message: "Please Enter Location")
+            return false
+        }
+        guard let Gst = tfGstNo.text, !Gst.isBlank else{
+           // createAlert(title: "Plasso", message: "Please Enter GST Number")
+            return false
+        }
+        if tfGstNo.text?.count ?? 0 < 15 {
+           // createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+//        if GstCheck == false{
+//            //createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+//            return false
+//        }
+//        let name = tfComapanyName.text
+//        let cname = name?.uppercased()
+//        if companyName != cname{
+//            createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
+//            return false
+//        }
+        
+           return true
+    }
+    
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
             let maxLength = 15
@@ -131,6 +174,13 @@ extension SetupProfile2VC: UITextFieldDelegate
         if tfGstNo.text?.count ?? 0 == 15 {
             get_data_from_url()
         }
+        if tfComapanyName.text?.count == 0{
+            nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+              }
+              else
+             {
+              self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+              }
             return newString.length <= maxLength
         }
         //return true

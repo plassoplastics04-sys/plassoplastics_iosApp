@@ -4,6 +4,8 @@ import  Foundation
 
 
 class OtpVC: UIViewController {
+    
+//MARK: - Outlet's
     @IBOutlet weak var mainview: UIView!
     @IBOutlet weak var firstTxt: UITextField!
     @IBOutlet weak var secondTxt: UITextField!
@@ -15,6 +17,7 @@ class OtpVC: UIViewController {
     @IBOutlet weak var resendlbl:UILabel!
     @IBOutlet weak var resendbtn:UIButton!
     
+//MARK: - Property's
     var textotp = ""
     var txtPin = Int()
     var timer:Timer?
@@ -22,15 +25,25 @@ class OtpVC: UIViewController {
     var mobtxt = ""
     var StatusCode = Int()
     
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
         setupTimer()
         Border()
         OtpSend()
-        self.numlbl.text = mobtxt
+        self.numlbl.text = "+91" + " " + mobtxt
     }
     
+    
+    override func viewWillAppear(_ animated: Bool) {
+        
+        self.firstTxt.text = ""
+        self.secondTxt.text = ""
+        self.thirdtxt.text = ""
+        self.fourthtxt.text = ""
+    }
+//MARK: - Timer
     func setupTimer() {
         timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(onTimerFires), userInfo: nil, repeats: true)
     }
@@ -49,27 +62,8 @@ class OtpVC: UIViewController {
             timer = nil
         }
     }
-    
-    
-    
-    override func viewWillAppear(_ animated: Bool) {
-        
-        self.firstTxt.text = ""
-        self.secondTxt.text = ""
-        self.thirdtxt.text = ""
-        self.fourthtxt.text = ""
-    }
-    
-    @IBAction func resend_tap(_sender:UIButton)
-    {
-     
-        timeLeft = 60
-        resendbtn.isHidden = true
-        resendlbl.isHidden = false
-        setupTimer()
-        OtpSend()
-    }
-    private func setui()
+//MARK: - Initial Setup
+private func setui()
     {
         self.firstTxt.delegate = self
         self.secondTxt.delegate = self
@@ -79,12 +73,20 @@ class OtpVC: UIViewController {
         self.secondTxt.keyboardType = .numberPad
         self.thirdtxt.keyboardType = .numberPad
         self.fourthtxt.keyboardType = .numberPad
-        self.btnverify.backgroundColor = #colorLiteral(red: 0.6000000238, green: 0.6000000238, blue: 0.6000000238, alpha: 1)
+        self.btnverify.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
     }
     
-    
-    
-    
+   
+//MARK: - Action's
+    @IBAction func resend_tap(_sender:UIButton)
+    {
+     
+        timeLeft = 60
+        resendbtn.isHidden = true
+        resendlbl.isHidden = false
+        setupTimer()
+        OtpSend()
+    }
     @IBAction func back_tap(_sender:UIButton)
     {
         self.navigationController?.popViewController(animated: true)
@@ -105,17 +107,11 @@ class OtpVC: UIViewController {
         if otp == "1234"{
              Chnge()
         } else {
-            createAlert(title: "Plasso " , message: "Enter Otp")
+            createAlert(title: "Plasso " , message: "Please Enter 4 digit OTP")
         }
-       
-         
-        
-    
-    
-    
 }
 }
-
+//MARK: - Extension UITextFieldDelegate
 extension OtpVC : UITextFieldDelegate
 {
     // otp textfiled
@@ -132,11 +128,11 @@ extension OtpVC : UITextFieldDelegate
             }
             if textField == fourthtxt{
                 fourthtxt.resignFirstResponder()
-                self.btnverify.backgroundColor = #colorLiteral(red: 0.3411764801, green: 0.6235294342, blue: 0.1686274558, alpha: 1)
+                self.btnverify.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
             }
             else
             {
-                self.btnverify.backgroundColor = #colorLiteral(red: 0.6000000238, green: 0.6000000238, blue: 0.6000000238, alpha: 1)
+                self.btnverify.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
             }
             textField.text = string
             return false
@@ -146,7 +142,7 @@ extension OtpVC : UITextFieldDelegate
             }
             else
             {
-                self.btnverify.backgroundColor = #colorLiteral(red: 0.6000000238, green: 0.6000000238, blue: 0.6000000238, alpha: 1)
+                self.btnverify.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
             }
             if textField == thirdtxt {
                 secondTxt.becomeFirstResponder()
@@ -171,7 +167,7 @@ extension OtpVC : UITextFieldDelegate
         return true
     }
 }
-
+//MARK: - Extension
 extension OtpVC{
     func Border(){
         mainview.layer.cornerRadius = 12
@@ -195,7 +191,7 @@ extension OtpVC{
     }
 }
 
-
+//MARK: - Extension Otp Send
 extension OtpVC{
     func OtpSend(){
         let str = "https://control.msg91.com/api/sendotp.php?sender=Plasso&message= ##OTP##" + " is Your verification digits." + "&mobile=\(String("+91" + mobtxt))&authkey=354845Aow10wRem60a23c06P1"
@@ -217,7 +213,7 @@ extension OtpVC{
                 DispatchQueue.main.async {
                     let jsonResult = try! JSONSerialization.jsonObject(with: data!, options: []) as! [String : AnyObject]
                     print(jsonResult)
-                    self.createAlert(title: "Plasso", message: "OTP sent successfully on your mobile number.")
+                   // self.createAlert(title: "Plasso", message: "OTP sent successfully on your mobile number.")
                     //self.setupTimer()
                     
                 }
@@ -231,7 +227,7 @@ extension OtpVC{
         })
         dataTask.resume()
     }
-    
+//MARK: - Verify Otp
     func verifyOtp(){
         let str = "https://control.msg91.com/api/verifyRequestOTP.php?authkey=354845Aow10wRem60a23c06P1&mobile=\(String("+91" + mobtxt))&otp=\(firstTxt.text! + secondTxt.text! + thirdtxt.text! + fourthtxt.text!)"
         //let str = "https://control.msg91.com/api/verifyRequestOTP.php?authkey=174456A8pY9eN0vgJ5d6f49fa&mobile=\(String(countryDialCode.dropFirst()) + tf_MobileNumber.text!)&otp=\(tf_otp1.text! + tf_otp2.text! + tf_otp3.text! + tf_otp4.text!)"
@@ -272,10 +268,8 @@ extension OtpVC{
         dataTask.resume()
     }
     
-    
-    
-    func Chnge(){
-        
+//MARK: - API
+func Chnge(){
         AuthenticationViewModel.shared.login(user_type: "1", mobile_no: Int(mobtxt)){ [unowned self] data  in
             switch data{
             case .success(let data, let code):
@@ -290,6 +284,17 @@ extension OtpVC{
                     let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
                     self.navigationController?.pushViewController(vc, animated: true)
                 }
+                else if (code == 401){
+                    let alertView = UIAlertController(title: "Plasso", message: "Your Account is inactive", preferredStyle: .alert)
+                    let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                        let story = UIStoryboard(name: "Main", bundle:nil)
+                        let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
+                        self.navigationController?.setViewControllers([vc], animated: false)
+                  
+                    })
+                    alertView.addAction(action)
+                    self.present(alertView, animated: true, completion: nil)
+                }
                 break
             case .failure(_):
                 break
@@ -301,23 +306,24 @@ extension OtpVC{
         }
     }
     
+//MARK: - Validation
     
     func validation ()-> Bool
     {
         if(firstTxt.text?.count == 0){
-            createAlert(title: "plasso", message: "Please Enter OTP")
+            createAlert(title: "plasso", message: "Please Enter 4 digit OTP")
             return false
         }
         else if(secondTxt.text?.count == 0){
-            createAlert(title: "plasso", message: "Please Enter OTP")
+            createAlert(title: "plasso", message: "Please Enter 4 digit  OTP")
             return false
         }
         else if(thirdtxt.text?.count == 0){
-            createAlert(title: "plasso", message: "Please Enter OTP")
+            createAlert(title: "plasso", message: "Please Enter  4 digit OTP")
             return false
         }
         else if(fourthtxt.text?.count == 0){
-            createAlert(title: "plasso", message: "Please Enter OTP")
+            createAlert(title: "plasso", message: "Please Enter 4 digit OTP")
             return false
             
         }

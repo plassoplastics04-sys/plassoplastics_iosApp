@@ -49,7 +49,7 @@ extension ChatViewController{
       
         tblView.delegate = self
         tblView.dataSource = self
-        //tblView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+        tblView.backgroundColor =  UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         //viewBack.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         //viewTop.dropShadows()
         tblView.isUserInteractionEnabled = true

@@ -8,6 +8,7 @@
 import UIKit
 import SKPhotoBrowser
 import AVKit
+import CoreLocation
 
 class HomeViewController: UIViewController {
     
@@ -31,6 +32,7 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
+        DeviceToken()
         if let Address:String = MyUserDefaults.instance.get(key: .address){
         lblAddress.text = Address
         }
@@ -54,10 +56,22 @@ class HomeViewController: UIViewController {
     }
     
     @IBAction func btnLocation(_ sender: Any) {
-        let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
-        vc.delegate = self
-        vc.hidesBottomBarWhenPushed = true
+        
+        if CLLocationManager.locationServicesEnabled() {
+            switch CLLocationManager.authorizationStatus() {
+            case .notDetermined, .restricted, .denied:
+                createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+                break
+            case .authorizedAlways, .authorizedWhenInUse:
+           let vc = self.storyboard?.instantiateViewController(withIdentifier: "MapVC") as! MapVC
+              vc.delegate = self
+              vc.hidesBottomBarWhenPushed = true
           self.navigationController?.pushViewController(vc, animated: true)
+                break
+            }
+        } else {
+            createAlert(title: "Plasso", message: "Please enable your Location")
+        }
         
     }
     
@@ -220,6 +234,18 @@ extension HomeViewController{
             switch(data)
             {
             case .success(let data , let code):
+                if code == 401{
+                    let alertView = UIAlertController(title: "Plasso", message: "Your Account is inactive", preferredStyle: .alert)
+                    let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                        let story = UIStoryboard(name: "Main", bundle:nil)
+                        let vc = story.instantiateViewController(withIdentifier: "SelectUserVc") as! SelectUserVc
+                        self.navigationController?.setViewControllers([vc], animated: false)
+                  
+                    })
+                    alertView.addAction(action)
+                    self.present(alertView, animated: true, completion: nil)
+                }
+                else if code == 200{
 //                   self.homefeed = data
                       if let count = data?.banner?.count , count > 0{
                          for i in 0...count - 1{
@@ -237,6 +263,7 @@ extension HomeViewController{
           }
       }
                 tblView.reloadData()
+                }
                 break
             case .failure(_):
                 break
@@ -282,7 +309,18 @@ extension HomeViewController : images{
         }
     
     
-    
-    
-    
+    func DeviceToken(){
+        AuthenticationViewModel.shared.DeviceToken(){
+            [unowned self] data in
+//            switch data{
+//            case .success(_ , _):
+//                break
+//            case .failure(_):
+//                break
+//            }
+        }
+    }
 }
+    
+    
+

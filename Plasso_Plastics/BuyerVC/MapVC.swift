@@ -122,6 +122,21 @@ extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
         self.locationManager.startUpdatingLocation()
         self.locationManager.requestAlwaysAuthorization()
     }
+    
+    func didTapMyLocationButton(for mapView: GMSMapView) -> Bool {
+        ViewMap.clear()
+        lat = LocationManager.shared.latitude
+        long = LocationManager.shared.longitude
+        if self.lat != 0.0 && self.long != 0.0
+        {
+            lbladdress.text = LocationManager.shared.currentCity
+            let camera: GMSCameraPosition = GMSCameraPosition.camera(withLatitude: self.lat, longitude: self.long, zoom: 18.0)
+            self.ViewMap.camera = camera
+        }
+         self.ViewMap.isMyLocationEnabled = true
+        self.ViewMap.reloadInputViews()
+        return true
+    }
     func setupMarker(){
             let camera = GMSCameraPosition.camera(withLatitude: lat, longitude: long, zoom: 15.0)
             ViewMap.camera = camera
@@ -138,6 +153,7 @@ extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
             marker.map = ViewMap
             markers.append(marker)
         }
+    
     
    
 }

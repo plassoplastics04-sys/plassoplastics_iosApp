@@ -29,7 +29,7 @@
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aa4-aE-w88">
                                 <rect key="frame" x="20" y="0.0" width="325" height="151"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Mask Group 20" translatesAutoresizingMaskIntoConstraints="NO" id="clR-cA-m94">
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Mask Group 20" translatesAutoresizingMaskIntoConstraints="NO" id="clR-cA-m94">
                                         <rect key="frame" x="15" y="10" width="95" height="95"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="95" id="Qch-uH-6Wp"/>

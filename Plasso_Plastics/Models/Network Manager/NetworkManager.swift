@@ -190,6 +190,9 @@ struct NetworkManager {
                 case 400:
                    // showSnackBar(message: response.msg)
                    completion?(.success(response.data, 400))
+                case 401:
+                   // showSnackBar(message: response.msg)
+                   completion?(.success(response.data, 401))
                 case 201:
                    //showSnackBar(message: response.msg)
                     completion?(.success(response.data, 201))
@@ -277,7 +280,7 @@ struct NetworkManager {
             if let count = images?.count,count > 0{
                 for data in images!
                 {
-                    let imageData2 = data.jpegData(compressionQuality: 0.5)
+                    let imageData2 = data.jpegData(compressionQuality: 0.01)
                     let interval = NSDate().timeIntervalSince1970 * 1000
                     let imgMimeType : String = "image/jpg"
                     let imgFileName = "img\(interval).jpg"

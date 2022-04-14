@@ -6,8 +6,11 @@
 //
 
 import UIKit
+import IQKeyboardManagerSwift
 
 class SignUpVc: UIViewController {
+    
+//MARK: - Outlet's
     @IBOutlet weak var nameView: UIView!
     @IBOutlet weak var emailView: UIView!
     @IBOutlet weak var nametxt: UITextField!
@@ -15,8 +18,8 @@ class SignUpVc: UIViewController {
     @IBOutlet weak var nextBtn: UIButton!
     
     
-
-    override func viewDidLoad() {
+//MARK: - View life Cycle
+override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
         nametxt.delegate = self
@@ -28,9 +31,16 @@ class SignUpVc: UIViewController {
         self.emailtxt.text = ""
     }
     
-    override func viewWillLayoutSubviews() {
-        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+    override func viewDidLayoutSubviews() {
+        if valid(){
+      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+        }
+        else
+       {
+        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+        }
     }
+//MARK: - Action's
     @IBAction func nextStep_tap (_sender:UIButton)
     {
         if validation()
@@ -52,9 +62,8 @@ class SignUpVc: UIViewController {
 //        navigationController?.setViewControllers([vc], animated: false)
     }
     
-    
-    
-    private func  setui()
+//MARK: - Initial Setup
+private func  setui()
     {
         self.emailView.layer.cornerRadius = 12
         self.nameView.layer.cornerRadius = 12
@@ -64,7 +73,8 @@ class SignUpVc: UIViewController {
         self.emailtxt.delegate = self
     }
 }
-extension SignUpVc: UISearchTextFieldDelegate
+//MARK: - Extension Validation
+extension SignUpVc
 {
     func textFieldShouldClear(_ textField: UITextField) -> Bool {
         print("text cleared")
@@ -90,16 +100,35 @@ extension SignUpVc: UISearchTextFieldDelegate
            createAlert(title: "Plasso", message: "Please Enter valid Email")
             return false
         }
-//        if !nametxt.text!.isValidInput{
-//            createAlert(title: "Plasso", message: "Please Enter valid Name")
-//             return false
-//         }
+        return true
+    }
+    
+    
+    func valid() -> Bool{
+        guard let name = nametxt.text, !name.isBlank else{
+          //  createAlert(title: "Plasso", message: "Please Enter name")
+            return false
+        }
+        guard let email = emailtxt.text, !email.isBlank else{
+            //createAlert(title: "Plasso", message: "Please Enter Email")
+            return false
+        }
+        if !emailtxt.text!.isValidEmail{
+          // createAlert(title: "Plasso", message: "Please Enter valid Email")
+            return false
+        }
+        if nametxt.text?.count == 0{
+            return false
+        }
+
       
         return true
     }
     
   
 }
+
+
 extension SignUpVc{
     func Border(){
     
@@ -114,6 +143,8 @@ extension SignUpVc{
         
     }
 }
+
+//MARK: - Extension TextField Delegate
 extension SignUpVc: UITextFieldDelegate{
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
           if textField == nametxt {
@@ -122,9 +153,17 @@ extension SignUpVc: UITextFieldDelegate{
                       let typedCharacterSet = CharacterSet(charactersIn: string)
                       let alphabet = allowedCharacterSet.isSuperset(of: typedCharacterSet)
                       if alphabet == false{
+                          let abc =  nametxt.text
+                          nametxt.text = abc
                          createAlert(title: "Plasso", message: "Name should not contain special characters & number")
-                        
                       }
+              if nametxt.text?.count == 0{
+                  nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+                    }
+                    else
+                   {
+                    self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+                    }
                       return alphabet
 
 

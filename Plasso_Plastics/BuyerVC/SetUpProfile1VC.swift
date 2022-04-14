@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import IBAnimatable
 
 class SetUpProfile1VC: UIViewController {
 
@@ -13,6 +14,8 @@ class SetUpProfile1VC: UIViewController {
     @IBOutlet weak var nameView: UIView!
     @IBOutlet weak var tfEmail: UITextField!
     @IBOutlet weak var tfName: UITextField!
+    @IBOutlet weak var nextBtn: AnimatableButton!
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,6 +23,18 @@ class SetUpProfile1VC: UIViewController {
         Border()
         setui()
 }
+    
+    override func viewWillLayoutSubviews() {
+        if valid(){
+      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+        }
+        else
+       {
+        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+        }
+    }
+
+    
     
     @IBAction func btnNext(_ sender: Any) {
         if validation(){
@@ -53,22 +68,19 @@ extension SetUpProfile1VC {
         self.tfEmail.textColor = #colorLiteral(red: 0, green: 0, blue: 0, alpha: 1)
         self.tfName.delegate = self
         self.tfEmail.delegate = self
-
-        
     }
     
 }
 
 
-extension SetUpProfile1VC: UISearchTextFieldDelegate
+extension SetUpProfile1VC
 {
     func textFieldShouldClear(_ textField: UITextField) -> Bool {
         print("text cleared")
-        //do few custom activities here
         return true
       }
     
-    internal func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         return true
     }
@@ -89,7 +101,22 @@ extension SetUpProfile1VC: UISearchTextFieldDelegate
         return true
     }
     
-  
+    func valid() -> Bool{
+        guard let name = tfName.text, !name.isBlank else{
+            //createAlert(title: "Plasso", message: "Please Enter Name")
+            return false
+        }
+        guard let email = tfEmail.text, !email.isBlank else{
+           // createAlert(title: "Plasso", message:"Please Enter Email")
+            return false
+        }
+        if !tfEmail.text!.isValidEmail{
+        //createAlert(title: "Plasso", message: "Please Enter Valid Email")
+            return false
+        }
+        return true
+    }
+    
 }
 
 extension SetUpProfile1VC: UITextFieldDelegate{
@@ -100,9 +127,18 @@ extension SetUpProfile1VC: UITextFieldDelegate{
                       let typedCharacterSet = CharacterSet(charactersIn: string)
                       let alphabet = allowedCharacterSet.isSuperset(of: typedCharacterSet)
                       if alphabet == false{
+                          let abc =  tfName.text
+                          tfName.text = abc
                          createAlert(title: "Plasso", message: "Name should not contain special characters & number")
                           
                       }
+              if tfName.text?.count == 0{
+                  nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+                    }
+                    else
+                   {
+                    self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+                    }
                       return alphabet
 
 

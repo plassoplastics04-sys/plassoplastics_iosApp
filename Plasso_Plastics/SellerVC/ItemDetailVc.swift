@@ -12,11 +12,12 @@ import SKPhotoBrowser
 
 class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
-    
+//MARK: - Outlet's
     @IBOutlet weak var tblView: UITableView!
     @IBOutlet weak var viewTop: UIView!
     @IBOutlet weak var bottom: NSLayoutConstraint!
-    
+
+//MARK: - Property's
     var request: ItemDetailBuyer?
     var index : Int?
     var Address : String?
@@ -28,18 +29,20 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
     var price: String?
     var showImage = [SKPhoto]()
     var callMain:(()->())?
-    
+  
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
           initSetup()
           hitApi()
-          NotificationCenter.default.addObserver(self, selector: #selector(onReceiveData(_ :)),name: Notification.Name("AddImage"), object: nil)
+          NotificationCenter.default.addObserver(self, selector: #selector(onReceiveData(_ :)),name: Notification.Name("CheckPermission"), object: nil)
  
     }
-    
-    @objc func onReceiveData(_ notification: Notification){
-      addImage()
+@objc func onReceiveData(_ notification: Notification){
+     CheckPermission()
     }
+    
+//MARK: - Action's
     @IBAction func btnBack(_ sender: Any) {
    popup()
     }
@@ -49,7 +52,7 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
             //ApiHit()
     }
 }
-
+//MARK: extension Setup
 extension ItemDetailVc{
     func initSetup(){
         tblView.delegate = self
@@ -59,27 +62,9 @@ extension ItemDetailVc{
         tblView.register(UINib(nibName: "ScrapImagesCell", bundle: nil),forCellReuseIdentifier: "ScrapImagesCell")
         tblView.register(UINib(nibName: "QuantityCell", bundle: nil),forCellReuseIdentifier: "QuantityCell")
         tblView.register(UINib(nibName: "itemdetailCell", bundle: nil),forCellReuseIdentifier: "itemdetailCell")
-        
-//        NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillShow(notification:)), name: UIResponder.keyboardWillShowNotification, object: nil)
-//        NotificationCenter.default.addObserver(self, selector: #selector(keyboardwillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
-//
-//            }
-//
-//            @objc private func keyboardwillShow(notification:NSNotification){
-//                if let keyboardFrame:NSValue = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue {
-//                    let keyboardHeight = keyboardFrame.cgRectValue.height
-//                    bottom.constant = keyboardHeight + 4
-//
-//            }
-//            }
-//            @objc private func keyboardwillHide(){
-//                bottom.constant = 35
-//
-//            }
-        
 }
 }
-
+//MARK: - Extension UI Table View
 extension ItemDetailVc : UITableViewDelegate{
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return UITableView.automaticDimension
@@ -120,6 +105,7 @@ extension ItemDetailVc : UITableViewDataSource{
             cell.StackYourPrice.isHidden = true
             return cell
         }
+//MARK: - Scrap Image Cell
         else if indexPath.row == 1
         {
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "ScrapImagesCell", for: indexPath) as? ScrapImagesCell else {
@@ -131,24 +117,23 @@ extension ItemDetailVc : UITableViewDataSource{
 
             return cell
         }
+//MARK: - Quantity Cell
         else if indexPath.row == 2{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "QuantityCell", for: indexPath) as? QuantityCell else {
                 fatalError("wrong")
             }
-            
                 self.callMain = {
                     print("checking")
                     if self.validation(price: cell.lblPrice.text , Quantity: cell.lblQuantity.text, locationText: cell.tfLocation.text){
                         self.ApiHit()
                     }
-                    
                 }
-            
             cell.quantiyLbl.text = request?.quantity_unit?.unit_name
             cell.locationBtn.addTarget(self, action: #selector(AddLocation), for: .touchUpInside)
             cell.tfLocation.text = Address
             return cell
         }
+//MARK: - Upload Image Cell
         else{
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "UploadImageCell", for: indexPath) as? UploadImageCell else {
                 fatalError("wrong")
@@ -157,15 +142,29 @@ extension ItemDetailVc : UITableViewDataSource{
               return cell
         }
     }
+//MARK: - Add Location
 @objc func AddLocation(){
-    let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
-    vc.delegate = self
-    self.navigationController?.pushViewController(vc, animated: true)
+    
+    if CLLocationManager.locationServicesEnabled() {
+        switch CLLocationManager.authorizationStatus() {
+            
+        case .notDetermined, .restricted, .denied:
+            createAlert(title: "Plasso", message: "Please Provide Location Permisson")
+            break
+        case .authorizedAlways, .authorizedWhenInUse:
+         let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "MapgetVC") as! MapgetVC
+           vc.delegate = self
+           self.navigationController?.pushViewController(vc, animated: true)
+                    break
+                }
+            } else {
+                createAlert(title: "Plasso", message: "Please enable your Location")
+            }
     }
 }
 
 
-
+//MARK: - Extension Api
 extension ItemDetailVc{
     func hitApi(){
         HomeViewModel.shared.ItemDetail(orderDetail: index){ [unowned self]
@@ -218,7 +217,7 @@ extension ItemDetailVc{
             }
             }
         }
-    
+ //MARK: - Validation
     func validation(price:String?,Quantity:String?,locationText:String?) -> Bool{
         guard let priceText = price, !priceText.isBlank else{
             createAlert(title: "Plasso", message: "Please Enter price")
@@ -247,7 +246,6 @@ extension ItemDetailVc{
 }
 
 //MARK: - Extension Image Picker
-
 extension ItemDetailVc {
     func addImage()  {
         let allAssets = PHAsset.fetchAssets(with: PHAssetMediaType.image, options: nil)
@@ -281,34 +279,27 @@ extension ItemDetailVc {
                 })
     }
 }
+//MARK: - Extension ImagePickerDelegate
 extension ItemDetailVc:ImagePickerDelegate{
     func convertAssetToImages() -> Void {
         if SelectedAssets.count != 0{
             for i in 0..<SelectedAssets.count{
-
                 let manager = PHImageManager.default()
                 let option = PHImageRequestOptions()
                 var thumbnail = UIImage()
                 option.isSynchronous = true
-
-
                 manager.requestImage(for: SelectedAssets[i], targetSize: CGSize(width: 200, height: 200), contentMode: .aspectFill, options: option, resultHandler: {(result, info)->Void in
                     thumbnail = result!
 
                 })
 
-                let data = thumbnail.jpegData(compressionQuality: 0.7)
+                let data = thumbnail.jpegData(compressionQuality: 0.07)
                 let newImage = UIImage(data: data!)
-
                 self.details.append(newImage! as UIImage)
-
             }
-
         }
-
         if self.SelectedAssets.count > 0{
             tblView.reloadData()
-
         }
     }
     func didSelect(image: UIImage?) {
@@ -329,7 +320,7 @@ extension ItemDetailVc: CallBack{
         tblView.reloadData()
     }
 }
-
+//MARK: - Extension ImageShow
 extension ItemDetailVc : ImageShow{
     func tapOnImage(index:Int?){
         showImage.removeAll()
@@ -343,5 +334,21 @@ extension ItemDetailVc : ImageShow{
             let browser = SKPhotoBrowser(photos: showImage)
             browser.initializePageIndex(index ?? 0)
             present(browser, animated: true, completion: {})
+    }
+}
+//MARK: - Extension permission
+extension ItemDetailVc{
+    func CheckPermission() {
+        let status = PHPhotoLibrary.authorizationStatus()
+        switch status {
+        case .notDetermined:
+            createAlert(title: "Permission Denied", message: "Please Provide Permission")
+        case .denied, .restricted:
+          createAlert(title: "Permission Denied", message: "Please Provide Permission")
+        case .authorized:
+            addImage()
+        @unknown default:
+           fatalError("PHPhotoLibrary::execute - \"Unknown case\"")
+        }
     }
 }

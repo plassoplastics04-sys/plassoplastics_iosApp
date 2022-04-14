@@ -10,21 +10,24 @@ import IBAnimatable
 
 class ContactUsVC: UIViewController {
     
-    
+//MARK: - Outlet's
     @IBOutlet weak var tfQuery: AnimatableTextView!
     @IBOutlet weak var tfEmail: AnimatableTextField!
     @IBOutlet weak var tfNumber: AnimatableTextField!
     @IBOutlet weak var tfNAme: AnimatableTextField!
-    
+
+//MARK: - Property's
     var num = Int()
     var Details : profiledetail?
+    
+//MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
         hitApi()
     }
     
-    
+ //MARK: - Action's
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
@@ -44,7 +47,7 @@ class ContactUsVC: UIViewController {
 }
 
 
-
+//MARK: - Extension Api
 extension ContactUsVC{
     func hitApi(){
         AuthenticationViewModel.shared.Call(){ [unowned self]
@@ -59,6 +62,7 @@ extension ContactUsVC{
             }
         }
     }
+    
     func Api(){
         AuthenticationViewModel.shared.ContactUs(Query: tfQuery.text){
             [unowned self] data in
@@ -88,7 +92,7 @@ extension ContactUsVC{
         tfNumber.isUserInteractionEnabled = false
     }
 }
-
+//MARK: - Extension Text View Delegate
 extension ContactUsVC: UITextViewDelegate
 {
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {

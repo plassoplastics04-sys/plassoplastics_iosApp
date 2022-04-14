@@ -20,7 +20,7 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SvR-St-6Ed">
                         <rect key="frame" x="0.0" y="0.0" width="337" height="168"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="buyer_unselected" translatesAutoresizingMaskIntoConstraints="NO" id="pfJ-1w-ufo">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="buyer_unselected" translatesAutoresizingMaskIntoConstraints="NO" id="pfJ-1w-ufo">
                                 <rect key="frame" x="0.0" y="0.0" width="337" height="168"/>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ad" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h26-iv-6ni" customClass="AnimatableLabel" customModule="IBAnimatable">
@@ -77,6 +77,11 @@
             <point key="canvasLocation" x="345.6521739130435" y="81.026785714285708"/>
         </collectionViewCell>
     </objects>
+    <designables>
+        <designable name="h26-iv-6ni">
+            <size key="intrinsicContentSize" width="21" height="20.5"/>
+        </designable>
+    </designables>
     <resources>
         <image name="Image-1" width="32" height="32"/>
         <image name="buyer_unselected" width="126" height="60"/>

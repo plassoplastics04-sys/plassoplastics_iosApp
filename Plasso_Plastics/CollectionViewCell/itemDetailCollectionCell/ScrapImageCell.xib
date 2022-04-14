@@ -21,7 +21,7 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="y2z-ff-2co">
                         <rect key="frame" x="0.0" y="0.0" width="233" height="87"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="NoPath" translatesAutoresizingMaskIntoConstraints="NO" id="Xlj-6S-VS7">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="NoPath" translatesAutoresizingMaskIntoConstraints="NO" id="Xlj-6S-VS7">
                                 <rect key="frame" x="10" y="5" width="213" height="77"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="77" id="pcg-cm-D1M"/>
