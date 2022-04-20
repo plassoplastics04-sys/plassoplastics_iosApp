@@ -135,7 +135,7 @@ extension EditProfileVc{
             return false
         }
         
-        if !txtFldEmail.text!.isValidEmail{
+        guard isValidEmail(testStr: txtFldEmail.text!) else{
             createAlert(title: "Plasso", message: "Please Enter valid Email")
             return false
         }

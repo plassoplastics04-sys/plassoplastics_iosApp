@@ -96,10 +96,14 @@ extension SignUpVc
             createAlert(title: "Plasso", message: "Please Enter Email")
             return false
         }
-        if !emailtxt.text!.isValidEmail{
-           createAlert(title: "Plasso", message: "Please Enter valid Email")
+        guard isValidEmail(testStr: emailtxt.text!) else{
+            createAlert(title: "Plasso", message: "Please Enter valid Email")
             return false
         }
+//        if !emailtxt.text!.isValidEmail{
+//           createAlert(title: "Plasso", message: "Please Enter valid Email")
+//            return false
+//        }
         return true
     }
     

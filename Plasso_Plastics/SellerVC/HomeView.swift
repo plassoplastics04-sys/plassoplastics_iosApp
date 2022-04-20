@@ -21,7 +21,6 @@ class HomeView: UIViewController {
     
 //MARK: - Setup
 func initSetup(){
-    
     print(MyUserDefaults.instance.get(key: .access_token) ?? "")
     
     if (MyUserDefaults.instance.get(key: .access_token) ?? "") == "" || (MyUserDefaults.instance.get(key: .access_token) ?? "") == nil

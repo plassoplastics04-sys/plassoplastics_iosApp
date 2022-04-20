@@ -42,7 +42,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     
     //MARK: - Property's
     var washStatusArray = ["Washed","Unwashed"]
-    var supplyArray = ["Ongoing","Onetime"]
+    var supplyArray = ["Ongoing","One Time"]
     var ScrapTypeArray = [String]()
     var ScrapId = [Int]()
     var applicationArray = [String]()
@@ -231,7 +231,7 @@ extension Requestvc {
                 heightviewWashStatus.constant = 110
                 TFSelectWash.isHidden = false
                 washStatus = 0
-                TFSelectWash.placeholder = "Enter moisture percentage*"
+                TFSelectWash.placeholder = "Enter Moisture percentage*"
             }
             else if tfWashStatus.text == "Unwashed"
             {
@@ -239,7 +239,7 @@ extension Requestvc {
                 heightTf.constant = 50
                 heightviewWashStatus.constant = 110
                 washStatus = 1
-                TFSelectWash.placeholder = "Enter shortage percentage*"
+                TFSelectWash.placeholder = "Enter Shortage percentage*"
             }
         }
         //MARK: - DropDown Supply Type
@@ -446,7 +446,6 @@ extension Requestvc {
             imagPickUp.videoQuality = .typeHigh
             imagPickUp.delegate = self
             imagPickUp.allowsEditing = true
-            
             self .present(imagPickUp, animated: true, completion: nil)
         }
         else
@@ -607,10 +606,10 @@ extension Requestvc: UITextFieldDelegate
             return false
         }
         
-        guard let additional = tvInfo.text, !additional.isBlank else{
-            createAlert(title: "Custom Seller Request", message: "Enter Information")
-            return false
-        }
+//        guard let additional = tvInfo.text, !additional.isBlank else{
+//            createAlert(title: "Custom Seller Request", message: "Enter Information")
+//            return false
+//        }
         
         guard let price = tfPrice.text, !price.isBlank else{
             createAlert(title: "Custom Seller Request", message: "Please enter your Price / Unit")

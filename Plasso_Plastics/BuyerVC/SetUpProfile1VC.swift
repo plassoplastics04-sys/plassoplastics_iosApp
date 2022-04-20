@@ -94,8 +94,8 @@ extension SetUpProfile1VC
             createAlert(title: "Plasso", message:"Please Enter Email")
             return false
         }
-        if !tfEmail.text!.isValidEmail{
-            createAlert(title: "Plasso", message: "Please Enter Valid Email")
+        guard isValidEmail(testStr: tfEmail.text!) else{
+            createAlert(title: "Plasso", message: "Please Enter valid Email")
             return false
         }
         return true

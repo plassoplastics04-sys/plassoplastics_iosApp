@@ -135,8 +135,8 @@ func validation() -> Bool{
         createAlert(title: "Plasso", message: "Enter Email")
         return false
     }
-    if !tfEmail.text!.isValidEmail{
-       createAlert(title: "Plasso", message: "Please Enter valid Email")
+    guard isValidEmail(testStr: tfEmail.text!) else{
+        createAlert(title: "Plasso", message: "Please Enter valid Email")
         return false
     }
     guard let companyName = tfComapnyName.text, !companyName.isBlank else{
