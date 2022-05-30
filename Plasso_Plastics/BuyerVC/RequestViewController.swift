@@ -86,9 +86,11 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
             heightTf.constant = 0
             heightviewWashStatus.constant = 58
             TFSelectWash.isHidden = true
+        LocationManager.shared.startUpdating()
     }
     override func viewDidDisappear(_ animated: Bool) {
         super.viewWillDisappear(false)
+        LocationManager.shared.stopUpdatingLocation()
     }
     
     //MARK: - Action's

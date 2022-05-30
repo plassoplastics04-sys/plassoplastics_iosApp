@@ -173,9 +173,11 @@ extension ChatVC{
 }
 
 extension ChatVC : UITextFieldDelegate{
-    func textFieldDidChangeSelection(_ textField: UITextField) {
+    func textFieldDidEndEditing(_ textField: UITextField) {
         hitApi()
-        
     }
+     
+        
+    
 }
 

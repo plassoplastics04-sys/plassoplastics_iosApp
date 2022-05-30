@@ -124,8 +124,6 @@ extension SignUpVc
         if nametxt.text?.count == 0{
             return false
         }
-
-      
         return true
     }
     

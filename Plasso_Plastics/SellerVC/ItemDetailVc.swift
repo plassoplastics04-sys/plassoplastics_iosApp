@@ -33,6 +33,7 @@ class ItemDetailVc: UIViewController,  UIImagePickerControllerDelegate, UINaviga
 //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        LocationManager.shared.startUpdating()
           initSetup()
           hitApi()
           NotificationCenter.default.addObserver(self, selector: #selector(onReceiveData(_ :)),name: Notification.Name("CheckPermission"), object: nil)
@@ -67,7 +68,17 @@ extension ItemDetailVc{
 //MARK: - Extension UI Table View
 extension ItemDetailVc : UITableViewDelegate{
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if request?.request_images?.count == 0{
+            if indexPath.row == 1{
+                return 0
+            }else{
+                return UITableView.automaticDimension
+            }
+        }
+        else{
         return UITableView.automaticDimension
+        }
+        
     }
 }
 extension ItemDetailVc : UITableViewDataSource{

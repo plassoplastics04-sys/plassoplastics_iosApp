@@ -36,6 +36,8 @@ class ItemDetailViewController: UIViewController {
         super.viewDidLoad()
         initSetup()
         hitApi()
+        LocationManager.shared.startUpdating()
+        
         // Do any additional setup after loading the view.
     }
     

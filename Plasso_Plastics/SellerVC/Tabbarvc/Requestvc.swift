@@ -78,6 +78,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
+        LocationManager.shared.startUpdating()
         dropDown()
         tvInfo.delegate = self
         imagPickUp.delegate = self
@@ -92,6 +93,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
     }
     override func viewDidDisappear(_ animated: Bool) {
         super.viewWillDisappear(false)
+        LocationManager.shared.stopUpdatingLocation()
     }
     //MARK: - Action's
     @IBAction func AddImageBtn(_ sender: Any) {
@@ -127,6 +129,7 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
         dropUnit.dataSource = unitArray
         dropUnit.show()
     }
+    
     @IBAction func btnRequest(_ sender: Any) {
         if validation(){
             RequestApi()

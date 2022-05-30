@@ -448,7 +448,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notification" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pv1-aU-yM1">
-                                        <rect key="frame" x="20" y="96" width="173.66666666666666" height="28"/>
+                                        <rect key="frame" x="20" y="96" width="173.33333333333334" height="28"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="28" id="OTr-Af-lPM"/>
                                         </constraints>
@@ -1038,7 +1038,7 @@
                                 <rect key="frame" x="0.0" y="44" width="375" height="53"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Request Details" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PGA-4E-duD">
-                                        <rect key="frame" x="112.66666666666669" y="10" width="150" height="19"/>
+                                        <rect key="frame" x="112.66666666666667" y="10" width="149.66666666666663" height="19"/>
                                         <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="19"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -1055,7 +1055,7 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="REQUEST ID : 25635263" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FtQ-KV-jYY">
-                                        <rect key="frame" x="113" y="34" width="149" height="13"/>
+                                        <rect key="frame" x="113.33333333333333" y="34" width="148.66666666666669" height="13"/>
                                         <fontDescription key="fontDescription" name="Axiforma-SemiBold" family="Axiforma" pointSize="13"/>
                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.5" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
@@ -1360,26 +1360,26 @@
                                         </connections>
                                     </button>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="OTP Verification" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nlT-tc-2ul">
-                                        <rect key="frame" x="28" y="83" width="319" height="25.666666666666671"/>
+                                        <rect key="frame" x="28" y="83" width="319" height="25.333333333333329"/>
                                         <fontDescription key="fontDescription" name="TiemposHeadline-Bold" family="Tiempos Headline" pointSize="25"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Enter the OTP you received to" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYd-Yu-l1o">
-                                        <rect key="frame" x="28" y="138.66666666666666" width="319" height="17"/>
+                                        <rect key="frame" x="28" y="138.33333333333334" width="319" height="17"/>
                                         <color key="backgroundColor" red="1" green="1" blue="1" alpha="0.84705882352941175" colorSpace="calibratedRGB"/>
                                         <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="17"/>
                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="sRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="C52-Ln-qQb">
-                                        <rect key="frame" x="28" y="175.66666666666666" width="319" height="19"/>
+                                        <rect key="frame" x="28" y="175.33333333333334" width="319" height="19"/>
                                         <fontDescription key="fontDescription" name="Axiforma-Bold" family="Axiforma" pointSize="19"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ua0-Gy-hOg">
-                                        <rect key="frame" x="284" y="170.66666666666666" width="69" height="29"/>
+                                        <rect key="frame" x="284" y="170.33333333333334" width="69" height="29"/>
                                         <fontDescription key="fontDescription" name="Axiforma-Bold" family="Axiforma" pointSize="17"/>
                                         <state key="normal" title="Change">
                                             <color key="titleColor" red="0.41960784309999999" green="0.71764705880000002" blue="0.30980392159999998" alpha="1" colorSpace="calibratedRGB"/>
@@ -1389,7 +1389,7 @@
                                         </connections>
                                     </button>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qig-Vt-VGV">
-                                        <rect key="frame" x="57.666666666666657" y="252.66666666666669" width="260" height="65"/>
+                                        <rect key="frame" x="57.666666666666657" y="252.33333333333331" width="260" height="65"/>
                                         <subviews>
                                             <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" textAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="qLT-PZ-U1g">
                                                 <rect key="frame" x="0.0" y="0.0" width="65" height="65"/>
@@ -1473,7 +1473,7 @@
                                         </connections>
                                     </button>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6pC-g3-rvY">
-                                        <rect key="frame" x="57.666666666666657" y="337.66666666666669" width="260" height="20"/>
+                                        <rect key="frame" x="57.666666666666657" y="337.33333333333331" width="260" height="20"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dZx-j7-tIf">
                                                 <rect key="frame" x="0.0" y="0.0" width="260" height="20"/>
@@ -4794,14 +4794,6 @@
                                                                                             <constraint firstAttribute="height" constant="7" id="ukC-tr-sFb"/>
                                                                                         </constraints>
                                                                                     </imageView>
-                                                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Gf0-TA-4If">
-                                                                                        <rect key="frame" x="0.0" y="15" width="335" height="50"/>
-                                                                                        <state key="normal" title="Button"/>
-                                                                                        <buttonConfiguration key="configuration" style="plain" title=" "/>
-                                                                                        <connections>
-                                                                                            <action selector="btnLocation:" destination="q04-22-xUK" eventType="touchUpInside" id="FWS-bO-BuM"/>
-                                                                                        </connections>
-                                                                                    </button>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                                                 <constraints>
@@ -4809,10 +4801,7 @@
                                                                                     <constraint firstItem="CfO-9a-P8f" firstAttribute="top" secondItem="JRk-oY-Gce" secondAttribute="top" id="7ql-s9-EJy"/>
                                                                                     <constraint firstItem="Nc5-K8-POA" firstAttribute="leading" secondItem="JRk-oY-Gce" secondAttribute="leading" id="DkO-PO-LFK"/>
                                                                                     <constraint firstAttribute="trailing" secondItem="CfO-9a-P8f" secondAttribute="trailing" id="HhM-RD-Jlj"/>
-                                                                                    <constraint firstItem="Gf0-TA-4If" firstAttribute="leading" secondItem="JRk-oY-Gce" secondAttribute="leading" id="Mu5-T2-JWi"/>
-                                                                                    <constraint firstAttribute="trailing" secondItem="Gf0-TA-4If" secondAttribute="trailing" id="Nnq-jp-3qd"/>
                                                                                     <constraint firstItem="JMx-LG-Vm1" firstAttribute="top" secondItem="JRk-oY-Gce" secondAttribute="top" id="OBf-u6-Tah"/>
-                                                                                    <constraint firstAttribute="bottom" secondItem="Gf0-TA-4If" secondAttribute="bottom" constant="-15" id="ObZ-d4-2Ez"/>
                                                                                     <constraint firstAttribute="bottom" secondItem="JMx-LG-Vm1" secondAttribute="bottom" id="S0r-zr-rge"/>
                                                                                     <constraint firstAttribute="trailing" secondItem="JMx-LG-Vm1" secondAttribute="trailing" id="YcZ-wY-3rB"/>
                                                                                     <constraint firstAttribute="bottom" secondItem="Nc5-K8-POA" secondAttribute="bottom" id="a2q-Eu-FI8"/>
@@ -4821,7 +4810,6 @@
                                                                                     <constraint firstItem="Nc5-K8-POA" firstAttribute="top" secondItem="JRk-oY-Gce" secondAttribute="top" id="jFE-7A-dyT"/>
                                                                                     <constraint firstItem="CfO-9a-P8f" firstAttribute="leading" secondItem="Nc5-K8-POA" secondAttribute="trailing" constant="11" id="kea-md-JaU"/>
                                                                                     <constraint firstItem="0Xi-Eq-BEG" firstAttribute="centerY" secondItem="CfO-9a-P8f" secondAttribute="centerY" id="mx6-YZ-fhS"/>
-                                                                                    <constraint firstItem="Gf0-TA-4If" firstAttribute="top" secondItem="JRk-oY-Gce" secondAttribute="top" constant="15" id="vfI-wE-gVV"/>
                                                                                 </constraints>
                                                                             </view>
                                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="f3v-py-8jK">
@@ -4899,6 +4887,15 @@
                                                                                             <constraint firstAttribute="height" constant="17" id="i72-iq-zc8"/>
                                                                                         </constraints>
                                                                                     </imageView>
+                                                                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Gf0-TA-4If">
+                                                                                        <rect key="frame" x="0.0" y="0.0" width="335" height="50"/>
+                                                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                                                        <state key="normal" title="Button"/>
+                                                                                        <buttonConfiguration key="configuration" style="plain" title=" "/>
+                                                                                        <connections>
+                                                                                            <action selector="btnLocation:" destination="q04-22-xUK" eventType="touchUpInside" id="FWS-bO-BuM"/>
+                                                                                        </connections>
+                                                                                    </button>
                                                                                 </subviews>
                                                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                                                 <constraints>
@@ -8435,19 +8432,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//8LC//8DAxQUCQn//w0N//9FRSIiERE0NMPDXl4dHQUF
-Tk7//zs7//////z86+tmZkBAJyf//8nJbGz//3x8b29VVRkZ29vW1v////////X1Ly///+7u//93d0lJ
-///k5Dg4fn7//9PT///e3sPD///h4f///////wcH//9iYlJS+fnn5ysr8vLQ0M3NdHR/f///WVnCwnx8
-//9+fv//y8v//9bW///q6n9////h4X9/9PT///n5/////9jYHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//8TE//8DAxQUCQn//w0N//9FRSIiERE0NMXFXl4dHQUF
+Tk7//zs7//////7+7e1mZkBAJyf//8vLbGz//3x8b29VVRkZ3d3Y2P////////f3Ly////Dw//93d0lJ
+///m5jg4fn7//9XV///g4MXF///j4////////wcH//9iYlJS+/vp6Ssr9PTS0s/PdHR/f///WVnExHx8
+//9+fv//zc3//9jY///s7H9////j439/9vb///v7/////9raHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADCwv//
-ICD//8PDysrFxf//x8f//9zcz8/IyNbW8vLm5s3NxMTg4P//2Nj//////////+np2trR0f//9fXr6///
-8fHs7OLizMz8/Pr6///////////T0////////+/v3t7/////19coKP//+fn///39NTX///7+////////
-xMTn5+fn4eH/////0tL///j49vbu7iMj///k5DQ0MjL//zMz//9DQ93dUVH09G1tLi7R0WBgLCx5ef7+
-w8Pv7/7+5uZxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADExP//
+ICD//8XFzMzHx///ycn//97e0dHKytjY9PTo6M/Pxsbi4v//2tr//////////+vr3NzT0///9/ft7f//
+8/Pu7uTkzs7+/vz8///////////V1f////////Hx4OD/////2dkoKP//+/v/////NTX/////////////
+xsbp6enp4+P/////1NT///r6+Pjw8CMj///m5jQ0MjL//zMz//9DQ9/fUVH29m1tLi7T02BgLCx5ef//
+xcXx8f//6OhxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

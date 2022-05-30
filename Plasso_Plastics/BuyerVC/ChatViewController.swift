@@ -163,6 +163,7 @@ extension ChatViewController{
         else{
             lblMsg.isHidden = true
             imgMsg.isHidden = true
+            tblView.isHidden = false
             initSetup()
         }
     }
@@ -170,8 +171,7 @@ extension ChatViewController{
 
 
 extension ChatViewController : UITextFieldDelegate{
-    func textFieldDidChangeSelection(_ textField: UITextField) {
+    func textFieldDidEndEditing(_ textField: UITextField) {
         hitApi()
-        
     }
 }
