@@ -517,7 +517,7 @@ extension Requestvc:ImagePickerDelegate{
                 }
                 if check == true{
                     print("yes")
-                    details.remove(at: i)
+                 //   details.remove(at: i)
                 }else{
                     details.append(gallery[i])
                 }

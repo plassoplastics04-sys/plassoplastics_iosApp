@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="YZa-4m-ndl">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="YZa-4m-ndl">
     <device id="retina5_9" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="collection view cell content view" minToolsVersion="11.0"/>
@@ -837,14 +837,14 @@
                                                             </constraints>
                                                         </imageView>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cfQ-dd-pV6">
-                                                            <rect key="frame" x="30" y="285" width="274" height="47"/>
+                                                            <rect key="frame" x="30" y="285" width="274" height="55.333333333333314"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="42" id="mtu-aW-XBb"/>
                                                             </constraints>
                                                             <attributedString key="attributedText">
                                                                 <fragment content="A Revolution in Plastic Recycling">
                                                                     <attributes>
-                                                                        <font key="NSFont" size="21" name="Axiforma-Bold"/>
+                                                                        <font key="NSFont" metaFont="system" size="21"/>
                                                                         <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="5" tighteningFactorForTruncation="0.0"/>
                                                                     </attributes>
                                                                 </fragment>
@@ -853,7 +853,7 @@
                                                             <size key="shadowOffset" width="0.0" height="0.0"/>
                                                         </label>
                                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="top" horizontalHuggingPriority="251" verticalHuggingPriority="252" usesAttributedText="YES" lineBreakMode="middleTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0bx-zr-pid">
-                                                            <rect key="frame" x="15" y="340" width="304" height="35"/>
+                                                            <rect key="frame" x="15" y="348.33333333333331" width="304" height="41"/>
                                                             <constraints>
                                                                 <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="30" id="iwi-9I-GKA"/>
                                                             </constraints>
@@ -861,7 +861,7 @@
                                                                 <fragment content="If you are a Recycler and require plastic scrap then create a Buyer Account">
                                                                     <attributes>
                                                                         <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="0.70132688812862165" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <font key="NSFont" size="15" name="Axiforma-Medium"/>
+                                                                        <font key="NSFont" metaFont="system" size="15"/>
                                                                         <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="5" tighteningFactorForTruncation="0.0"/>
                                                                     </attributes>
                                                                 </fragment>
@@ -1574,11 +1574,11 @@
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OdS-4V-7qw">
-                                        <rect key="frame" x="99" y="110" width="177" height="59"/>
+                                        <rect key="frame" x="99" y="110" width="177" height="69.333333333333314"/>
                                         <attributedString key="attributedText">
                                             <fragment content="Let us Set up Your Account">
                                                 <attributes>
-                                                    <font key="NSFont" size="26" name="TiemposHeadline-Bold"/>
+                                                    <font key="NSFont" metaFont="system" size="26"/>
                                                     <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="7" tighteningFactorForTruncation="0.0"/>
                                                 </attributes>
                                             </fragment>
@@ -1586,7 +1586,7 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="V1z-Gb-nn4">
-                                        <rect key="frame" x="20" y="239" width="335" height="50"/>
+                                        <rect key="frame" x="20" y="249.33333333333331" width="335" height="50"/>
                                         <subviews>
                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Enter your name*" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="aQS-iB-hMu">
                                                 <rect key="frame" x="18" y="0.0" width="312" height="50"/>
@@ -1605,7 +1605,7 @@
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kqN-3k-j0E">
-                                        <rect key="frame" x="20" y="309" width="335" height="50"/>
+                                        <rect key="frame" x="20" y="319.33333333333331" width="335" height="50"/>
                                         <subviews>
                                             <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Enter email address*" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="O5K-E8-uM3">
                                                 <rect key="frame" x="18" y="0.0" width="312" height="50"/>
@@ -1623,7 +1623,7 @@
                                         </constraints>
                                     </view>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="*we will need these details to serve you." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Yqw-Ta-PcZ">
-                                        <rect key="frame" x="20" y="379" width="335" height="15"/>
+                                        <rect key="frame" x="20" y="389.33333333333331" width="335" height="15"/>
                                         <fontDescription key="fontDescription" name="Axiforma-Regular" family="Axiforma" pointSize="15"/>
                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.44" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
@@ -1740,12 +1740,12 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rcl-JK-sSP">
-                                        <rect key="frame" x="25" y="211" width="275" height="35"/>
+                                        <rect key="frame" x="25" y="211" width="275" height="41"/>
                                         <attributedString key="attributedText">
                                             <fragment content="You are a scrap trader and you have signed up as a Seller.">
                                                 <attributes>
                                                     <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="0.76000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
-                                                    <font key="NSFont" size="15" name="Axiforma-Regular"/>
+                                                    <font key="NSFont" metaFont="system" size="15"/>
                                                     <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="5" tighteningFactorForTruncation="0.0"/>
                                                 </attributes>
                                             </fragment>
@@ -1753,12 +1753,12 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" usesAttributedText="YES" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lDE-N9-Mfm">
-                                        <rect key="frame" x="25" y="266" width="275" height="35"/>
+                                        <rect key="frame" x="25" y="272" width="275" height="41"/>
                                         <attributedString key="attributedText">
                                             <fragment content="We will help you sell your Plastic Scrap at the best possible price.">
                                                 <attributes>
                                                     <color key="NSColor" red="0.0" green="0.0" blue="0.0" alpha="0.76000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
-                                                    <font key="NSFont" size="15" name="Axiforma-Regular"/>
+                                                    <font key="NSFont" metaFont="system" size="15"/>
                                                     <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="5" tighteningFactorForTruncation="0.0"/>
                                                 </attributes>
                                             </fragment>
@@ -3066,7 +3066,7 @@
                                 <attributedString key="attributedText">
                                     <fragment content="Let us Set up your Company     Profile">
                                         <attributes>
-                                            <font key="NSFont" size="19" name="Axiforma-Medium"/>
+                                            <font key="NSFont" metaFont="system" size="19"/>
                                             <paragraphStyle key="NSParagraphStyle" alignment="center" lineBreakMode="wordWrapping" baseWritingDirection="natural" lineSpacing="7" tighteningFactorForTruncation="0.0"/>
                                         </attributes>
                                     </fragment>
@@ -6189,7 +6189,7 @@
             <size key="intrinsicContentSize" width="94" height="18.666666666666668"/>
         </designable>
         <designable name="oKI-Og-Z5y">
-            <size key="intrinsicContentSize" width="87" height="16.666666666666668"/>
+            <size key="intrinsicContentSize" width="115" height="16.666666666666668"/>
         </designable>
         <designable name="t0X-LU-NAx">
             <size key="intrinsicContentSize" width="157.66666666666666" height="18.666666666666668"/>
@@ -8432,19 +8432,19 @@ AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAMAAAABAgAAAAEBAAMAAAABAQAAAAECAAMAAAAB
 AAgAAAEDAAMAAAABAAEAAAEGAAMAAAABAAMAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAAB
 AAEAAAEVAAMAAAABAAEAAAEWAAMAAAABAQAAAAEXAAQAAAABAAIAAAEaAAUAAAABAAIA5gEbAAUAAAAB
 AAIA7gEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFAAAMAAAMAAAIA9gFTAAMAAAABAAEAAIdzAAcAAAxI
-AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//8TE//8DAxQUCQn//w0N//9FRSIiERE0NMXFXl4dHQUF
-Tk7//zs7//////7+7e1mZkBAJyf//8vLbGz//3x8b29VVRkZ3d3Y2P////////f3Ly////Dw//93d0lJ
-///m5jg4fn7//9XV///g4MXF///j4////////wcH//9iYlJS+/vp6Ssr9PTS0s/PdHR/f///WVnExHx8
-//9+fv//zc3//9jY///s7H9////j439/9vb///v7/////9raHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
+AAIG9gAAAAAAAACQAAAAAQAAAJAAAAABAAD//8XF//8DAxQUCQn//w0N//9FRSIiERE0NMbGXl4dHQUF
+Tk7//zs7////////7u5mZkBAJyf//8zMbGz//3x8b29VVRkZ3t7Z2f////////j4Ly////Hx//93d0lJ
+///n5zg4fn7//9bW///h4cbG///k5P///////wcH//9iYlJS/Pzq6isr9fXT09DQdHR/f///WVnFxXx8
+//9+fv//zs7//9nZ///t7X9////k5H9/9/f///z8/////9vbHx9VVWRkAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADExP//
-ICD//8XFzMzHx///ycn//97e0dHKytjY9PTo6M/Pxsbi4v//2tr//////////+vr3NzT0///9/ft7f//
-8/Pu7uTkzs7+/vz8///////////V1f////////Hx4OD/////2dkoKP//+/v/////NTX/////////////
-xsbp6enp4+P/////1NT///r6+Pjw8CMj///m5jQ0MjL//zMz//9DQ9/fUVH29m1tLi7T02BgLCx5ef//
-xcXx8f//6OhxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADFxf//
+ICD//8bGzc3IyP//ysr//9/f0tLLy9nZ9fXp6dDQx8fj4///29v//////////+zs3d3U1P//+Pju7v//
+9PTv7+Xlz8////39///////////W1v////////Ly4eH/////2tooKP///Pz/////NTX/////////////
+x8fq6urq5OT/////1dX///v7+fnx8SMj///n5zQ0MjL//zMz//9DQ+DgUVH3921tLi7U1GBgLCx5ef//
+xsby8v//6elxcUtLOTkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
