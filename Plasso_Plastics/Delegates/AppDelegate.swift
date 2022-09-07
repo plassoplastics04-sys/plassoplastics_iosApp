@@ -11,7 +11,6 @@ import GooglePlaces
 import Firebase
 import Messages
 import FirebaseMessaging
-import FirebaseCore
 import IQKeyboardManagerSwift
 
 
@@ -26,13 +25,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Override point for customization after application launch.
         GMSPlacesClient.provideAPIKey("AIzaSyCehke7XKLi1D6FVDUanfHtzfSVJRrOIHQ")
         GMSServices.provideAPIKey("AIzaSyCehke7XKLi1D6FVDUanfHtzfSVJRrOIHQ")
+
         
         FirebaseApp.configure()
-        
         Messaging.messaging().delegate = self
         Messaging.messaging().isAutoInitEnabled = true
         UNUserNotificationCenter.current().delegate = self
-        registerForRemoteNotifications(application: application)
+        self.registerForPushNotifications()
+        defer{
+        UIApplication.shared.registerForRemoteNotifications()
+        }
         
         return true
     }
@@ -57,47 +59,50 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
 
-extension AppDelegate: UNUserNotificationCenterDelegate {
+extension AppDelegate: MessagingDelegate, UNUserNotificationCenterDelegate {
     
-    func registerForRemoteNotifications(application:UIApplication){
-           if #available(iOS 10.0, *) {
-             // For iOS 10 display notification (sent via APNS)
-             UNUserNotificationCenter.current().delegate = self
-
-             let authOptions: UNAuthorizationOptions = [.alert, .badge, .sound]
-             UNUserNotificationCenter.current().requestAuthorization(
-               options: authOptions,
-               completionHandler: {_,_ in })
-           } else {
-             let settings: UIUserNotificationSettings =
-             UIUserNotificationSettings(types: [.alert, .badge, .sound], categories: nil)
-             application.registerUserNotificationSettings(settings)
-           }
-           application.registerForRemoteNotifications()
-       }
+    func registerForPushNotifications() {
+        if #available(iOS 10.0, *) {
+            let center = UNUserNotificationCenter.current()
+            center.requestAuthorization(options: [.badge, .alert , .sound]) { (granted, error) in
+                if granted
+                {
+                    DispatchQueue.main.async {
+                        UIApplication.shared.registerForRemoteNotifications()
+                    }
+                }
+            }
+            center.delegate = self
+        }
+        else
+        {
+            let type: UIUserNotificationType = [UIUserNotificationType.badge, UIUserNotificationType.alert, UIUserNotificationType.sound]
+            let setting = UIUserNotificationSettings(types: type, categories: nil)
+            UIApplication.shared.registerUserNotificationSettings(setting)
+            UIApplication.shared.registerForRemoteNotifications()
+        }
     
     
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         let token = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
         print("Device Token: \(token)")
-        //fcmToken = token
         Messaging.messaging().apnsToken = deviceToken
     }
-    //    func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-    //
-    //          //do something  with userinfo
-    //    }
+        
+    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
+            
+            print("Firebase registration token: \(fcmToken ?? "Not Found" )")
+            let _:[String: Any] = ["token": fcmToken ?? ""]
+            UserDefaults.standard.setValue(fcmToken, forKey: "fcmToken")
+            
+    }
+
     
     
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         print("Handle push from background or closed")
-        
-        //        print(res)
-        // if you set a member variable in didReceiveRemoteNotification, you  will know if this is from closed or background
-        //  registerForPushNotification()
-        print("\(response.notification.request.content.userInfo)")
+       
     }
-    
     func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
         print("Failted to register for notification :( \(error)")
     }
@@ -118,27 +123,20 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         let info = notification.request.content.userInfo
         let type = info[AnyHashable("type")] as? String
         let msg = info[AnyHashable("message")] as? String
-        completionHandler([.sound,.badge,.alert])
+        completionHandler([UNNotificationPresentationOptions.alert,UNNotificationPresentationOptions.sound,UNNotificationPresentationOptions.badge])
+       
     }
     
-    
+       
     
 }
 
-extension AppDelegate: MessagingDelegate {
-    
-    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
-        
-        print("Firebase registration token: \(fcmToken ?? "Not Found" )")
-        
-        UserDefaults.standard.setValue(fcmToken, forKey: "fcmToken")
-        let _:[String: Any] = ["token": fcmToken ?? ""]
-        
-        //  NotificationCenter.default.post(name: Notification.Name("FCMToken"), object: nil, userInfo: dataDict)
-        
-        // TODO: If necessary send token to application server.
-        // Note: This callback is fired at each app startup and whenever a new token is generated.
-        
-    }
-    
 }
+//extension AppDelegate{
+//    func DeviceToken(){
+//        AuthenticationViewModel.shared.DeviceToken(){
+//            [unowned self] data in
+//        }
+//    }
+//}
+

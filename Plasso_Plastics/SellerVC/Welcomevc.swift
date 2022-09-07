@@ -11,11 +11,16 @@ class Welcomevc: UIViewController {
     @IBOutlet weak var lblbottom: UILabel!
     @IBOutlet weak var btnStart: UIButton!
  
+    
 //MARK: - View Life Cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         setui()
+        
     }
+    
+   
+    
     
     private func setui()
     {
@@ -26,6 +31,7 @@ class Welcomevc: UIViewController {
         btnStart.setTitleColor(#colorLiteral(red: 0.9999960065, green: 1, blue: 1, alpha: 1), for: .normal)
     }
 
+    
 //MARK: - Action's
     @IBAction func btnStart_tap(_sender:UIButton)
     {
@@ -34,7 +40,9 @@ class Welcomevc: UIViewController {
         
     }
     
-
+    
+  
+    
     
 
 }

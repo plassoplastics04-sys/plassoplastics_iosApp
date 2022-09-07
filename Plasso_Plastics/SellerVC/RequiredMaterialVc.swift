@@ -16,7 +16,7 @@ class RequiredMaterialVc: UIViewController {
     var DataArray = [BuyerRequestData]()
     var pageCount = 1
     var isLoadingList : Bool = false
-    var testData : ViewAll?
+    var testData : BuyerRequestData?
     
  //MARK: - View LIfe Cycle
     override func viewDidLoad() {
@@ -59,7 +59,7 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
         cell.imgMain.kf.setImage(with: URL(string: "\(DataArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }
         else{
-            cell.imgMain.image = UIImage(named: "Mask Group 20")
+            cell.imgMain.image = UIImage(named: "photo.artframe")
         }
         return cell
     }
@@ -86,7 +86,7 @@ extension RequiredMaterialVc : UICollectionViewDelegate, UICollectionViewDataSou
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let offset = scrollView.contentOffset.y
         let contenHeight = scrollView.contentSize.height
-        if offset > contenHeight - scrollView.frame.height && testData?.total ?? 0 > DataArray.count{
+        if offset > contenHeight - scrollView.frame.height && Request.shared.total ?? 0 > DataArray.count{
             if !self.isLoadingList{
             self.isLoadingList = true
                 self.pageCount = self.pageCount + 1
@@ -105,11 +105,10 @@ extension RequiredMaterialVc{
             print(data)
             switch data{
             case .success(let data , let code):
-                testData = data
-                
-                if let count = data?.data?.count , count > 0{
+    
+                if let count = data?.count , count > 0{
                     for i in 0...count - 1{
-                    self.DataArray.append((data?.data?[i])!)
+                    self.DataArray.append((data?[i])!)
                     }
                 }
                 isLoadingList = false

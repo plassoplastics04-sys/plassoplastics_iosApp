@@ -106,6 +106,7 @@ struct status : Codable{
     let status, product_status, payment_status: Int?
     let latitude, longitude, requested_on, updatedAt: String?
     let scrapFormID: Int?
+    let product_type: Int?
     let orderType: String?
     let validity: String?
     let order_image: [SellerProductImage]?
@@ -407,14 +408,14 @@ class HomeViewModel{
     
     
     
-    func ViellAllSeller(Page: Int?, completion: @escaping (NetworkResult<ViewAll>) -> Void){
+    func ViellAllSeller(Page: Int?, completion: @escaping (NetworkResult<[BuyerRequestData]>) -> Void){
         let params = ["latitude" :  Request.shared.latitude ?? 0.0,
                       "longitude" : Request.shared.longitude ?? 0.0,
                       "page" : Page
         ]
         as [String:Any]
         
-        NetworkManager.instance.request(endPoint: .ViewAllSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<ViewAll>) in
+        NetworkManager.instance.request(endPoint: .ViewAllSeller, parameters: params, showIndicator: true, completion: { (result:NetworkResult<[BuyerRequestData]>) in
             
             switch result {
             case .success(let data, let code):

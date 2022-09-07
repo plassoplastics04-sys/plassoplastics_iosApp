@@ -10,10 +10,13 @@ import UIKit
 class RequestCell: UITableViewCell {
 
     
+    @IBOutlet weak var heightRequestType: NSLayoutConstraint!
+    @IBOutlet weak var viewRequestType: UIView!
     @IBOutlet weak var img: UIImageView!
     @IBOutlet weak var lbltypeItem: UILabel!
     @IBOutlet weak var lblDate: UILabel!
-  
+    @IBOutlet weak var imgRequestType: UIImageView!
+    @IBOutlet weak var lblRequestType: UILabel!
     @IBOutlet weak var lblWeight: UILabel!
     @IBOutlet weak var lbl_Amount: UILabel!
     @IBOutlet weak var Viewback: UIView!

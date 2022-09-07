@@ -20,9 +20,10 @@ struct Status<T:Decodable>:Decodable {
     let statusCode:Int
     let msg:String?
     let data:T?
+    let total: Int?
     
     enum CodingKeys: String, CodingKey {
-        case status, message,data
+        case status, message,data, total
     }
     
     init(from decoder: Decoder) throws{
@@ -50,6 +51,11 @@ struct Status<T:Decodable>:Decodable {
             data = try container.decode(T.self, forKey: .data)
         } catch {
             data = nil
+        }
+        do {
+            total = try container.decode(Int.self, forKey: .total)
+        } catch {
+            total = nil
         }
     }
 }
@@ -186,6 +192,7 @@ struct NetworkManager {
                 let response = try JSONDecoder().decode(Status<T>.self, from: data)
                 switch response.statusCode{
                 case 200:
+                    Request.shared.total = response.total
                     completion?(.success(response.data, 200))
                 case 400:
                    // showSnackBar(message: response.msg)

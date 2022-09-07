@@ -67,15 +67,15 @@ class ProfileViewModel{
                 imageData =  ["image" :data]
                 
                 NetworkManager.instance.multipart(endpoint: .editProfileSeller, image: imageData, parameters: params as [String : Any], showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in
-            switch result{
-                
-            case .success(let data, let code):
-                completion(.success(data ,code))
-            case .failure( _):
-                
-                break
-            }
-        })
+                    switch result{
+                        
+                    case .success(let data, let code):
+                        completion(.success(data ,code))
+                    case .failure( _):
+                        
+                        break
+                    }
+                })
             }
         }else {
             NetworkManager.instance.multipart(endpoint: .editProfileSeller, image: nil, parameters: params as [String : Any], showIndicator: true, completion: {(result:NetworkResult<editProfileSeller>) in

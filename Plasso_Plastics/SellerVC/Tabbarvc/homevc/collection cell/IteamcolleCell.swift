@@ -17,6 +17,7 @@ class IteamcolleCell: UICollectionViewCell {
     @IBOutlet weak var quntitiylbl: UILabel!
    // @IBOutlet weak var lblTupe: UILabel!
     
+    @IBOutlet weak var heightView: NSLayoutConstraint!
     @IBOutlet weak var viewDate: UIView!
     @IBOutlet weak var lblDate: UILabel!
     @IBOutlet weak var typeLbl: UILabel!

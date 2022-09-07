@@ -17,7 +17,10 @@ class SignUpBussinessDetails: UIViewController {
     @IBOutlet weak var txtPan: AnimatableTextField!
     @IBOutlet weak var btnLoc: UIButton!
     @IBOutlet weak var nextBtn: AnimatableButton!
-
+    @IBOutlet weak var checkBoxBtn: UIButton!
+    @IBOutlet weak var lblTerms: UILabel!
+    
+    
 //MARK: - Property's
     var Cname = String()
     var pan = String()
@@ -29,6 +32,7 @@ class SignUpBussinessDetails: UIViewController {
     var clickIcon = true
     var GstCheck = false
     var  companyName = String()
+    var checkBox = false
 
 //MARK: - View Life Cycle
     override func viewDidLoad() {
@@ -37,24 +41,44 @@ class SignUpBussinessDetails: UIViewController {
         btnLoc.isUserInteractionEnabled = true
         LocationManager.shared.startUpdating()
         initSetup()
-    
+        lblTerms.isUserInteractionEnabled = true
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleTermTapped))
+        tap.numberOfTapsRequired = 1
+        lblTerms.addGestureRecognizer(tap)
         //self.setui()
     }
+    
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
         self.btnLoc.isUserInteractionEnabled = true
         
     }
+    
     override func viewWillLayoutSubviews() {
-        if validate(){
-      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-        }
-        else
-       {
-        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
-        }
+       check()
     }
     
+    
+    @objc func handleTermTapped(gesture: UITapGestureRecognizer) {
+
+            let termString = lblTerms.text as! NSString
+            let termRange = termString.range(of: "Privacy Policy")
+            let valSignIn = termString.range(of: "Terms & Condition")
+            if gesture.didTapAttributedTextInLabel(label: self.lblTerms, inRange: termRange){
+                print("Privacy")
+                 let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+                vc.SetValue = 2
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+            else if gesture.didTapAttributedTextInLabel(label: self.lblTerms, inRange: valSignIn){
+                print("Terms")
+               let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+                vc.SetValue = 3
+                self.navigationController?.pushViewController(vc, animated: true)
+            }
+
+        }
     
 //MARK: - Action's
     @IBAction func back_tap(_ sender: Any)
@@ -106,6 +130,23 @@ class SignUpBussinessDetails: UIViewController {
             }
         }
     }
+    
+    @IBAction func btnCheckBox(_ sender: UIButton)
+    {
+        if checkBox == false{
+            checkBoxBtn.setImage(UIImage(named: "checkBoxSelected"), for: .normal)
+            checkBox = true
+            check()
+        }else{
+            checkBoxBtn.setImage(UIImage(named: "checkBoxUnSelected"), for: .normal)
+            checkBox = false
+            check()
+        }
+    
+        
+        
+    }
+    
     
 }
 
@@ -183,6 +224,8 @@ extension SignUpBussinessDetails: UITextFieldDelegate
         }
    return true
     }
+    
+    
     func validate() -> Bool{
         guard let company = txtCompanyName.text, !company.isBlank else{
             //createAlert(title: "Plasso", message: "Please Enter Company Name")
@@ -215,6 +258,9 @@ extension SignUpBussinessDetails: UITextFieldDelegate
 //           // createAlert(title: "Plasso", message: "Please Enter valid Comapany Name")
 //            return false
 //        }
+        if checkBox == false{
+            return false
+        }
         
     return true
         }
@@ -255,7 +301,8 @@ extension SignUpBussinessDetails {
                      print("contentInfo:---->",contentInfo ?? "")
                          let contentDict = contentInfo
                      
-                         self.Cname = contentInfo?["lgnm"] as? String ?? ""
+                         self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                     self.txtCompanyName.text = self.Cname
                      self.companyName = self.Cname.uppercased()
                          self.pan = contentInfo?["panNo"] as? String ?? ""
                      self.GstCheck = true
@@ -270,3 +317,15 @@ extension SignUpBussinessDetails {
         
 }
 
+
+extension SignUpBussinessDetails{
+    func check(){
+        if validate(){
+              nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+        }
+        else
+        {
+            nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
+        }
+    }
+}

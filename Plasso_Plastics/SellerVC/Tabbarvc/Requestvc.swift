@@ -18,6 +18,7 @@ import CoreLocation
 class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigationControllerDelegate{
     
     //MARK: - Outlet's
+
     @IBOutlet weak var scrlVie: UIScrollView!
     @IBOutlet weak var heightTf: NSLayoutConstraint!
     @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
@@ -80,11 +81,17 @@ class Requestvc: UIViewController , UIImagePickerControllerDelegate, UINavigatio
         super.viewDidLoad()
         LocationManager.shared.startUpdating()
         dropDown()
+        viewTopBack.dropFieldShadow()
+        //scrlVie.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+      //  viewScrl.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         tvInfo.delegate = self
         imagPickUp.delegate = self
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(true)
+        //self.tabBarController?.tabBar.isHidden = false
+//        scrlVie.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
+//        viewScrl.backgroundColor = UIColor.init(red: 0/255, green: 0/255, blue: 0/255, alpha: 0.06)
         typeOfScrap()
         initSetup()
         heightTf.constant = 0
@@ -530,7 +537,7 @@ extension Requestvc:ImagePickerDelegate{
     }
     
     
-    
+   
     
     
     func didSelect(image: UIImage?) {
@@ -714,4 +721,14 @@ protocol MyProtocol {
 
 
 
-
+extension UIView{
+    func dropFieldShadow(){
+            //Basic texfield Setup
+            self.backgroundColor = UIColor.white
+            //To apply Shadow
+            self.layer.shadowOpacity = 5
+            self.layer.shadowRadius = 5.0
+            self.layer.shadowOffset = CGSize(width: 0.0, height: 3.0) // Use any CGSize
+        self.layer.shadowColor = UIColor(hexString: "#000000", alpha: 0.09).cgColor
+        }
+}

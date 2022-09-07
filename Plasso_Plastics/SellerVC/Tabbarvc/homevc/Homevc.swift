@@ -31,7 +31,6 @@ class Homevc: UIViewController {
         // LocationManager.shared.stopUpdatingLocation()
         //  viewDashed.addDashedBorder(remove: false)
         setui()
-        DeviceToken()
         if let Address:String = MyUserDefaults.instance.get(key: .address){
             lblAddress.text = Address
         }
@@ -285,11 +284,7 @@ extension Homevc{
         }
     }
     
-    func DeviceToken(){
-        AuthenticationViewModel.shared.DeviceToken(){
-            [unowned self] data in
-        }
-    }
+    
 }
 
 //MARK: - Extension Show Image

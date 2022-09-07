@@ -3,7 +3,7 @@
 //  ADChat
 //
 //  Created by Udit on 05/01/22.
-//  Copyright © 2019 Aquib. All rights reserved.
+//  Copyright © 2019 Udit. All rights reserved.
 //
 
 import Foundation
@@ -56,10 +56,12 @@ enum Api {
     case AppVersion
     
 
+   //MARK: - Development URL "http://15.207.35.97/plasso-plastic/"-
+    //MARK: - LIVE URL "https://plassobe.com/"-
     
     var value:String{
         switch self {
-        case .baseUrl: return "http://15.207.35.97/plasso-plastic/"
+        case .baseUrl: return "https://plassobe.com/"
         case .login: return "api/login"
         case .profileDetailSeller: return "api/seller/get-profile"
         case .mobileVerify: return "api/mobile-no"

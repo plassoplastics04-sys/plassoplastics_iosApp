@@ -81,6 +81,7 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "OrderDetailCell", for: indexPath) as? OrderDetailCell else {
             fatalError("wrong")
         }
+    
        cell.selectionStyle = .none
        cell.viewBack.layer.cornerRadius = 16.0
        cell.viewBack.dropShadows()
@@ -89,8 +90,31 @@ extension HistoryVC: UITableViewDelegate,UITableViewDataSource
         cell.lblAmount.text = historyArray[indexPath.row].price
          cell.lblType.text = historyArray[indexPath.row].details?.scrap_type?.scrap_type_name
          cell.lblDate.text = historyArray[indexPath.row].requested_on
-        cell.lblValidDate.text = "\("valid till") \(historyArray[indexPath.row].validity ?? "")"
         
+        if historyArray[indexPath.row].validity == ""{
+            cell.viewBackValid.isHidden = true
+            cell.heightViewBottom.constant = 0.1
+            cell.viewbottom.isHidden = true
+        } else {
+            
+            cell.viewBackValid.isHidden = false
+            cell.viewbottom.isHidden = false
+            cell.heightViewBottom.constant = 35
+            cell.lblValidDate.text =  "\("valid till") \(historyArray[indexPath.row].validity ?? "")"
+            
+        }
+        if historyArray[indexPath.row].product_type == 0{
+            cell.lblRequestType.text = "Marketplace"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#6BB74F")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#6BB74F", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "marketPlace")
+        }else{
+            cell.lblRequestType.text = "Custom"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#FCAC0D")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#FCAC0D", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "custom")
+            
+        }
         if (historyArray[indexPath.row].request_images?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(historyArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{

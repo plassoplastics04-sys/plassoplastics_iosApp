@@ -1,12 +1,12 @@
 {
   "images" : [
     {
-      "filename" : "green_tick.png",
+      "filename" : "green_tick-1.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "green_tick-1.png",
+      "filename" : "green_tick.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

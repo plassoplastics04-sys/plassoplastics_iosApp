@@ -9,6 +9,10 @@ import UIKit
 
 class OrderDetailCell: UITableViewCell {
 
+    @IBOutlet weak var heightRequestType: NSLayoutConstraint!
+    @IBOutlet weak var lblRequestType: UILabel!
+    @IBOutlet weak var imgRequestType: UIImageView!
+    @IBOutlet weak var viewRequestType: UIView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var viewBack: UIView!
     @IBOutlet weak var img: UIImageView!

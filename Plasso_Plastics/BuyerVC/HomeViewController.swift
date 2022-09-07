@@ -32,7 +32,7 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
-        DeviceToken()
+       // DeviceToken()
         if let Address:String = MyUserDefaults.instance.get(key: .address){
         lblAddress.text = Address
         }
@@ -309,17 +309,17 @@ extension HomeViewController : images{
         }
     
     
-    func DeviceToken(){
-        AuthenticationViewModel.shared.DeviceToken(){
-            [unowned self] data in
-//            switch data{
-//            case .success(_ , _):
-//                break
-//            case .failure(_):
-//                break
-//            }
-        }
-    }
+//    func DeviceToken(){
+//        AuthenticationViewModel.shared.DeviceToken(){
+//            [unowned self] data in
+////            switch data{
+////            case .success(_ , _):
+////                break
+////            case .failure(_):
+////                break
+////            }
+//        }
+//    }
 }
     
     

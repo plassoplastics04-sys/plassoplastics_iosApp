@@ -20,6 +20,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
   
     
     //MARK: - Outlet's
+    @IBOutlet weak var viewTopBack: UIView!
     @IBOutlet weak var heightTf: NSLayoutConstraint!
     @IBOutlet weak var heightviewWashStatus: NSLayoutConstraint!
     @IBOutlet weak var ViewDashed: UIView!
@@ -75,6 +76,7 @@ class RequestViewController: UIViewController ,  UIImagePickerControllerDelegate
     override func viewDidLoad() {
         super.viewDidLoad()
         dropDown()
+        viewTopBack.dropFieldShadow()
         tvInfo.delegate = self
        imagPickUp.delegate = self
         // Do any additional setup after loading the view.
@@ -370,9 +372,16 @@ extension RequestViewController{
                 data in
                 switch(data){
                 case .success(let data, _):
-                    let story = UIStoryboard(name: "Buyer", bundle:nil)
-                    let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
-                    navigationController?.setViewControllers([vc], animated: false)
+                    
+                    let alertView = UIAlertController(title: "Custom Seller Request", message: "Thank you We have received your Request", preferredStyle: .alert)
+                    let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
+                        let story = UIStoryboard(name: "Buyer", bundle:nil)
+                        let vc = story.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+                        navigationController?.setViewControllers([vc], animated: false)
+                    })
+                    alertView.addAction(action)
+                    self.present(alertView, animated: true, completion: nil)
+              
                     break
                 case .failure(_):
                     break

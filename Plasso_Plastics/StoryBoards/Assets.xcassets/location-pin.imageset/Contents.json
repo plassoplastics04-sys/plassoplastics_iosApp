@@ -1,12 +1,12 @@
 {
   "images" : [
     {
-      "filename" : "location-pin.png",
+      "filename" : "location-pin-1.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "location-pin-1.png",
+      "filename" : "location-pin.png",
       "idiom" : "universal",
       "scale" : "2x"
     },

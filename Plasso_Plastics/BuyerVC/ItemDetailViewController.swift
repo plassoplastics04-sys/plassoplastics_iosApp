@@ -92,12 +92,19 @@ extension ItemDetailViewController : UITableViewDataSource{
             cell.lblApplication.text = request?.details?.application
             cell.lblScrapForm.text = request?.details?.scrap_form?.scrap_form_name
             cell.lblQuantity.text = "\(request?.quantity ?? "") \(request?.quantity_unit?.unit_name ?? "")"
-            cell.lblVality.text = request?.validity
+            
+            if request?.validity == nil  {
+                cell.StatckValidity.isHidden = true
+            }else{
+                cell.StatckValidity.isHidden = false
+                cell.lblVality.text = request?.validity
+            }
+           
             cell.lblSupply.text = request?.details?.supply_type
             cell.lblWash.text = WashType
             if washType == 1{
                 cell.lblShort.text = "Moisture"
-                cell.lblShortage.text = request?.details?.moisture
+                cell.lblShortage.text = "\(request?.details?.moisture ?? "") \("₹")"
             }
             else if washType == 0{
 
@@ -204,7 +211,7 @@ extension ItemDetailViewController{
         self.present(alertView, animated: true, completion: nil)
         }
         else if code == 400 {
-            let alertView = UIAlertController(title: "Plasso", message: "Already respond on this order", preferredStyle: .alert)
+            let alertView = UIAlertController(title: "Plasso", message: "We have received youyr Request for this item. You may make another.", preferredStyle: .alert)
             let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
                 self.popup()
           

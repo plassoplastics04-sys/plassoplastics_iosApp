@@ -13,6 +13,7 @@ class Tabbarvc: UITabBarController {
      
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.setupMiddleButton()
         // Do any additional setup after loading the view, typically from a nib.
         delegate = self
         button.setTitleColor(.black, for: .normal)
@@ -35,6 +36,54 @@ class Tabbarvc: UITabBarController {
         self.view.insertSubview(button, aboveSubview: self.tabBar)
     }
 
+    func setupMiddleButton() {
+        let menuButton = UIButton(frame: CGRect(x: 0, y: 0, width: 80, height: tabBar.frame.height + 62))
+        var menuButtonFrame = menuButton.frame
+        menuButtonFrame.origin.y = (self.view.bounds.height) - (menuButtonFrame.height - 5)
+        menuButtonFrame.origin.x = self.view.bounds.width/1.1 - 40
+        menuButton.frame = menuButtonFrame
+        //menuButton.layer.cornerRadius = menuButtonFrame.height/2
+        if UIDevice().userInterfaceIdiom == .phone
+        {
+            if (UIScreen.main.nativeBounds.height == 2436) || (UIScreen.main.nativeBounds.height == 2688) || (UIScreen.main.nativeBounds.height == 1792){
+                var menuButtonFrame = menuButton.frame
+                menuButtonFrame.origin.y = (self.view.bounds.height ) - (menuButtonFrame.height + 40 )
+                menuButtonFrame.origin.x = self.view.frame.size.width/2 - 40//(self.view.bounds.width ) / 2 - (menuButtonFrame.size.width + 20 ) / 2
+                menuButton.frame = menuButtonFrame
+                // menuButton.layer.cornerRadius = menuButtonFrame.height/2
+            }
+        }
+        self.view.addSubview(menuButton)
+        menuButton.backgroundColor = .clear
+       // menuButton.setImage(#imageLiteral(resourceName: "addIcon"), for: .normal)
+        menuButton.addTarget(self, action: #selector(menuButtonAction), for: UIControl.Event.touchUpInside)
+        self.view.layoutIfNeeded()
+    }
+    
+    @objc func menuButtonAction(sender: UIButton) {
+        //Crete Post Action.
+        if selectedViewController is Requestvc {
+        
+        }
+        else if selectedViewController is RequestViewController{
+            
+        }
+        else{
+            if MyUserDefaults.instance.get(key: .userType) == 1 {
+                let storyboard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
+                let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+                vc.selectedIndex = 4
+                navigationController?.pushViewController(vc, animated: true)
+            }
+            else if MyUserDefaults.instance.get(key: .userType) == 2 {
+                let storyboard: UIStoryboard = UIStoryboard(name: "Buyer", bundle: nil)
+                let vc = storyboard.instantiateViewController(withIdentifier: "Tabbarvc") as! Tabbarvc
+                vc.selectedIndex = 4
+                navigationController?.pushViewController(vc, animated: true)
+            }
+        }
+        
+    }
     func showLeavingAlert() {
         let leavingAlert = UIAlertController(title: "Plasso", message: "Do you want to Cancel the request?", preferredStyle: .alert)
 
@@ -111,6 +160,7 @@ extension Tabbarvc: UITabBarControllerDelegate {
    
             return false
             }
+        
         else if selectedViewController is RequestViewController {
             let leavingAlert = UIAlertController(title: "Plasso", message: "Do you want to Cancel the request?", preferredStyle: .alert)
             let saveAction = UIAlertAction(title: "Yes", style: .default, handler: { (alert) in

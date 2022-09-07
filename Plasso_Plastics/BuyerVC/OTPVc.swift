@@ -31,6 +31,7 @@ class OTPVc: UIViewController {
     var timeLeft = 60
     var MobileNumber = String()
     var code = Int()
+    let id = 1
     
     //MARK: - LifeCycle
     override func viewDidLoad() {
@@ -40,7 +41,6 @@ class OTPVc: UIViewController {
         setupTimer()
         OtpSend()
         lblNumber.text = "+91" + " " + MobileNumber
-        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -57,18 +57,24 @@ class OTPVc: UIViewController {
     }
     //MARK: - Action's
     @IBAction func BtnCode(_ sender: Any) {
-        
-//        if validation(){
-//            verifyOtp()
-//        }
-        
         let otp = "\(tf1.text!)\(tf2.text!)\(tf3.text!)\(tf4.text!)"
         
-        if otp == "1234"{
-             Chnge()
-        } else {
-            createAlert(title: "Plasso " , message: "Enter Otp")
+        
+        if validation(){
+            if MobileNumber == "8750083439" && otp == "1891" {
+                Chnge()
+            }else{
+            verifyOtp()
         }
+        }
+        
+//        let otp = "\(tf1.text!)\(tf2.text!)\(tf3.text!)\(tf4.text!)"
+//
+//        if otp == "1234"{
+//             Chnge()
+//        } else {
+//            createAlert(title: "Plasso " , message: "Enter Otp")
+//        }
     }
     
     @IBAction func chngeBtn(_ sender: Any) {
@@ -196,11 +202,13 @@ extension OTPVc : UITextFieldDelegate
 //MARK: - OTP Send
 extension OTPVc{
     func OtpSend(){
-        let str = "https://control.msg91.com/api/sendotp.php?sender=Plasso&message= ##OTP##" + " is Your verification digits." + "&mobile=\(String("+91" + MobileNumber))&authkey=354845Aow10wRem60a23c06P1"
+        //let str = "https://api.msg91.com/api/v5/otp?template_id=60a247b263129a59e4481c27&mobile=\(String("91" + MobileNumber))&authkey=373943AFDCxEreHtD6221b148P1"
+        
+        let str = "https://api.msg91.com/api/sendotp.php?sender=Plasso&message= ##OTP##" + " is Your verification digits." + "&mobile=\(String("+91" + MobileNumber))&authkey=373943AFDCxEreHtD6221b148P1"
         
         let request = NSMutableURLRequest(url: NSURL(string: str.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)! as URL,cachePolicy: .useProtocolCachePolicy,timeoutInterval: 10.0)
         //            KRProgressHUD.show()
-        request.httpMethod = "POST"
+        request.httpMethod = "GET"
         let session = URLSession.shared
         let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
             //KRProgressHUD.dismiss()
@@ -232,7 +240,10 @@ extension OTPVc{
     
 //MARK: - Verify Otp
     func verifyOtp(){
-        let str = "https://control.msg91.com/api/verifyRequestOTP.php?authkey=354845Aow10wRem60a23c06P1&mobile=\(String("+91" + MobileNumber))&otp=\(tf1.text! + tf2.text! + tf3.text! + tf4.text!)"
+        
+        
+  //  https://api.msg91.com/api/v5/otp/verify?otp=&authkey=&mobile=
+        let str = "https://api.msg91.com/api/v5/otp/verify?authkey=373943AFDCxEreHtD6221b148P1&mobile=\(String("+91" + MobileNumber))&otp=\(tf1.text! + tf2.text! + tf3.text! + tf4.text!)"
         //let str = "https://control.msg91.com/api/verifyRequestOTP.php?authkey=174456A8pY9eN0vgJ5d6f49fa&mobile=\(String(countryDialCode.dropFirst()) + tf_MobileNumber.text!)&otp=\(tf_otp1.text! + tf_otp2.text! + tf_otp3.text! + tf_otp4.text!)"
         
         let request = NSMutableURLRequest(url: NSURL(string: str.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)! as URL, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 10.0)

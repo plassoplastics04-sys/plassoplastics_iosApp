@@ -86,7 +86,6 @@ extension Historyvc: UITableViewDelegate,UITableViewDataSource
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "RequestCell", for: indexPath) as? RequestCell else {
             fatalError("wrong")
         }
-        
         cell.selectionStyle = .none
         cell.Viewback.layer.cornerRadius = 16.0
         cell.Viewback.dropShadows()
@@ -98,7 +97,20 @@ extension Historyvc: UITableViewDelegate,UITableViewDataSource
         if (HistoryArray[indexPath.row].request_images?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(HistoryArray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{
-            cell.img.image = UIImage(named: "Mask Group 20")
+            cell.img.image = UIImage(named: "photo.artframe")
+        }
+        
+        if HistoryArray[indexPath.row].product_type == 0{
+            cell.lblRequestType.text = "Marketplace"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#6BB74F")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#6BB74F", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "marketPlace")
+        }else{
+            cell.lblRequestType.text = "Custom"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#FCAC0D")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#FCAC0D", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "custom")
+            
         }
 
         return cell

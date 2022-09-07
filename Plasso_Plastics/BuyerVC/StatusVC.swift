@@ -14,6 +14,8 @@ class StatusVC: UIViewController {
     @IBOutlet weak var segments: CustomSegmentedControl!
     @IBOutlet weak var FilterBtn: UIButton!
     @IBOutlet weak var lblTop: UILabel!
+    @IBOutlet weak var imgHistory: UIImageView!
+    @IBOutlet weak var lblNoData: UILabel!
     
     
     
@@ -119,6 +121,8 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
         cell.viewBack.layer.cornerRadius = 16.0
         cell.viewBack.dropShadows()
         cell.contentView.backgroundColor = .clear
+        
+        
         if statusarray[indexPath.row].validity == ""{
             cell.viewBackValid.isHidden = true
             cell.heightViewBottom.constant = 0.1
@@ -131,6 +135,19 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
             cell.lblValidDate.text =  "\("valid till") \(statusarray[indexPath.row].validity ?? "")"
             
         }
+        
+        if statusarray[indexPath.row].product_type == 0{
+            cell.lblRequestType.text = "Marketplace"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#6BB74F")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#6BB74F", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "marketPlace")
+        }else{
+            cell.lblRequestType.text = "Custom"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#FCAC0D")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#FCAC0D", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "custom")
+            
+        }
         cell.lblweight.text = statusarray[indexPath.row].quantity ?? ""
         cell.lblAmount.text = statusarray[indexPath.row].price
          cell.lblType.text = statusarray[indexPath.row].details?.scrap_type?.scrap_type_name
@@ -138,7 +155,7 @@ extension StatusVC : UITableViewDelegate,UITableViewDataSource{
         if (statusarray[indexPath.row].request_images?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{
-            cell.img.image = UIImage(named: "Mask Group 20")
+            cell.img.image = UIImage(named: "photo.artframe")
         }
         return cell
         
@@ -195,9 +212,15 @@ extension StatusVC{
     
     func hide(){
         if type == 1{
+            tblView.isHidden = false
+            imgHistory.isHidden = true
+            lblNoData.isHidden = true
             FilterBtn.isHidden = false
         }
         else{
+            tblView.isHidden = true
+            imgHistory.isHidden = false
+            lblNoData.isHidden = false
             FilterBtn.isHidden = true
         }
     }

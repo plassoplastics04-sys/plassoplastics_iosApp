@@ -12,8 +12,9 @@ import GooglePlaces
 class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
     
 
-    @IBOutlet weak var address_txt: UILabel!
+    @IBOutlet weak var address_txt: UITextView!
    
+    @IBOutlet weak var lblText: UILabel!
     @IBOutlet weak var mapview: GMSMapView!
    
     private let searchRadius: Double = 1000
@@ -34,6 +35,7 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
     override func viewDidLoad() {
         super.viewDidLoad()
         address_txt.text = LocationManager.shared.currentCity
+        lblText.text = LocationManager.shared.currentCity
         LocationManager.shared.startUpdating()
         lat = LocationManager.shared.latitude
         long = LocationManager.shared.longitude
@@ -63,9 +65,13 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
     
     
     override func viewWillAppear(_ animated: Bool) {
+        
    
     }
     
+    @IBAction func btnRemove(_ sender: Any) {
+        lblText.text = ""
+    }
     
     
     @IBAction func btnSearch(_ sender: Any) {
@@ -83,7 +89,7 @@ class MapgetVC: UIViewController, UIGestureRecognizerDelegate{
 //        let block : String = fullAddress?[1] ?? ""
 //        city = LocationManager.shared.city ?? ""
 //        let Final = street + "" + block + " " + city
-        delegate?.sendData(myData: address)
+        delegate?.sendData(myData: address_txt.text)
         if push == 1{
             dismiss(animated: false)
         }else{
@@ -136,6 +142,7 @@ extension MapgetVC :GMSMapViewDelegate,CLLocationManagerDelegate{
         if self.lat != 0.0 && self.long != 0.0
         {
             address_txt.text = LocationManager.shared.currentCity
+            lblText.text = LocationManager.shared.currentCity
             let camera: GMSCameraPosition = GMSCameraPosition.camera(withLatitude: self.lat, longitude: self.long, zoom: 18.0)
             self.mapview.camera = camera
 
@@ -150,11 +157,18 @@ extension MapgetVC :GMSMapViewDelegate,CLLocationManagerDelegate{
 //
 //        print(position.target.latitude)
 //        print(position.target.longitude)
-//       getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: position.target.latitude, longitude: position.target.longitude))
+//        Request.shared.longitude = position.target.longitude
+//        Request.shared.latitude = position.target.latitude
+//        
+//        LocationManager.shared.getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: position.target.latitude, longitude: position.target.longitude))
+//        
+//        
+//        lblText.text = LocationManager.shared.currentCity
+//      // getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: position.target.latitude, longitude: position.target.longitude))
 //
 //
 //    }
-//
+
     
     func setupMarker(){
             let camera = GMSCameraPosition.camera(withLatitude: lat, longitude: long, zoom: 15.0)
@@ -202,6 +216,7 @@ extension MapgetVC :GMSAutocompleteViewControllerDelegate
         self.dismiss(animated: true, completion: {
             self.setupMarker()
             self.address_txt.text = place.formattedAddress
+            self.lblText.text = place.formattedAddress
             self.lat1 = place.coordinate.latitude
             self.long1 = place.coordinate.longitude
             Request.shared.longitude = place.coordinate.longitude

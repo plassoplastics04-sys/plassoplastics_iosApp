@@ -110,7 +110,7 @@ extension ItemDetailVc : UITableViewDataSource{
             else{
                 print("")
             }
-            cell.lblExpectedPrice.text =  "\("₹") \(request?.final_price_buyer ?? "")"
+            cell.lblExpectedPrice.text =  "\("₹") \(request?.price ?? "")"
             cell.StatckValidity.isHidden = true
             cell.StackFinalPrice.isHidden = true
             cell.StackYourPrice.isHidden = true
@@ -213,7 +213,7 @@ extension ItemDetailVc{
                 self.present(alertView, animated: true, completion: nil)
                 }
                 else if code == 400 {
-                    let alertView = UIAlertController(title: "Plasso", message: "Already respond on this order", preferredStyle: .alert)
+                    let alertView = UIAlertController(title: "Plasso", message: "We have received youyr Request for this item. You may make another.", preferredStyle: .alert)
                     let action = UIAlertAction(title: "OK", style: .cancel, handler: { (alert) in
                         self.popup()
                   

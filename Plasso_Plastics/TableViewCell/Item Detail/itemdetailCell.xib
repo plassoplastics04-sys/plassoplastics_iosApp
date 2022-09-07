@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -24,13 +24,13 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6mg-7T-Cvi">
-                        <rect key="frame" x="0.0" y="0.0" width="337" height="416"/>
+                        <rect key="frame" x="0.0" y="0.0" width="337" height="406"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5Uh-ri-OH0">
-                                <rect key="frame" x="20" y="15" width="297" height="396"/>
+                                <rect key="frame" x="20" y="15" width="297" height="386"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="Htv-Qm-0bS">
-                                        <rect key="frame" x="15" y="15" width="267" height="366"/>
+                                        <rect key="frame" x="15" y="15" width="267" height="356"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="sZC-q1-kbl">
                                                 <rect key="frame" x="0.0" y="0.0" width="267" height="14"/>
@@ -79,22 +79,16 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="Eq8-GT-9yw">
-                                                <rect key="frame" x="0.0" y="64" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="64" width="267" height="4"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Application" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ve5-vj-bBT">
-                                                        <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="height" constant="14" id="im7-kX-Rr9"/>
-                                                        </constraints>
+                                                        <rect key="frame" x="0.0" y="0.0" width="133.5" height="4"/>
                                                         <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <color key="textColor" red="0.0" green="0.0" blue="0.0" alpha="0.64000000000000001" colorSpace="custom" customColorSpace="calibratedRGB"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Industrial" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bro-Rc-ElZ">
-                                                        <rect key="frame" x="133.5" y="0.0" width="133.5" height="14"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="height" constant="14" id="hLU-6A-gaR"/>
-                                                        </constraints>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Industrial" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bro-Rc-ElZ">
+                                                        <rect key="frame" x="133.5" y="0.0" width="133.5" height="4"/>
                                                         <fontDescription key="fontDescription" name="Axiforma-Medium" family="Axiforma" pointSize="13"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
@@ -102,7 +96,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="Hyr-mn-dph">
-                                                <rect key="frame" x="0.0" y="96" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="86" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scrap Form" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xwg-Jr-xS7">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -125,7 +119,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="OSe-26-Nk9">
-                                                <rect key="frame" x="0.0" y="128" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="118" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Wash Status" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tvY-nx-8cR">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -148,7 +142,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="2GM-kk-2f0">
-                                                <rect key="frame" x="0.0" y="160" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="150" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Shortage" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5w1-UC-mfa">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -171,7 +165,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="10k-O5-CJn">
-                                                <rect key="frame" x="0.0" y="192" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="182" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Supply" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MlZ-Nl-J13">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -194,7 +188,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="QQf-Am-SDJ">
-                                                <rect key="frame" x="0.0" y="224" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="214" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Validity" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="S7c-ee-vlk">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -217,7 +211,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="nMD-GD-Btc">
-                                                <rect key="frame" x="0.0" y="256" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="246" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Quantity Required" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wbc-fy-RCP">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -240,7 +234,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="gbs-Hv-8eA">
-                                                <rect key="frame" x="0.0" y="288" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="278" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Expected Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="J9w-FE-lHv">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -263,7 +257,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="gkr-xe-wZX">
-                                                <rect key="frame" x="0.0" y="320" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="310" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ff3-ZJ-VcQ">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>
@@ -286,7 +280,7 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" translatesAutoresizingMaskIntoConstraints="NO" id="3Cq-td-kVg">
-                                                <rect key="frame" x="0.0" y="352" width="267" height="14"/>
+                                                <rect key="frame" x="0.0" y="342" width="267" height="14"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Final Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wme-wZ-smZ">
                                                         <rect key="frame" x="0.0" y="0.0" width="133.5" height="14"/>

@@ -52,16 +52,26 @@ extension IteamCell: UICollectionViewDelegate,UICollectionViewDataSource,UIColle
                 cell.imgcollection.kf.setImage(with: URL(string: "\(requestArry?[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
             }
             else{
-                cell.imgcollection.image = UIImage(named: "Mask Group 20")
+                cell.imgcollection.image = UIImage(named: "photo.artframe")
             }
         }
         
         //MARK: - Buyer
         else if MyUserDefaults.instance.get(key: .userType) == 2 {
+            
             cell.quntitiylbl.text = "\(requestArry?[indexPath.row].quantity ?? "") \(requestArry?[indexPath.row].quantity_unit?.unit_name ?? "")"
             cell.colorshow.text = requestArry?[indexPath.row].details?.scrap_color
             cell.viewDate.roundLowerBothCorner(cornerRadius: 12)
-            cell.lblDate.text = "\("valid till") \(requestArry?[indexPath.row].validity ?? "")"
+            if requestArry?[indexPath.row].validity == "" {
+                cell.heightView.constant = 0.01
+                cell.viewDate.isHidden = true
+            }else{
+                cell.heightView.constant = 28
+                cell.viewDate.isHidden = false
+                cell.lblDate.text = "\("valid till") \(requestArry?[indexPath.row].validity ?? "")"
+            }
+            
+            
             // cell.lblTupe.isHidden = true
             cell.viewDate.roundLowerBothCorner(cornerRadius: 12)
             cell.viewDate.dropShadow()
@@ -70,7 +80,7 @@ extension IteamCell: UICollectionViewDelegate,UICollectionViewDataSource,UIColle
                 cell.imgcollection.kf.setImage(with: URL(string: "\(requestArry?[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
             }
             else{
-                cell.imgcollection.image = UIImage(named: "Mask Group 20")
+                cell.imgcollection.image = UIImage(named: "photo.artframe")
             }
         }
         return cell

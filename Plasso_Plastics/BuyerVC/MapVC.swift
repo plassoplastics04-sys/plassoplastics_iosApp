@@ -12,8 +12,9 @@ import GooglePlaces
 
 class MapVC: UIViewController {
 
+    @IBOutlet weak var lblSearch: UILabel!
     @IBOutlet weak var ViewMap: GMSMapView!
-    @IBOutlet weak var lbladdress: UILabel!
+    @IBOutlet weak var lbladdress: UITextView!
     
     
     private let searchRadius: Double = 1000
@@ -38,6 +39,7 @@ class MapVC: UIViewController {
         super.viewDidLoad()
         
         lbladdress.text = LocationManager.shared.currentCity
+        lblSearch.text = LocationManager.shared.currentCity
     Request.shared.longitude = LocationManager.shared.longitude
     Request.shared.latitude = LocationManager.shared.latitude
     Request.shared.pinCode = LocationManager.shared.pincode
@@ -78,7 +80,7 @@ class MapVC: UIViewController {
 //        let block : String = fullAddress?[1] ?? ""
 //        city = LocationManager.shared.city ?? ""
 //       let Final = street + "" + block + " " + city
-        delegate?.sendData(myData: address)
+        delegate?.sendData(myData: lbladdress.text)
         if push == 1{
             dismiss(animated: false)
         }else{
@@ -96,6 +98,12 @@ class MapVC: UIViewController {
         popup()
         }
     }
+    
+    
+    @IBAction func btnRemove(_ sender: Any) {
+        lblSearch.text = ""
+    }
+    
     @IBAction func btnSearch(_ sender: Any) {
                let autoCompleteController = GMSAutocompleteViewController()
                 autoCompleteController.delegate = self
@@ -130,6 +138,7 @@ extension MapVC :GMSMapViewDelegate,CLLocationManagerDelegate{
         if self.lat != 0.0 && self.long != 0.0
         {
             lbladdress.text = LocationManager.shared.currentCity
+            lblSearch.text = LocationManager.shared.currentCity
             let camera: GMSCameraPosition = GMSCameraPosition.camera(withLatitude: self.lat, longitude: self.long, zoom: 18.0)
             self.ViewMap.camera = camera
         }
@@ -178,11 +187,16 @@ extension MapVC :GMSAutocompleteViewControllerDelegate
             self.long = place.coordinate.longitude
             print(address)
         }
+        
+        
+        
+        
         LocationManager.shared.getAddressFromGeocodeCoordinate(coordinate: CLLocationCoordinate2D(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude))
        
         self.dismiss(animated: true, completion: {
             self.setupMarker()
             self.lbladdress.text = place.formattedAddress
+            self.lblSearch.text = place.formattedAddress
             self.lat1 = place.coordinate.latitude
             self.long1 = place.coordinate.longitude
             Request.shared.longitude = place.coordinate.longitude

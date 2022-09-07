@@ -9,6 +9,7 @@ import Foundation
 import UIKit
 import Alamofire
 
+
 struct CMS: Codable{
     let content: String?
     let updated_at : String?
@@ -259,9 +260,14 @@ class AuthenticationViewModel{
     
     
     func AppVersion(completion: @escaping (NetworkResult<AppVesion>) -> Void){
-        NetworkManager.instance.request(endPoint: .AppVersion,method: .get, showIndicator: false,isBody: false, completion: { (result:NetworkResult<AppVesion>) in
+        
+        let param = ["app_type" : "ios"]
+        
+        
+        NetworkManager.instance.request(endPoint: .AppVersion,method: .get, parameters: param, showIndicator: false,isBody: false, completion: { (result:NetworkResult<AppVesion>) in
             switch result{
             case .success(let data, let code):
+                print(data)
                 completion(.success(data ,code))
                 
             case .failure( _):
@@ -302,5 +308,6 @@ class Request{
     var selectedScrap = [String]()
     var FromDate : String?
     var toDate: String?
+    var total: Int?
     
 }

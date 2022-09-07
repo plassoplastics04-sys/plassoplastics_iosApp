@@ -15,6 +15,8 @@ class Statusvc: UIViewController {
     @IBOutlet weak var segment: CustomSegmentedControl!
     @IBOutlet weak var filterBtn: UIButton!
     @IBOutlet weak var LblRequet: UILabel!
+    @IBOutlet weak var imgHistory: UIImageView!
+    @IBOutlet weak var lblNodata: UILabel!
     
 //MARK: - Property's
     var selectedSegment = Int()
@@ -130,6 +132,19 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         cell.Viewback.dropShadows()
         cell.img.layer.cornerRadius = 12
         cell.contentView.backgroundColor = .clear
+        if statusarray[indexPath.row].product_type == 0{
+            cell.lblRequestType.text = "Marketplace"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#6BB74F")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#6BB74F", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "marketPlace")
+        }else{
+            cell.lblRequestType.text = "Custom"
+            cell.lblRequestType.textColor = UIColor.init(hexString: "#FCAC0D")
+            cell.viewRequestType.backgroundColor = UIColor.init(hexString: "#FCAC0D", alpha: 0.14)
+            cell.imgRequestType.image = UIImage(named: "custom")
+            
+        }
+        
         cell.lblWeight.text = "\(statusarray[indexPath.row].quantity ?? "")\(statusarray[indexPath.row].quantity_unit?.unit_name ?? "")"
         cell.lbl_Amount.text = "\("₹") \(statusarray[indexPath.row].price ?? "")"
         cell.lbltypeItem.text = statusarray[indexPath.row].details?.scrap_type?.scrap_type_name
@@ -137,7 +152,7 @@ extension Statusvc: UITableViewDelegate,UITableViewDataSource
         if (statusarray[indexPath.row].request_images?.count) != 0{
         cell.img.kf.setImage(with: URL(string: "\(statusarray[indexPath.row].request_images?[0].image ?? "")"), placeholder: nil, options: nil)
         }else{
-            cell.img.image = UIImage(named: "Mask Group 20")
+            cell.img.image = UIImage(named: "photo.artframe")
         }
         return cell
     }
@@ -199,9 +214,15 @@ extension Statusvc{
     }
     func hide(){
         if type == 1{
+            tbl_status.isHidden = false
+            imgHistory.isHidden = true
+            lblNodata.isHidden = true
             filterBtn.isHidden = false
         }
         else{
+            tbl_status.isHidden = true
+            imgHistory.isHidden = false
+            lblNodata.isHidden = false
             filterBtn.isHidden = true
         }
     }

@@ -29,11 +29,17 @@ class SelectUserVc: UIViewController {
     var alert = ""
     var Usertype = ""
     var businessType = 0
+    var currentVersion = Double()
+    var AppVersion = Double()
+    var forceUpdate = Int()
+    var appVersion = String()
     
 //MARK: - View Life cycle
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setui()
+        appVersion = (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)!
+        AppVersion = Double(appVersion) ?? 0.0
     }
     private func setui()
     {
@@ -63,7 +69,6 @@ class SelectUserVc: UIViewController {
             let storyboard: UIStoryboard = UIStoryboard(name: "Main", bundle: nil)
             let vc = storyboard.instantiateViewController(
                 withIdentifier: "Getstartedvc") as! Getstartedvc
-            
             navigationController?.pushViewController(vc, animated: true)
         }
         else if alert == "buyer"
@@ -158,15 +163,51 @@ extension SelectUserVc: UITableViewDelegate,UITableViewDataSource
 
 //MARK: - Extension Api
 extension SelectUserVc{
+    func openAppStore() {
+             if let url = URL(string: "itms-apps://itunes.apple.com/app/id\(1617777973)"), UIApplication.shared.canOpenURL(url) {
+                 if #available(iOS 10, *) {
+                     UIApplication.shared.open(url)
+                 } else {
+                     UIApplication.shared.openURL(url)
+                 }
+             }
+         }
     func Api(){
         AuthenticationViewModel.shared.AppVersion(){
             [unowned self] data in
-//            switch data{
-//            case .success(let data , let code):
-//                break
-//            case .failure(_):
-//                break
-//            }
+            switch data{
+             
+            case .success(let data , let code):
+                print(data)
+                currentVersion = Double(data?.app_version ?? "") ?? 0.0
+                forceUpdate = data?.force_update ?? 0
+                
+                
+                
+                
+                if forceUpdate == 1{
+                    
+                    UtilityFunctions.showSweetAlertOkay(title: "Plasso Plastic", message: "Update Avaible", btnTitle: "Update", style: AlertStyle.CustomImag(imageFile: "AppIcon"), success: {
+                        self.openAppStore()
+                    })
+                }
+                else{
+                    if currentVersion > AppVersion{
+                        UtilityFunctions.showSweetAlert(title: "Plasso Plastic", message: "Update Avaible", buttonTitle: "Not Now", otherButtonTitle: "Update", style: AlertStyle.CustomImag(imageFile: "AppIcon"), success: {
+                            self.openAppStore()
+                        },
+                    cancel: {
+    
+                        })
+                    }else{
+                        print("Hello")
+                    }
+            }
+                
+                break
+            case .failure(_):
+                break
+            }
         }
         }
     }

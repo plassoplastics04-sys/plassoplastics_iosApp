@@ -13,15 +13,14 @@ class HomeView: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         LocationManager.shared.startUpdating()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05){
             self.initSetup()
-    }
 }
   
     
 //MARK: - Setup
 func initSetup(){
     print(MyUserDefaults.instance.get(key: .access_token) ?? "")
+    print(MyUserDefaults.instance.get(key: .userType) ?? "")
     
     if (MyUserDefaults.instance.get(key: .access_token) ?? "") == "" || (MyUserDefaults.instance.get(key: .access_token) ?? "") == nil
     {

@@ -22,7 +22,9 @@ class SetupProfile2VC: UIViewController {
     @IBOutlet weak var tfGstNo: AnimatableTextField!
     @IBOutlet weak var tfLocation: AnimatableTextField!
     @IBOutlet weak var ContinueBtn: AnimatableButton!
-   // @IBOutlet weak var imgGst: UIImageView!
+    @IBOutlet weak var lblTerms: UILabel!
+    @IBOutlet weak var checkBoxBtn: UIButton!
+    // @IBOutlet weak var imgGst: UIImageView!
   //  @IBOutlet weak var imgPan: UIImageView!
     
     var iconClick = true
@@ -31,11 +33,16 @@ class SetupProfile2VC: UIViewController {
     var companyName = String()
     var Cname = String()
     var pan = String()
+    var checkBox = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         initSetup()
         locBtn.isUserInteractionEnabled = true
+        lblTerms.isUserInteractionEnabled = true
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleTermTapped))
+        tap.numberOfTapsRequired = 1
+        lblTerms.addGestureRecognizer(tap)
 //        imgGst.isHidden = true
 //        imgPan.isHidden = true
     }
@@ -47,15 +54,28 @@ class SetupProfile2VC: UIViewController {
     }
 
     override func viewWillLayoutSubviews() {
-        if validate(){
-      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
-        }
-        else
-       {
-        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
-        }
+       check()
     }
     
+    @objc func handleTermTapped(gesture: UITapGestureRecognizer) {
+            
+            let termString = lblTerms.text as! NSString
+            let termRange = termString.range(of: "Privacy Policy")
+            let valSignIn = termString.range(of: "Terms & Condition")
+            if gesture.didTapAttributedTextInLabel(label: self.lblTerms, inRange: termRange){
+                print("Privacy")
+                let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+               vc.SetValue = 2
+               self.navigationController?.pushViewController(vc, animated: true)
+            }
+            else if gesture.didTapAttributedTextInLabel(label: self.lblTerms, inRange: valSignIn){
+                print("Terms")
+                let vc = AppStoryboard.Main.instance.instantiateViewController(withIdentifier: "AboutUsVC") as! AboutUsVC
+               vc.SetValue = 3
+               self.navigationController?.pushViewController(vc, animated: true)
+            }
+            
+        }
     
     @IBAction func btnLocation(_ sender: Any) {
         if CLLocationManager.locationServicesEnabled() {
@@ -93,9 +113,23 @@ class SetupProfile2VC: UIViewController {
         }
     }
     
+    @IBAction func btnCheckBox(_ sender: UIButton) {
+        if checkBox == false{
+            checkBoxBtn.setImage(UIImage(named: "checkBoxSelected"), for: .normal)
+            checkBox = true
+            check()
+        }else{
+            checkBoxBtn.setImage(UIImage(named: "checkBoxUnSelected"), for: .normal)
+            checkBox = false
+            check()
+        }
+    
+        
+    }
     @IBAction func btnBack(_ sender: Any) {
         popup()
     }
+    
     
     
 }
@@ -149,6 +183,10 @@ extension SetupProfile2VC: UITextFieldDelegate
         }
         if tfGstNo.text?.count ?? 0 < 15 {
            // createAlert(title: "Plasso", message: "Please Enter valid GST Number")
+            return false
+        }
+        
+        if checkBox == false{
             return false
         }
 //        if GstCheck == false{
@@ -234,7 +272,8 @@ extension SetupProfile2VC {
                 let contentInfo = responseDict.value(forKey: "taxpayerInfo") as? NSDictionary
                 print("contentInfo:---->",contentInfo)
                 let contentDict = contentInfo
-                self.Cname = contentInfo?["lgnm"] as? String ?? ""
+                self.Cname = contentInfo?["tradeNam"] as? String ?? ""
+                self.tfComapanyName.text = self.Cname
                 self.companyName = self.Cname.uppercased()
                 self.pan = contentInfo?["panNo"] as? String ?? ""
                 self.GstCheck = true
@@ -246,6 +285,19 @@ extension SetupProfile2VC {
                 }
                 
             }
+        }
+    }
+}
+
+
+extension SetupProfile2VC {
+    func check(){
+    if validate(){
+      nextBtn.backgroundColor = #colorLiteral(red: 0.4196078431, green: 0.7176470588, blue: 0.3098039216, alpha: 1)
+        }
+        else
+       {
+        self.nextBtn.backgroundColor = #colorLiteral(red: 0.4392156863, green: 0.4392156863, blue: 0.4392156863, alpha: 1)
         }
     }
 }

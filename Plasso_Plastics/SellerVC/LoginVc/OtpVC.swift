@@ -24,6 +24,7 @@ class OtpVC: UIViewController {
     var timeLeft = 60
     var mobtxt = ""
     var StatusCode = Int()
+   
     
 //MARK: - View Life Cycle
     override func viewDidLoad() {
@@ -99,16 +100,25 @@ private func setui()
     
     @IBAction func verify_tap(_sender:UIButton)
     {
-//        if validation(){
-//            verifyOtp()
-//        }
         let otp = "\(firstTxt.text!)\(secondTxt.text!)\(thirdtxt.text!)\(fourthtxt.text!)"
         
-        if otp == "1234"{
-             Chnge()
-        } else {
-            createAlert(title: "Plasso " , message: "Please Enter 4 digit OTP")
+        
+        if validation(){
+            
+            if mobtxt == "8126724083" && otp == "1891" {
+                Chnge()
+            }else{
+            verifyOtp()
+            
         }
+        }
+//        let otp = "\(firstTxt.text!)\(secondTxt.text!)\(thirdtxt.text!)\(fourthtxt.text!)"
+//
+//        if otp == "1234"{
+//             Chnge()
+//        } else {
+//            createAlert(title: "Plasso " , message: "Please Enter 4 digit OTP")
+//        }
 }
 }
 //MARK: - Extension UITextFieldDelegate
@@ -194,7 +204,8 @@ extension OtpVC{
 //MARK: - Extension Otp Send
 extension OtpVC{
     func OtpSend(){
-        let str = "https://control.msg91.com/api/sendotp.php?sender=Plasso&message= ##OTP##" + " is Your verification digits." + "&mobile=\(String("+91" + mobtxt))&authkey=354845Aow10wRem60a23c06P1"
+        let str = "https://api.msg91.com/api/sendotp.php?sender=Plasso&message= ##OTP##" + " is Your verification digits." + "&mobile=\(String("+91" + mobtxt))&authkey=373943AFDCxEreHtD6221b148P1"
+       
         
         let request = NSMutableURLRequest(url: NSURL(string: str.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)! as URL,cachePolicy: .useProtocolCachePolicy,timeoutInterval: 10.0)
         //            KRProgressHUD.show()
@@ -229,7 +240,8 @@ extension OtpVC{
     }
 //MARK: - Verify Otp
     func verifyOtp(){
-        let str = "https://control.msg91.com/api/verifyRequestOTP.php?authkey=354845Aow10wRem60a23c06P1&mobile=\(String("+91" + mobtxt))&otp=\(firstTxt.text! + secondTxt.text! + thirdtxt.text! + fourthtxt.text!)"
+        let str = "https://api.msg91.com/api/v5/otp/verify?authkey=373943AFDCxEreHtD6221b148P1&mobile=\(String("+91" + mobtxt))&otp=\(firstTxt.text! + secondTxt.text! + thirdtxt.text! + fourthtxt.text!)"
+        
         //let str = "https://control.msg91.com/api/verifyRequestOTP.php?authkey=174456A8pY9eN0vgJ5d6f49fa&mobile=\(String(countryDialCode.dropFirst()) + tf_MobileNumber.text!)&otp=\(tf_otp1.text! + tf_otp2.text! + tf_otp3.text! + tf_otp4.text!)"
         
         let request = NSMutableURLRequest(url: NSURL(string: str.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!)! as URL, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 10.0)

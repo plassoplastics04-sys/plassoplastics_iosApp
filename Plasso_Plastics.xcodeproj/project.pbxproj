@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		485DF0AF289906B3001B5DD1 /* ShowAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 485DF0AE289906B3001B5DD1 /* ShowAlert.swift */; };
 		84029DE727BE29DF005C7358 /* UploadImageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84029DE527BE29DF005C7358 /* UploadImageCell.swift */; };
 		84029DE827BE29DF005C7358 /* UploadImageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84029DE627BE29DF005C7358 /* UploadImageCell.xib */; };
 		84029DEC27BE335E005C7358 /* ImageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84029DEA27BE335E005C7358 /* ImageCell.swift */; };
@@ -229,6 +230,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		485DF0AE289906B3001B5DD1 /* ShowAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShowAlert.swift; sourceTree = "<group>"; };
 		6F48A3A5064F02A695C15A2C /* Pods-Plasso_Plastics.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Plasso_Plastics.release.xcconfig"; path = "Target Support Files/Pods-Plasso_Plastics/Pods-Plasso_Plastics.release.xcconfig"; sourceTree = "<group>"; };
 		84029DE527BE29DF005C7358 /* UploadImageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadImageCell.swift; sourceTree = "<group>"; };
 		84029DE627BE29DF005C7358 /* UploadImageCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = UploadImageCell.xib; sourceTree = "<group>"; };
@@ -995,6 +997,7 @@
 				84B73EAD278D911600DBEF3D /* My User Default.swift */,
 				844DAA2727F589F800017911 /* GalleryPermission.swift */,
 				84BB039E28082B8200A6F906 /* Stringloc.swift */,
+				485DF0AE289906B3001B5DD1 /* ShowAlert.swift */,
 			);
 			path = Utilies;
 			sourceTree = "<group>";
@@ -1405,6 +1408,7 @@
 				842E1B2127A0065E005D6166 /* OTPVc.swift in Sources */,
 				846CDD81279008A400C7D581 /* ReceiverCell.swift in Sources */,
 				D4F4EAA4270F0B0200AF9F83 /* CustomSegmentedControl.swift in Sources */,
+				485DF0AF289906B3001B5DD1 /* ShowAlert.swift in Sources */,
 				D4891FD226E79E61005B1CE6 /* SceneDelegate.swift in Sources */,
 				840C759B27A26F3A0088F69C /* FAQViewController.swift in Sources */,
 				84B73EB3278DA2FA00DBEF3D /* LoginVc.swift in Sources */,
@@ -1579,6 +1583,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Plasso_Plastics/Plasso_Plastics.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = WTNK5W86KT;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
@@ -1587,6 +1592,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ripenapp.plasso;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -1603,6 +1609,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Plasso_Plastics/Plasso_Plastics.entitlements;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WTNK5W86KT;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
@@ -1610,6 +1617,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 1.2;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ripenapp.plasso;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;

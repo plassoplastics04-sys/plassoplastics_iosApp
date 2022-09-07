@@ -8,7 +8,11 @@
 import UIKit
 import Foundation
 import NVActivityIndicatorView
+
+
 class Indicator: UIViewController , NVActivityIndicatorViewable {
+    
+    
     static let instance = Indicator()
 
     override func viewDidLoad() {
