@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -201,6 +201,7 @@
 		84CD1C8A27A400D5001B5F0D /* MapgetVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84CD1C8927A400D5001B5F0D /* MapgetVC.swift */; };
 		84DC2A82278F14AB0023F450 /* ChatTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84DC2A80278F14AB0023F450 /* ChatTableCell.swift */; };
 		84DC2A83278F14AB0023F450 /* ChatTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 84DC2A81278F14AB0023F450 /* ChatTableCell.xib */; };
+		BB6C903330765A4D001EA905 /* TECHNICAL_DOCUMENTATION.md in Resources */ = {isa = PBXBuildFile; fileRef = BB6C903230765A4D001EA905 /* TECHNICAL_DOCUMENTATION.md */; };
 		D43D7D7526F8A7A000204F54 /* IteamCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43D7D7426F8A7A000204F54 /* IteamCell.swift */; };
 		D43D7D8126F8AEAB00204F54 /* IteamcolleCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = D43D7D8026F8AEAB00204F54 /* IteamcolleCell.swift */; };
 		D451C13B26E885CF00D8C630 /* Buyer.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D451C13A26E885CF00D8C630 /* Buyer.storyboard */; };
@@ -427,6 +428,7 @@
 		84DC2A80278F14AB0023F450 /* ChatTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTableCell.swift; sourceTree = "<group>"; };
 		84DC2A81278F14AB0023F450 /* ChatTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChatTableCell.xib; sourceTree = "<group>"; };
 		94E3CBF04817B82DDC5160F0 /* Pods_Plasso_Plastics.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Plasso_Plastics.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB6C903230765A4D001EA905 /* TECHNICAL_DOCUMENTATION.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = TECHNICAL_DOCUMENTATION.md; sourceTree = "<group>"; };
 		D43D7D7426F8A7A000204F54 /* IteamCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IteamCell.swift; sourceTree = "<group>"; };
 		D43D7D8026F8AEAB00204F54 /* IteamcolleCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IteamcolleCell.swift; sourceTree = "<group>"; };
 		D451C13A26E885CF00D8C630 /* Buyer.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Buyer.storyboard; sourceTree = "<group>"; };
@@ -910,6 +912,7 @@
 				D4891FCD26E79E61005B1CE6 /* Products */,
 				83182558958F4BF39D5BDDC4 /* Pods */,
 				77CC04EB75042139ACF6B34E /* Frameworks */,
+				BB6C903230765A4D001EA905 /* TECHNICAL_DOCUMENTATION.md */,
 			);
 			sourceTree = "<group>";
 		};
@@ -1174,6 +1177,7 @@
 				84CD1C6D27A3D0F1001B5F0D /* Axiforma-HeavyItalic.woff2 in Resources */,
 				84B73EEB278EBB1A00DBEF3D /* TiemposHeadline-BlackItalic.otf in Resources */,
 				840C284727982E2E008BB48E /* SendRatingCell.xib in Resources */,
+				BB6C903330765A4D001EA905 /* TECHNICAL_DOCUMENTATION.md in Resources */,
 				84CD1C4B27A3D0F1001B5F0D /* Axiforma-BookItalic.woff2 in Resources */,
 				84CD1C4827A3D0F1001B5F0D /* Axiforma-BoldItalic.ttf in Resources */,
 				840C28422797F809008BB48E /* MaterialCell.xib in Resources */,
@@ -1278,9 +1282,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Plasso_Plastics/Pods-Plasso_Plastics-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Plasso_Plastics/Pods-Plasso_Plastics-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1295,9 +1303,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Plasso_Plastics/Pods-Plasso_Plastics-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Plasso_Plastics/Pods-Plasso_Plastics-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1585,15 +1597,15 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = WTNK5W86KT;
+				DEVELOPMENT_TEAM = Q9F9SJ279X;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ripenapp.plasso;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ripenapp.plassoll;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -1610,15 +1622,15 @@
 				CODE_SIGN_ENTITLEMENTS = Plasso_Plastics/Plasso_Plastics.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = WTNK5W86KT;
+				DEVELOPMENT_TEAM = Q9F9SJ279X;
 				INFOPLIST_FILE = Plasso_Plastics/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ripenapp.plasso;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ripenapp.plassoll;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
